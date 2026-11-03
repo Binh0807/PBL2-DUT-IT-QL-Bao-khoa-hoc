@@ -21,71 +21,72 @@ Hệ thống **Quản lý Bài báo Khoa học** là một ứng dụng console 
 2. **Tạp chí khoa học (Journal):**
    - Mã tạp chí, Tên tạp chí, Loại phân hạng tạp chí (ví dụ: `ISI-Q1`, `ISI-Q2`, `Scopus-Q1`, `Quoc gia`...), Nhà xuất bản (`IEEE`, `Elsevier`, `Springer`, `VAST`...).
 3. **Tác giả khoa học (Author):**
-   - Mã tác giả, Tên tác giả, Đơn vị công tác (có thể để trống), Địa chỉ thư điện tử (Email - kiểm tra định dạng chứa ký tự `@` và không chứa khoảng trắng).
+   - Mã tác giả, Tên tác giả, Đơn vị công tác (có thể để trống), Địa chỉ thư điện tử (Email - kiểm tra định dạng chứa ký tự `@` và không chứa khoảng trắng), Học vị (`GS.TS`, `PGS.TS`, `TS`, `ThS`, `CN`...), Vai trò trong bài báo (`Tac gia chinh`, `Tac gia lien he`, `Dong tac gia`...).
 
 ---
 
 ## 2. DANH SÁCH CHỨC NĂNG CỦA CHƯƠNG TRÌNH
 
-Giao diện hệ thống được thiết kế dạng menu 2 cột trực quan với 13 chức năng chính (đánh số từ 1 đến 13) và chức năng 0 để thoát:
+Giao diện hệ thống được thiết kế dạng menu 2 cột trực quan với 15 chức năng chính (đánh số từ 1 đến 15) và chức năng 0 để thoát (kèm kiểm tra thay đổi chưa lưu):
 
 ```text
 +=======================================================================+
-|             QUAN LY BAI BAO KHOA HOC (Hien co: N bai bao)             |
+|            QUAN LY BAI BAO KHOA HOC (Hien co: N bai bao)              |
 +-----------------------------------+-----------------------------------+
 | [ HIEN THI & THEM / CHEN ]        | [ CAP NHAT & THONG KE ]           |
-|  1. In danh sach bai bao          |  8. Xoa bai bao                   |
-|  2. Them vao dau danh sach        |  9. Sua thong tin bai bao         |
-|  3. Them vao cuoi danh sach       | 10. Thong ke so luong bai bao     |
+|  1. In danh sach bai bao          | 10. Xoa bai bao                   |
+|  2. Them vao dau danh sach        | 11. Sua thong tin bai bao         |
+|  3. Them vao cuoi danh sach       | 12. Thong ke so luong bai bao     |
 |  4. Chen tai vi tri bat ky        | --------------------------------- |
-|  5. Chen theo thu tu sap xep      | [ DU LIEU FILE & HE THONG ]       |
-| --------------------------------- | 11. Export du lieu ra file        |
-| [ TRA CUU & SAP XEP ]             | 12. Nap lai du lieu tu file       |
-|  6. Tim kiem bai bao              | 13. Nap them du lieu tu file      |
-|  7. Sap xep danh sach             |  0. Thoat chuong trinh            |
+|  5. Chen theo thu tu sap xep      | [ DU LIEU FILE (records/) ]       |
+| --------------------------------- | 13. Export du lieu ra file        |
+| [ TRA CUU, LOC & SAP XEP ]        | 14. Nap lai du lieu tu file       |
+|  6. Tim kiem bai bao              | 15. Nap them du lieu tu file      |
+|  7. Loc bai bao & Xuat file       | --------------------------------- |
+|  8. Sap xep danh sach             |  0. Thoat chuong trinh            |
+|  9. Tra cuu & DS Tac gia          |                                   |
 +=======================================================================+
 ```
 
 ### 2.1. Nhóm Hiển thị & Thêm / Chèn dữ liệu
-- **Chức năng 1: In danh sách bài báo (`print`)**: Xuất toàn bộ danh sách bài báo dạng bảng kẻ viền với 11 cột chuẩn: STT, Mã BB, Tên bài báo, Mã TC, Tên tạp chí, Phân loại, Số, Tập, Năm, NXB, Danh sách tác giả. Chuỗi quá dài được tự động cắt bớt và gắn hậu tố `...`.
+- **Chức năng 1: In danh sách bài báo (`print`)**: Xuất toàn bộ danh sách bài báo dạng bảng kẻ viền 11 cột vừa khớp trên **1 dòng màn hình console (119 ký tự)**: STT, Mã BB, Tên bài báo, Mã TC, Tạp chí, Loại, Số, Tập, Năm, NXB, Tác giả. Toàn bộ dữ liệu ngoài tác giả của một bài báo được ghi trên dòng đầu tiên; cột Tác giả hiển thị **mỗi tác giả trên 1 dòng riêng**, in hết danh sách tác giả của bài báo đó rồi mới kẻ đường ngăn cách và xuống bài báo tiếp theo.
 - **Chức năng 2: Thêm vào đầu danh sách (`addfirst`)**: Khởi tạo bản ghi bài báo mới và chèn lên vị trí đầu tiên của danh sách liên kết, cập nhật lại `head`.
 - **Chức năng 3: Thêm vào cuối danh sách (`addlast`)**: Khởi tạo bản ghi bài báo mới và gắn vào vị trí cuối cùng của danh sách liên kết, cập nhật lại `tail`.
-- **Chức năng 4: Chèn tại vị trí bất kỳ (`add`)**: Cho phép người dùng nhập vị trí $k \in [1, \text{size} + 1]$ để chèn bài báo vào chính xác vị trí mong muốn.
+- **Chức năng 4: Chèn tại vị trí bất kỳ (`add`)**: Cho phép người dùng nhập vị trí $k \in [1, \text{size} + 1]$ để chèn bài báo vào chính xác vị trí mong muốn (nhập `0` để thoát ngay nếu chọn nhầm).
 - **Chức năng 5: Chèn theo thứ tự sắp xếp (`addSorted`)**: Người dùng chọn 1 trong 7 tiêu chí (Mã BB, Tên BB, Tác giả, Mã TC, Tên TC, NXB, Năm XB) và chiều (Tăng dần/Giảm dần). Chương trình sẽ duyệt tìm đúng vị trí logic và chèn phần tử vào, giữ nguyên trật tự sắp xếp của danh sách.
+- **Đặc điểm trải nghiệm người dùng khi Thêm / Chèn:**
+  - **Kiểm tra trùng mã tức thời:** Ngay khi người dùng vừa nhập `MaBaiBao` (hoặc `MaTacGia` trong bài báo), nếu mã đã tồn tại, hệ thống lập tức cảnh báo và cho phép chọn: `1. Ghi đè`, `2. Nhập lại mã`, hoặc `0. Thoát chức năng` (không bắt nhập hết các trường còn lại rồi mới báo lỗi).
+  - **Kiểm tra hợp lệ từng trường tại chỗ:** Nếu bất kỳ trường nào nhập sai (bỏ trống, nhập chữ vào ô số, ngoài khoảng giá trị, sai định dạng email), chương trình lập tức thông báo lỗi và cho phép chọn `1. Nhập lại` ngay tại trường đó hoặc `0. Thoát chức năng hiện tại`.
+  - **Xác nhận và Lặp lại:** Hiển thị bản xem trước và yêu cầu xác nhận (`1: Đồng ý, 0: Hủy bỏ`) trước khi lưu, sau đó hỏi người dùng có muốn tiếp tục thêm/chèn bài báo khác không.
 
-### 2.2. Nhóm Tra cứu & Sắp xếp dữ liệu
-- **Chức năng 6: Tìm kiếm bài báo (`Search`)**: Hỗ trợ tra cứu theo 9 tiêu chí linh hoạt:
-  1. *Theo Mã bài báo*: Tìm kiếm chính xác mã; nếu tìm thấy sẽ gọi hàm hiển thị chi tiết toàn bộ trường dữ liệu của bài báo, tạp chí và từng tác giả.
-  2. *Theo Tên bài báo*: Khớp chuỗi con không phân biệt hoa thường (`containsIgnoreCase`).
-  3. *Theo Mã tác giả*: Liệt kê tất cả bài báo có tác giả mang mã này.
-  4. *Theo Tên tác giả*: Tìm kiếm tác giả theo tên (hỗ trợ tìm một phần tên).
-  5. *Theo Đơn vị công tác*: Tra cứu bài báo theo trường đại học / cơ quan nghiên cứu của các tác giả.
-  6. *Theo Mã tạp chí*: Liệt kê bài báo đăng trên mã tạp chí cụ thể.
-  7. *Theo Tên tạp chí*: Tìm kiếm theo tên tạp chí khoa học.
-  8. *Theo Nhà xuất bản*: Tìm kiếm theo tên NXB phát hành.
-  9. *Theo Năm xuất bản*: Tìm kiếm các bài báo công bố trong năm cụ thể.
-- **Chức năng 7: Sắp xếp danh sách (`Sort`)**: Sắp xếp toàn bộ danh sách liên kết theo 7 tiêu chí (Mã, Tên, Tác giả đầu tiên, Mã TC, Tên TC, NXB, Năm) với 2 tùy chọn chiều sắp xếp: Tăng dần (Ascending) hoặc Giảm dần (Descending).
+### 2.2. Nhóm Tra cứu, Lọc & Sắp xếp dữ liệu
+- **Chức năng 6: Tìm kiếm bài báo (`Search`)**: Hỗ trợ tra cứu theo 11 tiêu chí linh hoạt (Mã BB, Tên BB, Mã TG, Tên TG, Đơn vị công tác, Học vị tác giả, Vai trò tác giả, Mã TC, Tên TC, NXB, Năm XB). Sau mỗi lần tìm kiếm, chương trình **giữ người dùng ở lại menu Tìm kiếm** cho tới khi chọn `0. Quay lại menu chính`.
+- **Chức năng 7: Lọc bài báo & Xuất file (`Search::locBaiBao`, `File::xuatDanhSach`)**:
+  - Cho phép lọc bài báo theo bất kỳ trường dữ liệu nào của **Bài báo / Tạp chí / Tác giả** (15 trường: Mã BB, Tên BB, Mã TC, Tên TC, Loại TC, NXB, khoảng Số XB, khoảng Tập XB, khoảng Năm XB, Mã TG, Tên TG, Đơn vị công tác, Học vị, Vai trò, Email).
+  - Sau khi lọc, chương trình in bảng các bài báo hợp lệ ra màn hình và cho phép người dùng chọn:
+    1. **Xuất dữ liệu đã lọc ra file mới** (tự động lưu trong thư mục `records/`).
+    2. **Lọc tiếp trên danh sách kết quả hiện tại** (kết hợp nhiều điều kiện lọc).
+    3. **Đặt lại bộ lọc** để lọc mới trên toàn bộ danh sách.
+    4. **Quay lại menu chính (`0`)**.
+- **Chức năng 8: Sắp xếp danh sách (`Sort`)**: Sắp xếp toàn bộ danh sách liên kết theo 7 tiêu chí (Mã, Tên, Tác giả đầu tiên, Mã TC, Tên TC, NXB, Năm) với 2 tùy chọn chiều: Tăng dần hoặc Giảm dần. Sau khi sắp xếp, chương trình **vẫn ở lại menu Sắp xếp** cho đến khi người dùng chọn `0. Quay lại menu chính`.
+- **Chức năng 9: Tra cứu & Xuất danh sách Tác giả (`Search::xuatTatCaTacGia`, `Search::traCuuTacGia`)**:
+  - **Xuất tất cả tác giả**: In bảng tổng hợp toàn bộ tác giả phân biệt với đầy đủ thông tin (`STT`, `Mã TG`, `Tên tác giả`, `Học vị`, `Vai trò`, `Đơn vị công tác`, `Email`) kèm **số bài báo đã góp mặt (`So BB`)**.
+  - **Tra cứu chi tiết tác giả** theo 6 tiêu chí (`Mã tác giả`, `Tên tác giả`, `Đơn vị công tác`, `Học vị`, `Vai trò`, `Email`): Xuất toàn bộ thông tin tác giả kèm số lượng và danh sách chi tiết từng bài báo mà tác giả đó đã góp mặt.
 
 ### 2.3. Nhóm Cập nhật & Thống kê
-- **Chức năng 8: Xóa bài báo (`remove`)**: Hỗ trợ 5 cơ chế xóa:
-  1. Xóa phần tử đầu (`removefirst`).
-  2. Xóa phần tử cuối (`removelast`).
-  3. Xóa tại vị trí bất kỳ $k \in [1, \text{size}]$ (`remove`).
-  4. Xóa theo Mã bài báo (`removeID`).
-  5. Xóa toàn bộ danh sách (`clear`).
-- **Chức năng 9: Sửa thông tin bài báo (`editID`)**: Tìm bài báo theo mã và hiển thị menu con đa cấp cho phép cập nhật: Tên bài báo, Số/Tập/Năm xuất bản, Thông tin tạp chí, Thêm tác giả mới, Xóa tác giả, hoặc Sửa đổi thông tin từng tác giả.
-- **Chức năng 10: Thống kê số lượng bài báo (`ThongKe`)**:
-  1. *Thống kê theo Năm xuất bản*: Tính tổng số bài báo theo từng năm cùng tỷ lệ phần trăm (%).
-  2. *Thống kê theo Loại tạp chí*: Phân nhóm theo phân hạng tạp chí (ISI-Q1, ISI-Q2, Scopus-Q1, Quốc gia...).
-  3. *Thống kê theo Nhà xuất bản*: Phân nhóm bài báo theo nhà xuất bản (IEEE, Elsevier, Springer, ACM, VAST...).
-  4. *Thống kê theo Tác giả*: Đếm số lượng công trình nghiên cứu mà từng tác giả tham gia và tỷ lệ đóng góp.
-  5. *Tất cả các thống kê*: Xuất trọn bộ 4 bảng phân tích thống kê trên.
+- **Chức năng 10: Xóa bài báo (`remove`)**: Hỗ trợ 5 cơ chế xóa (Xóa đầu, Xóa cuối, Xóa tại vị trí $k$, Xóa theo Mã BB, Xóa toàn bộ), có hiển thị chi tiết và **hỏi xác nhận trước khi xóa**, sau khi xóa hỏi người dùng có muốn tiếp tục xóa thêm không.
+- **Chức năng 11: Sửa thông tin bài báo (`editID`)**: Tìm bài báo theo mã (cho nhập lại ngay nếu mã sai) và mở menu cập nhật bài báo, tạp chí, hoặc tác giả (bao gồm sửa Tên, Đơn vị, Email, Học vị, Vai trò).
+- **Chức năng 12: Thống kê số lượng bài báo (`ThongKe`)**: Thống kê số lượng và tỷ lệ % theo Năm xuất bản, Loại tạp chí, Nhà xuất bản, và theo Tác giả (số bài báo đã góp mặt).
 
-### 2.4. Nhóm Tệp tin & Dữ liệu
-- **Khởi động**: Tự động đọc và nạp cơ sở dữ liệu từ file mặc định `dulieu_mau.txt`.
-- **Chức năng 11: Export dữ liệu ra file (`DuLieuFile::xuatFile`)**: Xuất toàn bộ danh sách liên kết hiện hành ra tệp tin text theo cấu trúc bản ghi chuẩn.
-- **Chức năng 12: Nạp lại dữ liệu từ file (`DuLieuFile::docFile`)**: Xóa sạch danh sách hiện tại trong RAM và nạp mới toàn bộ từ file chỉ định.
-- **Chức năng 13: Nạp thêm dữ liệu từ file (`DuLieuFile::themTuFile`)**: Đọc thêm các bài báo từ file khác nối tiếp vào danh sách hiện tại, có cơ chế tự động bỏ qua các bản ghi bị trùng mã bài báo.
+### 2.4. Nhóm Tệp tin (`File`, thư mục `records/`) & Lưu thay đổi trước khi thoát
+- **Vị trí lưu trữ chuẩn tại thư mục `records/`**: Mọi tệp dữ liệu và bản ghi đều được lưu trữ và đọc từ thư mục `records/` nằm cùng cấp với file `.exe` của chương trình (mặc định khi khởi động nạp từ `records/dulieu_mau.txt`).
+- **Tự động chuẩn hóa đường dẫn `records/` và đuôi `.txt` (`File::chuanHoaTenFile`)**: Người dùng chỉ cần nhập tên file (ví dụ `ketqua` hoặc `record_01`), chương trình tự động chuẩn hóa thành `records/ketqua.txt`, `records/record_01.txt`.
+- **Chức năng 13, 14, 15**: Export dữ liệu ra file (`File::xuatFile`), Nạp lại dữ liệu từ file (`File::docFile`), Nạp thêm dữ liệu từ file (`File::themTuFile`).
+- **Chức năng 0: Kiểm tra và hỏi lưu khi DB có sự thay đổi trước khi thoát (`xuLyLuuTruocKhiThoat`)**: Khi cơ sở dữ liệu trong bộ nhớ có bất kỳ sự thay đổi nào (thêm, chèn, sửa, xóa, sắp xếp, nạp thêm), trước khi thoát chương trình sẽ tự động hỏi ý kiến người dùng:
+  1. **Ghi đè** vào file hiện tại (`records/dulieu_mau.txt`).
+  2. **Lưu mới** sang một file khác trong thư mục `records/`.
+  3. **Huỷ bỏ không lưu** và thoát ngay.
+  4. **Quay lại menu chính (`0`)** nếu chưa muốn thoát.
 
 ---
 
@@ -119,14 +120,14 @@ Chương trình hoạt động theo mô hình hướng console phân tầng (Lay
        |                       |                       |
 +------v-------+        +------v-------+        +------v-------+
 | Lưu trữ File |        | Nhập liệu an |        |  Định dạng   |
-| (DuLieuFile) |        | toàn & Ngoại |        |    bảng      |
+|   (File.cpp) |        | toàn & Ngoại |        |    bảng      |
 | (FILE* I/O)  |        | lệ (LoiNgoaiLe)|      |  (DinhDang)  |
 +--------------+--------+--------------+--------+--------------+
 ```
 
-1. **Khởi động (Initialization):** `main()` gọi `DuLieuFile::docFile(FILE_MAC_DINH)`. Tệp `dulieu_mau.txt` được mở ở chế độ đọc, phân tích các dòng văn bản và nạp các đối tượng `BaiBaoKH` vào DSLK đơn. Nếu tệp không tồn tại, ngoại lệ `LoiNgoaiLe` được bắt gọn và chương trình bắt đầu với danh sách rỗng thay vì bị sự cố (crash).
-2. **Vòng lặp tương tác (Interactive Event Loop):** Hiển thị menu chính kèm sĩ số bài báo hiện tại. Người dùng nhập mã chức năng (0..13). Từng chức năng được đóng gói trong khối `try - catch (const LoiNgoaiLe& e)` riêng biệt, giúp bắt mọi lỗi nghiệp vụ (nhập sai kiểu dữ liệu, vượt biên, mã trùng, dữ liệu rỗng) và in thông báo rõ ràng mà không làm gián đoạn chương trình.
-3. **Kết thúc (Termination):** Khi người dùng chọn `0`, hệ thống gọi `BaiBaoKH::clear()` để giải phóng toàn bộ các node trên heap, thu hồi bộ nhớ mảng tác giả và chuỗi ký tự, tránh triệt để rò rỉ bộ nhớ (memory leaks).
+1. **Khởi động (Initialization):** `main()` gọi `File::docFile(FILE_MAC_DINH)`. Tệp `records/dulieu_mau.txt` được mở ở chế độ đọc, phân tích các dòng văn bản và nạp các đối tượng `BaiBaoKH` vào DSLK đơn. Nếu tệp không tồn tại, ngoại lệ `LoiNgoaiLe` được bắt gọn và chương trình bắt đầu với danh sách rỗng thay vì bị sự cố (crash).
+2. **Vòng lặp tương tác (Interactive Event Loop):** Hiển thị menu chính kèm sĩ số bài báo hiện tại và trạng thái thay đổi dữ liệu. Người dùng nhập mã chức năng (0..15). Từng chức năng được đóng gói trong khối `try - catch (const LoiNgoaiLe& e)` riêng biệt, giúp bắt mọi lỗi nghiệp vụ (nhập sai kiểu dữ liệu, vượt biên, mã trùng, dữ liệu rỗng) và in thông báo rõ ràng mà không làm gián đoạn chương trình.
+3. **Kết thúc (Termination):** Khi người dùng chọn `0`, nếu cơ sở dữ liệu có sự thay đổi chưa lưu (`dbThayDoi == true`), hệ thống sẽ hỏi người dùng chọn **Ghi đè**, **Lưu mới**, hoặc **Huỷ bỏ không lưu**, sau đó gọi `BaiBaoKH::clear()` để giải phóng toàn bộ các node trên heap, thu hồi bộ nhớ mảng tác giả và chuỗi ký tự, tránh triệt để rò rỉ bộ nhớ (memory leaks).
 
 ### 3.2. Cấu trúc dữ liệu Danh sách Liên kết Đơn (Singly Linked List)
 Chương trình sử dụng cấu trúc **Danh sách liên kết đơn nhúng trực tiếp (Intrusive Linked List)**:
@@ -136,14 +137,18 @@ Chương trình sử dụng cấu trúc **Danh sách liên kết đơn nhúng tr
   - `BaiBaoKH* tail`: Con trỏ trỏ tới phần tử cuối danh sách (giúp thao tác `addlast` đạt độ phức tạp $O(1)$).
   - `int size`: Biến đếm số lượng phần tử hiện có ($O(1)$ khi truy vấn kích thước danh sách).
 
-### 3.3. Cơ chế Lưu trữ và Phân tích cú pháp File (File Persistence)
-- **Định dạng lưu trữ:** Sử dụng tệp văn bản thuần (Text file) phân cách bằng ký tự `|` (Pipe-delimited).
-- **Cấu trúc phân cấp bản ghi:**
-  - Dòng 1: Bản ghi bài báo gồm 10 trường:  
-    `MaBB|TenBB|MaTC|TenTC|LoaiTC|NXB|SoXB|TapXB|NamXB|SoTacGia`
-  - Tiếp theo là $K$ dòng (với $K = \text{SoTacGia}$): Mỗi dòng mô tả 1 tác giả gồm 4 trường:  
-    `MaTG|TenTG|DonVi|Email`
-- **Bộ đọc tệp tùy biến:** `docDongFile()` đọc từng ký tự bằng `fgetc()`, tự động mở rộng bộ đệm đệm động `char*` gấp đôi kích thước khi chuỗi dài. Sử dụng mẫu RAII (`TapTin`) đảm bảo `FILE*` luôn được `fclose()` an toàn dù có ngoại lệ xảy ra.
+### 3.3. Cơ chế Lưu trữ và Phân tích cú pháp File (`File`, thư mục `records/`)
+- **Thư mục lưu trữ cố định (`records/`):** Tất cả các tệp bản ghi input/output đều nằm trong thư mục `records/` cùng cấp với file `.exe` của chương trình.
+- **Định dạng lưu trữ:** Sử dụng tệp văn bản thuần (Text file) phân cách bằng ký tự `|` (Pipe-delimited), giữa các bài báo có dòng kẻ phân cách trực quan `----------------------------------------------------------------------` để dễ quan sát.
+- **Cấu trúc phân cấp bản ghi (chương trình tự động đếm số lượng tác giả):**
+  - Dòng đầu của mỗi khối: Bản ghi bài báo gồm **9 trường** (không cần lưu chỉ số số lượng tác giả):  
+    `MaBB|TenBB|MaTC|TenTC|LoaiTC|NXB|SoXB|TapXB|NamXB`
+  - Các dòng tiếp theo ngay bên dưới: Mỗi dòng mô tả 1 tác giả gồm **6 trường**:  
+    `MaTG|TenTG|DonVi|Email|HocVi|VaiTro`
+  - Dòng ngăn cách kết thúc khối bài báo:  
+    `----------------------------------------------------------------------`
+- **Tự động đếm tác giả và chuẩn hóa đường dẫn file:** Khi đọc tệp, `File::themTuFile()` tự động nhận diện dòng 9 trường là tiêu đề bài báo mới và tự động đếm, cấp phát nối tiếp các dòng 6 trường bên dưới vào mảng động tác giả của bài báo đó. Hàm `File::chuanHoaTenFile()` tự động gắn tiền tố `records/` và hậu tố `.txt` nếu người dùng chỉ nhập tên tệp.
+- **Bộ đọc tệp tùy biến:** `docDongFile()` đọc từng ký tự bằng `fgetc()`, tự động mở rộng bộ đệm động `char*` gấp đôi kích thước khi chuỗi dài. Sử dụng mẫu RAII (`TapTin`) đảm bảo `FILE*` luôn được `fclose()` an toàn dù có ngoại lệ xảy ra.
 
 ### 3.4. Thuật toán Sắp xếp và Tra cứu
 - **Sắp xếp (`Sort::sort`):** Sử dụng thuật toán so sánh cặp đôi (Selection / Exchange Sort) duyệt qua hai con trỏ `i` và `j`. Khi cần hoán đổi, phương thức `Sort::swapData(a, b)` hoán đổi nội dung dữ liệu của 2 node qua toán tử gán sao chép sâu (`operator=`), đồng thời khôi phục lại liên kết con trỏ `next` gốc của từng node.
@@ -238,12 +243,12 @@ Trong C++ kinh điển, khi một lớp quản lý tài nguyên động qua con 
 | **`ThucThe`** | Abstract Base Class | Khuôn mẫu giao diện cơ sở cho tất cả thực thể dữ liệu trong hệ thống. | `getID()`, `Nhapthongtin()`, `Xuatthongtin()`, `Suathongtin()`, `toDong()`. |
 | **`String`** | Data Type Class | Lớp chuỗi ký tự tự quản lý bộ nhớ động qua `char*`, thay thế hoàn toàn `std::string`. | `data`, `length`, `compare()`, `toLower()`, `containsIgnoreCase()`, `substr()`, nạp chồng toán tử `+`, `==`, `[]`, `<<`. |
 | **`TapChi`** | Domain Entity | Mô tả thông tin tạp chí phát hành bài báo khoa học (kế thừa `ThucThe`). | `MaTapChi`, `TenTapChi`, `LoaiTapChi`, `NXB`, các hàm getter/setter, nhập/xuất/sửa. |
-| **`TacGia`** | Domain Entity | Mô tả thông tin tác giả nghiên cứu (kế thừa `ThucThe`). | `MaTacGia`, `TenTacGia`, `DonVi`, `Email`, kiểm tra tính hợp lệ của email. |
-| **`BaiBaoKH`** | Core Domain Entity & DSLK Node | Đại diện cho bài báo khoa học, đồng thời quản lý danh sách liên kết đơn các bài báo. | Quản lý `tapChi`, `dsTacGia`, `next`, static `head`, `tail`, `size`. Các hàm thêm, xóa, sửa, xuất bảng. |
-| **`Search`** | Utility / Service | Đóng gói toàn bộ thuật toán tra cứu bài báo khoa học. | `searchID()`, `searchName()`, `searchAuthorName()`, `searchJournalName()`, `searchPublisher()`, `searchYear()`. |
+| **`TacGia`** | Domain Entity | Mô tả thông tin tác giả nghiên cứu (kế thừa `ThucThe`). | `MaTacGia`, `TenTacGia`, `DonVi`, `Email`, `HocVi`, `VaiTro`, kiểm tra tính hợp lệ của email. |
+| **`BaiBaoKH`** | Core Domain Entity & DSLK Node | Đại diện cho bài báo khoa học, đồng thời quản lý danh sách liên kết đơn các bài báo. | Quản lý `tapChi`, `dsTacGia`, `next`, static `head`, `tail`, `size`. Các hàm thêm, xóa, sửa, xuất bảng 1 dòng/bài báo + 1 tác giả/dòng. |
+| **`Search`** | Utility / Service | Đóng gói toàn bộ thuật toán tìm kiếm, lọc bài báo và tra cứu/xuất tác giả. | `searchID()`, `searchName()`, `locBaiBao()`, `xuatTatCaTacGia()`, `traCuuTacGia()`. |
 | **`Sort`** | Utility / Service | Đóng gói thuật toán sắp xếp và chèn có thứ tự vào DSLK. | `sort()`, `addSorted()`, `compare()`, `swapData()`. |
 | **`ThongKe`** | Utility / Service | Tính toán số liệu thống kê và tỷ lệ phần trăm theo các chiều phân tích. | `ThongkeNam()`, `ThongkeLoai()`, `ThongkeNXB()`, `ThongkeTacGia()`. |
-| **`DuLieuFile`** | Persistence Service | Đọc và ghi dữ liệu ra tệp tin text theo định dạng phân cách trường. | `docFile()`, `themTuFile()`, `xuatFile()`, `xuatThemBaiBao()`. |
+| **`File`** | Persistence Service | Đọc và ghi dữ liệu ra tệp tin text trong thư mục `records/`. | `chuanHoaTenFile()`, `docFile()`, `themTuFile()`, `xuatFile()`, `xuatDanhSach()`, `xuatThemBaiBao()`. |
 | **`NhapLieu`** | Input Helper | Đọc dữ liệu từ bàn phím an toàn, chống trôi dòng, kiểm tra miền số nguyên. | `docSo()`, `docDong()`. |
 | **`DinhDang`** | Presentation Helper | Căn lề chuỗi (trái, phải, giữa), cắt chuỗi, vẽ bảng menu và lưới dữ liệu. | `canTrai()`, `canPhai()`, `canGiua()`, `duongKe()`, `inTieuDeMenu()`. |
 | **`LoiNgoaiLe`** | Exception Class | Lớp ngoại lệ tự định nghĩa dùng để truyền thông điệp lỗi nghiệp vụ qua `throw / catch`. | Thuộc tính `thongBao`, phương thức `what()`. |
@@ -281,6 +286,8 @@ classDiagram
         -String TenTacGia
         -String DonVi
         -String Email
+        -String HocVi
+        -String VaiTro
         +Nhapthongtin() void
         +Xuatthongtin() void
         +Suathongtin() void
@@ -312,8 +319,9 @@ classDiagram
     class Search {
         +searchID(ma) BaiBaoKH*$
         +searchName(ten) int$
-        +searchAuthorName(ten) int$
-        +searchYear(nam) int$
+        +xuatTatCaTacGia() void$
+        +traCuuTacGia(tc, key) int$
+        +locBaiBao(ds, n, tc, key, tu, den) int$
     }
 
     class Sort {
@@ -328,10 +336,12 @@ classDiagram
         +ThongkeTacGia() void$
     }
 
-    class DuLieuFile {
+    class File {
+        +chuanHoaTenFile(tenFile) String$
         +docFile(tenFile) int$
         +themTuFile(tenFile, boQua) int$
         +xuatFile(tenFile) int$
+        +xuatDanhSach(tenFile, ds, n) int$
     }
 
     class String {
@@ -358,13 +368,13 @@ classDiagram
     Search ..> BaiBaoKH : friend / uses
     Sort ..> BaiBaoKH : friend / uses
     ThongKe ..> BaiBaoKH : friend / uses
-    DuLieuFile ..> BaiBaoKH : friend / uses
-    DuLieuFile ..> ThucThe : Polymorphic call toDong()
+    File ..> BaiBaoKH : friend / uses
+    File ..> ThucThe : Polymorphic call toDong()
 
     BaiBaoKH ..> LoiNgoaiLe : throws
     TapChi ..> LoiNgoaiLe : throws
     TacGia ..> LoiNgoaiLe : throws
-    DuLieuFile ..> LoiNgoaiLe : throws
+    File ..> LoiNgoaiLe : throws
 ```
 
 ### 5.3. Đặc tả chi tiết chức năng của các hàm trong từng lớp và module
@@ -414,24 +424,20 @@ Là lớp gốc (Abstract Base Class) định nghĩa giao diện chung cho các 
 Đại diện cho một tác giả tham gia viết bài báo khoa học; được quản lý trong mảng động của từng `BaiBaoKH`:
 - **Hàm dựng (Constructors):**
   - `TacGia()`: Khởi tạo mặc định đối tượng tác giả với các thuộc tính chuỗi rỗng.
-  - `TacGia(String maTacGia, String tenTacGia, String donVi, String email)`: Khởi tạo tác giả với đầy đủ 4 thông tin và kiểm tra hợp lệ qua các hàm `set...`.
+  - `TacGia(String maTacGia, String tenTacGia, String donVi, String email, String hocVi = "TS", String vaiTro = "Dong tac gia")`: Khởi tạo tác giả với đầy đủ 6 thông tin và kiểm tra hợp lệ qua các hàm `set...`.
 - **Nhóm hàm truy vấn (Getters) & Kiểm tra:**
-  - `getMaTacGia() const`: Trả về mã tác giả (`MaTacGia`).
-  - `getTenTacGia() const`: Trả về họ tên tác giả (`TenTacGia`).
-  - `getDonVi() const`: Trả về đơn vị công tác của tác giả (`DonVi`).
-  - `getEmail() const`: Trả về địa chỉ thư điện tử (`Email`).
+  - `getMaTacGia() const`, `getTenTacGia() const`, `getDonVi() const`, `getEmail() const`, `getHocVi() const`, `getVaiTro() const`: Trả về mã tác giả, họ tên, đơn vị công tác, email, học vị và vai trò của tác giả.
   - `coDonVi() const`: Trả về `true` nếu tác giả có khai báo đơn vị công tác (`!DonVi.empty()`), ngược lại trả về `false`.
 - **Nhóm hàm cập nhật (Setters):**
-  - `setMaTacGia(String maTacGia)`: Kiểm tra mã tác giả không được để trống trước khi gán.
-  - `setTenTacGia(String tenTacGia)`: Kiểm tra tên tác giả không được để trống trước khi gán.
+  - `setMaTacGia(String maTacGia)`, `setTenTacGia(String tenTacGia)`, `setHocVi(String hocVi)`, `setVaiTro(String vaiTro)`: Kiểm tra không được để trống trước khi gán.
   - `setDonVi(String donVi)`: Gán tên đơn vị công tác (cho phép để trống nếu là nhà nghiên cứu độc lập).
   - `setEmail(String email)`: Kiểm tra tính hợp lệ của email (phải chứa ký tự `'@'` không nằm ở vị trí đầu hay cuối chuỗi, và không chứa khoảng trắng `' '`) trước khi gán; nếu sai ném `LoiNgoaiLe`.
 - **Nhóm hàm đa hình ghi đè (`override`) từ lớp cha `ThucThe`:**
-  - `Nhapthongtin() override`: Nhập Mã tác giả, Tên tác giả, Đơn vị công tác (cho phép rỗng) và Email từ bàn phím.
-  - `Xuatthongtin() const override`: In thông tin chi tiết của tác giả (nếu không có đơn vị sẽ hiển thị `"(khong co)"`).
-  - `Suathongtin() override`: Hiển thị menu chỉnh sửa thông tin tác giả (1. Tên tác giả, 2. Đơn vị công tác, 3. Email, 0. Hoàn tất).
+  - `Nhapthongtin() override` & `nhapThongTinVoiMa(const String& maTacGia)`: Nhập Mã tác giả, Tên tác giả, Đơn vị công tác (cho phép rỗng), Email, Học vị và Vai trò từ bàn phím.
+  - `Xuatthongtin() const override`: In đầy đủ 6 thông tin chi tiết của tác giả.
+  - `Suathongtin() override`: Hiển thị menu chỉnh sửa thông tin tác giả (1. Tên tác giả, 2. Đơn vị công tác, 3. Email, 4. Học vị, 5. Vai trò, 0. Quay lại).
   - `getID() const override`: Trả về mã định danh tác giả (`MaTacGia`).
-  - `toDong() const override`: Kết xuất chuỗi bản ghi `"MaTacGia|TenTacGia|DonVi|Email"` để ghi ra file.
+  - `toDong() const override`: Kết xuất chuỗi bản ghi 6 trường `"MaTacGia|TenTacGia|DonVi|Email|HocVi|VaiTro"` để ghi ra file.
 
 ---
 
@@ -460,9 +466,9 @@ Là lớp trung tâm của chương trình: vừa mô tả thực thể Bài bá
   - `Nhapthongtin() override`: Nhập toàn bộ thông tin bài báo, gọi `tc.Nhapthongtin()` để nhập tạp chí, nhập số lượng tác giả $n \ge 1$ và lặp $n$ lần gọi `tg.Nhapthongtin()` + `addTacGia(tg)`.
   - `Xuatthongtin() const override`: In khung chi tiết đầy đủ của bài báo, gọi `tapChi.Xuatthongtin()` và liệt kê từng tác giả (Mã, Tên, Đơn vị, Email).
   - `Suathongtin() override`: Hiển thị menu 8 tùy chọn cập nhật bài báo (1. Tên bài báo, 2. Số XB, 3. Tập XB, 4. Năm XB, 5. Thông tin tạp chí, 6. Thêm tác giả, 7. Xóa tác giả, 8. Sửa tác giả, 0. Hoàn tất).
-  - `xuatDong(int stt) const`: Xuất thông tin bài báo thành 1 dòng trong bảng 11 cột với số thứ tự `stt`, tự động căn trái/phải theo mảng độ rộng `DO_RONG`.
+  - `xuatDong(int stt) const`: Xuất thông tin bài báo vừa khớp trên 1 dòng màn hình console (`DO_RONG[11] = { 3, 5, 20, 5, 11, 6, 4, 3, 4, 8, 16 }`, tổng 119 ký tự): toàn bộ các trường ngoài tác giả chỉ ghi ở dòng đầu tiên, còn cột Tác giả in mỗi người 1 dòng; sau khi in hết các tác giả của bài báo mới kẻ đường ngăn cách và xuống bài báo tiếp theo.
   - `getID() const override`: Trả về mã bài báo (`MaBaiBao`).
-  - `toDong() const override`: Tạo khối văn bản nhiều dòng để ghi ra file: dòng đầu gồm 10 trường của bài báo và tạp chí (`tapChi.toDong()`), theo sau bởi `soTacGia` dòng thông tin của từng tác giả (`dsTacGia[i].toDong()`).
+  - `toDong() const override`: Tạo khối văn bản nhiều dòng để ghi ra file: dòng đầu gồm 9 trường của bài báo và tạp chí (`tapChi.toDong()`, không chứa chỉ số số lượng tác giả), theo sau bởi `soTacGia` dòng thông tin của từng tác giả (`dsTacGia[i].toDong()`).
 - **Nhóm hàm tĩnh nội bộ (`private static`) hỗ trợ cấu trúc Danh sách liên kết:**
   - `taoNut(const BaiBaoKH& bb)`: Cấp phát động một node `BaiBaoKH` mới trên heap từ bản sao của `bb` và đặt `next = nullptr`.
   - `kiemTra(const BaiBaoKH& bb)`: Kiểm tra điều kiện toàn vẹn trước khi thêm vào danh sách (mã không trống, mã bài báo chưa tồn tại trong danh sách qua `timID`, có ít nhất 1 tác giả, tạp chí hợp lệ).
@@ -511,16 +517,21 @@ Lớp tự cài đặt quản lý chuỗi ký tự động bằng con trỏ `cha
 ---
 
 #### 6. Lớp `LoiNgoaiLe` (`LoiNgoaiLe.h`, `LoiNgoaiLe.cpp`)
-Lớp biểu diễn ngoại lệ tự định nghĩa (thay thế `<stdexcept>`):
-- `LoiNgoaiLe(const String& thongBao)`: Khởi tạo ngoại lệ chứa thông điệp mô tả lỗi.
-- `what() const`: Trả về chuỗi thông báo lỗi `thongBao` để khối `catch` in ra màn hình.
+Lớp biểu diễn ngoại lệ tự định nghĩa (thay thế `<stdexcept>`), hỗ trợ phân biệt lỗi dữ liệu và tín hiệu thoát chức năng của người dùng:
+- `LoiNgoaiLe(const String& thongBao, bool laHuy = false)`: Khởi tạo ngoại lệ chứa thông điệp mô tả lỗi và cờ đánh dấu hủy thao tác.
+- `what() const`: Trả về chuỗi thông báo lỗi `thongBao`.
+- `laHuy() const`: Trả về `true` nếu ngoại lệ là tín hiệu người dùng chủ động chọn thoát khỏi chức năng hiện tại.
+- `taoHuy()` *(static)*: Sinh ngoại lệ đánh dấu thoát chức năng hiện tại (`laHuy = true`).
 
 ---
 
 #### 7. Lớp `NhapLieu` (`NhapLieu.h`, `NhapLieu.cpp`)
-Lớp tiện ích chứa các phương thức tĩnh (`static`) đảm bảo an toàn khi đọc dữ liệu từ bàn phím:
-- `docSo(const String& loiNhac, int nhoNhat, int lonNhat)`: In lời nhắc `loiNhac`, đọc một số nguyên từ `cin`. Tự động phát hiện lỗi nhập chữ cái, lỗi kết thúc luồng (`EOF`), dọn sạch bộ đệm `cin.clear()` / `cin.ignore()`, kiểm tra giá trị nằm trong đoạn `[nhoNhat, lonNhat]` và ném `LoiNgoaiLe` nếu vi phạm.
-- `docDong(const String& loiNhac, bool choPhepRong)`: In lời nhắc `loiNhac`, đọc 1 dòng văn bản qua `String::getline`. Nếu người dùng nhấn Enter bỏ trống khi `choPhepRong == false` thì ném `LoiNgoaiLe("Khong duoc de trong")`.
+Lớp tiện ích chứa các phương thức tĩnh (`static`) đảm bảo an toàn và phản hồi tức thời khi đọc dữ liệu từ bàn phím:
+- `hoiNhapLaiHayThoat(const String& thongBaoLoi)`: Ngay khi phát hiện dữ liệu nhập không hợp lệ, lập tức in thông báo lỗi và cho người dùng chọn `1. Nhap lai` (để nhập lại ngay trường vừa sai) hoặc `0. Thoat chuc nang hien tai` (ném `LoiNgoaiLe::taoHuy()`).
+- `docSo(const String& loiNhac, int nhoNhat, int lonNhat)`: Đọc một số nguyên trong vòng lặp kiểm tra tại chỗ; nếu nhập chữ hoặc số nằm ngoài đoạn `[nhoNhat, lonNhat]`, lập tức gọi `hoiNhapLaiHayThoat()` thay vì đợi nhập hết mới báo lỗi.
+- `docDong(const String& loiNhac, bool choPhepRong, bool choPhep0DeThoat = false)`: Đọc 1 dòng văn bản; nếu `choPhep0DeThoat == true` và người dùng nhập `"0"` thì thoát ngay chức năng hiện tại; nếu bỏ trống trường bắt buộc thì gọi `hoiNhapLaiHayThoat()` để cho nhập lại ngay.
+- `xacNhan(const String& cauHoi)`: Hỏi xác nhận từ người dùng (`1: Dong y, 0: Huy bo`) trước khi thực hiện các thao tác thêm, chèn, xóa, sửa, xuất/nạp file.
+- `hoiTiepTuc(const String& cauHoi)`: Hỏi người dùng có muốn lặp lại thao tác vừa thực hiện (`1: Tiep tuc, 0: Quay lai`) đối với các chức năng Thêm, Chèn, Xóa, Sửa.
 
 ---
 
@@ -539,17 +550,12 @@ Lớp tiện ích định dạng văn bản, căn lề bảng và vẽ khung gia
 ---
 
 #### 9. Lớp `Search` (`Search.h`, `Search.cpp`) — *Là lớp bạn (`friend class`) của `BaiBaoKH`*
-Chứa các phương thức tĩnh thực hiện chức năng tìm kiếm bài báo theo 9 tiêu chí:
-- `inKetQuaBaiBao(const String& key, int loai)` *(private static)*: Hàm dùng chung duyệt qua danh sách liên kết `BaiBaoKH::head`, đối sánh từ khóa `key` (bằng `containsIgnoreCase`) tùy theo mã `loai` (`1`: Tên bài báo, `2`: Tên tạp chí, `3`: Nhà xuất bản, `4`: Tên tác giả trong mảng `dsTacGia`, `5`: Đơn vị công tác của tác giả). Tự động in bảng kết quả và trả về số bài báo tìm thấy.
-- `searchID(const String& maBaiBao)`: Gọi `BaiBaoKH::timID(maBaiBao)` để tìm chính xác bài báo theo mã, trả về con trỏ `BaiBaoKH*`.
-- `searchName(const String& tenBaiBao)`: Tìm bài báo theo từ khóa tên bài báo (`loai = 1`).
-- `searchAuthorID(const String& maTacGia)`: Duyệt danh sách, gọi `p->coTacGia(maTacGia)` để lọc và in các bài báo có tác giả mang mã cần tìm.
-- `searchAuthorName(const String& tenTacGia)`: Tìm bài báo theo tên tác giả (`loai = 4`).
-- `searchAuthorUnit(const String& donVi)`: Tìm bài báo theo đơn vị công tác của tác giả (`loai = 5`).
-- `searchJournalID(const String& maTapChi)`: Duyệt danh sách, lọc các bài báo có mã tạp chí khớp chính xác (không phân biệt hoa thường) với `maTapChi`.
-- `searchJournalName(const String& tenTapChi)`: Tìm bài báo theo từ khóa tên tạp chí (`loai = 2`).
-- `searchPublisher(const String& nxb)`: Tìm bài báo theo từ khóa nhà xuất bản (`loai = 3`).
-- `searchYear(int namXuatBan)`: Duyệt danh sách, lọc và in các bài báo có `namxuatban == namXuatBan`.
+Chứa các phương thức tĩnh thực hiện chức năng tìm kiếm bài báo, lọc đa tiêu chí và tra cứu/xuất thông tin tác giả:
+- `inKetQuaBaiBao(const String& key, int loai)` *(private static)*: Hàm dùng chung duyệt qua danh sách liên kết `BaiBaoKH::head`, đối sánh từ khóa `key` (bằng `containsIgnoreCase`) tùy theo mã `loai` (`1`: Tên bài báo, `2`: Tên tạp chí, `3`: Nhà xuất bản, `4`: Tên tác giả, `5`: Đơn vị công tác, `6`: Học vị tác giả, `7`: Vai trò tác giả). Tự động in bảng kết quả và trả về số bài báo tìm thấy.
+- `searchID`, `searchName`, `searchAuthorID`, `searchAuthorName`, `searchAuthorUnit`, `searchAuthorDegree`, `searchAuthorRole`, `searchJournalID`, `searchJournalName`, `searchPublisher`, `searchYear`: Các hàm tìm kiếm bài báo theo 11 tiêu chí.
+- `xuatTatCaTacGia()`: Tổng hợp toàn bộ các tác giả phân biệt trên danh sách bài báo và in bảng 8 cột (`STT`, `Ma TG`, `Ten tac gia`, `Hoc vi`, `Vai tro`, `Don vi cong tac`, `Email`, `So BB` - số bài báo đã góp mặt).
+- `traCuuTacGia(int tieuChi, const String& tuKhoa)`: Tra cứu tác giả theo 6 tiêu chí (Mã, Tên, Đơn vị, Học vị, Vai trò, Email), xuất đầy đủ thông tin của tác giả kèm số lượng và danh sách từng bài báo mà tác giả đã góp mặt.
+- `locBaiBao(BaiBaoKH** dsLoc, int soLuongHienTai, int tieuChi, const String& tuKhoa, int tuSo, int denSo)`: Lọc danh sách bài báo theo 15 trường của Bài báo / Tạp chí / Tác giả và in bảng các bài báo hợp lệ.
 
 ---
 
@@ -571,48 +577,47 @@ Chứa các phương thức tĩnh thực hiện chức năng tìm kiếm bài b�
 
 #### 11. Lớp `ThongKe` (`ThongKe.h`, `ThongKe.cpp`) — *Là lớp bạn (`friend class`) của `BaiBaoKH`*
 Thực hiện phân tích thống kê số lượng và tỷ lệ phần trăm bài báo theo các tiêu chí:
-- `inDongThongKe(const String& nhom, int soLuong, int tong)` *(private static)*: Tính tỷ lệ phần trăm đến 1 chữ số thập phân (`nguyen = (soLuong * 100) / tong`, `le = ((soLuong * 1000) / tong) % 10`) và in dòng báo cáo căn lề chuẩn.
+- `inDongThongKe(const String& nhom, int soLuong, int tong)` *(private static)*: Tính tỷ lệ phần trăm đến 1 chữ số thập phân (`nguyen = (soLuong * 100) / tong`, `le = ((soLuong * 1000) / tong) % 10`) và in dòng báo cáo căn lề rộng 40 ký tự (`DinhDang::canTrai(nhom, 40)`).
 - `ThongkeNam()`: Duyệt danh sách, gom nhóm các bài báo có cùng `namxuatban` (bỏ qua các năm đã đếm ở các node phía trước), đếm tần suất và in tỷ lệ %.
 - `ThongkeLoai()`: Gom nhóm theo loại tạp chí (`tapChi.getLoaiTapChi()`), đếm số lượng bài báo thuộc từng phân hạng (`ISI-Q1`, `ISI-Q2`, `Scopus-Q1`, `Quoc gia`...) và in tỷ lệ %.
 - `ThongkeNXB()`: Gom nhóm theo nhà xuất bản (`tapChi.getNXB()`), đếm số bài báo của từng NXB và in tỷ lệ %.
-- `ThongkeTacGia()`: Duyệt qua từng tác giả trong từng bài báo, kiểm tra không đếm trùng mã tác giả đã xuất hiện trước đó, sau đó đếm tổng số bài báo mà tác giả đó tham gia trên toàn danh sách và in kết quả kèm tổng số tác giả phân biệt.
+- `ThongkeTacGia()`: Duyệt qua từng tác giả trong từng bài báo, kiểm tra không đếm trùng mã tác giả đã xuất hiện trước đó, sau đó đếm tổng số bài báo mà tác giả đó tham gia trên toàn danh sách và in kết quả kèm học vị và tổng số tác giả phân biệt.
 
 ---
 
-#### 12. Lớp `DuLieuFile` (`DuLieuFile.h`, `DuLieuFile.cpp`) — *Là lớp bạn (`friend class`) của `BaiBaoKH`*
-Đảm nhiệm việc đọc/ghi dữ liệu bền vững giữa bộ nhớ RAM và tệp văn bản `.txt`:
-- **Các cấu trúc RAII và hàm nội bộ (`anonymous namespace` trong `DuLieuFile.cpp`):**
+#### 12. Lớp `File` (`File.h`, `File.cpp`) — *Là lớp bạn (`friend class`) của `BaiBaoKH`*
+Đảm nhiệm việc đọc/ghi dữ liệu bền vững giữa bộ nhớ RAM và tệp văn bản `.txt` trong thư mục `records/`:
+- **Các cấu trúc RAII và hàm nội bộ (`anonymous namespace` trong `File.cpp`):**
   - `struct TapTin`: Quản lý con trỏ `FILE* fp` theo nguyên lý RAII — mở file bằng `fopen()` trong constructor (ném `LoiNgoaiLe` nếu không mở được) và tự động `fclose(fp)` trong destructor khi kết thúc hàm.
-  - `struct MangTacGiaTam`: Cấp phát mảng động `TacGia* ds` tạm thời phục vụ việc đọc danh sách tác giả của một bài báo, tự động `delete[] ds` trong destructor ngay cả khi có ngoại lệ xảy ra giữa chừng.
   - `docDongFile(FILE* fp, String& dong)`: Đọc từng ký tự bằng `fgetc(fp)` cho tới khi gặp `'\n'` hoặc `EOF`, tự động nhân đôi mảng đệm khi dòng dài.
+  - `laDongBoQua(const String& dong)`: Nhận diện và bỏ qua dòng trống, dòng chú thích (`#`) hoặc dòng kẻ phân cách giữa các bài báo (`---...`, `===...`).
   - `tachTruong(const String& dong, String* ds, int maxTruong)`: Tách một dòng văn bản thành các trường con dựa vào ký tự phân cách `'|'`.
   - `chuyenSo(const String& s, const char* tenTruong)`: Chuyển chuỗi ký tự sang số nguyên `int`, kiểm tra chặt chẽ từng ký tự số và ném ngoại lệ nếu trường bị rỗng hoặc chứa ký tự lạ.
-  - `ghiMotBaiBao(FILE* fp, const ThucThe& doiTuong)`: Nhận tham chiếu đa hình `const ThucThe&`, gọi `doiTuong.toDong()` và ghi xuống tệp qua `fputs()`.
+  - `luuBaiBaoTam(BaiBaoKH& bb, bool& dangDocBB, bool boQuaTrung, int& demThem)`: Hoàn tất và lưu bài báo vừa đọc vào cuối danh sách liên kết sau khi đã tự động đếm và nạp hết các dòng tác giả của bài báo đó.
+  - `ghiMotBaiBao(FILE* fp, const ThucThe& doiTuong)`: Nhận tham chiếu đa hình `const ThucThe&`, gọi `doiTuong.toDong()` kèm dòng kẻ ngăn cách `----------------------------------------------------------------------` và ghi xuống tệp qua `fputs()`.
 - **Nhóm hàm công khai (`public static`):**
-  - `themTuFile(const String& tenFile, bool boQuaTrung)`: Đọc tệp dữ liệu từng bài báo (bỏ qua dòng trống hoặc dòng comment bắt đầu bằng `'#'`), tách 10 trường của dòng bài báo và lặp đọc `soTG` dòng tác giả (4 trường/dòng), tạo đối tượng `BaiBaoKH` và thêm vào cuối danh sách. Nếu mã bài báo đã tồn tại: bỏ qua nếu `boQuaTrung == true`, hoặc ném ngoại lệ nếu `boQuaTrung == false`.
-  - `docFile(const String& tenFile)`: Kiểm tra tệp tồn tại, xóa trắng danh sách hiện tại (`BaiBaoKH::clear()`) và gọi `themTuFile(tenFile, false)` để nạp mới toàn bộ dữ liệu.
-  - `xuatFile(const String& tenFile)`: Mở tệp ở chế độ ghi đè (`"w"`), duyệt từ `head` đến cuối danh sách để ghi toàn bộ bài báo ra tệp, trả về số bài báo đã xuất.
+  - `chuanHoaTenFile(const String& tenFile)`: Tự động chuẩn hóa tên tệp về thư mục `records/` nằm cùng cấp với file `.exe` và nối thêm đuôi `.txt` nếu chưa có (ví dụ `"dulieu_mau"` $\to$ `"records/dulieu_mau.txt"`).
+  - `themTuFile(const String& tenFile, bool boQuaTrung)`: Đọc tệp dữ liệu từng bài báo (dòng bài báo 9 trường không cần chỉ số số tác giả, chương trình tự động đếm các dòng tác giả 6 trường theo sau), tạo đối tượng `BaiBaoKH` và thêm vào cuối danh sách.
+  - `docFile(const String& tenFile)`: Chuẩn hóa tên tệp, kiểm tra tệp tồn tại, xóa trắng danh sách hiện tại (`BaiBaoKH::clear()`) và gọi `themTuFile(tenChuan, false)` để nạp mới toàn bộ dữ liệu.
+  - `xuatFile(const String& tenFile)`: Chuẩn hóa tên tệp, mở tệp ở chế độ ghi đè (`"w"`), duyệt từ `head` đến cuối danh sách để ghi toàn bộ bài báo ra tệp trong thư mục `records/`.
+  - `xuatDanhSach(const String& tenFile, BaiBaoKH* const* ds, int soLuong)`: Xuất danh sách các bài báo đã lọc (`ds[0..soLuong-1]`) ra tệp mới trong thư mục `records/`.
   - `xuatThemBaiBao(const String& tenFile, const BaiBaoKH& bb)`: Mở tệp ở chế độ ghi nối tiếp (`"a"`) và ghi thêm một bài báo `bb` vào cuối tệp.
 
 ---
 
 #### 13. Các hàm điều phối giao diện và luồng chương trình trong `main.cpp`
 Tệp `main.cpp` đóng vai trò tầng điều khiển (Controller / UI), kết nối người dùng với các lớp nghiệp vụ:
-- `hienMenu()`: Tạo tiêu đề động hiển thị số lượng bài báo hiện có (`BaiBaoKH::getSize()`) và vẽ bảng menu 2 cột gồm 13 chức năng.
-- `xemChiTiet(const ThucThe& doiTuong)`: Minh họa tính đa hình động — nhận tham chiếu lớp cơ sở `ThucThe` và kích hoạt hàm ảo `doiTuong.Xuatthongtin()`.
-- `nhapBaiBaoMoi(BaiBaoKH& bb)`: Minh họa tính đa hình động — quy chiếu đối tượng `BaiBaoKH` về tham chiếu `ThucThe& t = bb;` rồi gọi `t.Nhapthongtin()`.
-- `chucNangThem(bool dau)`: Điều phối chức năng 2 (`dau == true` $\to$ `addfirst`) và chức năng 3 (`dau == false` $\to$ `addlast`).
-- `chucNangChenViTri()`: Điều phối chức năng 4 — nhập vị trí $k \in [1, \text{size} + 1]$, nhập bài báo mới và gọi `BaiBaoKH::add(k, bb)`.
-- `hienTieuChi()`: In bảng menu phụ liệt kê 7 tiêu chí sắp xếp.
-- `chucNangChenCoThuTu()`: Điều phối chức năng 5 — chọn tiêu chí, chiều sắp xếp, nhập bài báo và gọi `Sort::addSorted()`.
-- `chucNangTimKiem()`: Điều phối chức năng 6 — hiển thị menu 9 tiêu chí tìm kiếm, đọc từ khóa/năm và gọi hàm tương ứng của lớp `Search`.
-- `chucNangSapXep()`: Điều phối chức năng 7 — chọn tiêu chí và thứ tự, gọi `Sort::sort()` rồi in lại danh sách sau khi sắp xếp.
-- `chucNangXoa()`: Điều phối chức năng 8 — hiển thị menu 5 kiểu xóa (xóa đầu, xóa cuối, xóa vị trí $k$, xóa theo mã, xóa tất cả) và gọi các hàm xóa của `BaiBaoKH`.
-- `chucNangSua()`: Điều phối chức năng 9 — nhập mã bài báo cần sửa, tìm kiếm, hiển thị chi tiết trước khi sửa, gọi `BaiBaoKH::editID()` và in lại chi tiết sau khi sửa.
-- `chucNangThongKe()`: Điều phối chức năng 10 — chọn 1 trong 4 loại thống kê hoặc chọn `5` để chạy đồng loạt cả 4 hàm của lớp `ThongKe`.
-- `chucNangExport()`: Điều phối chức năng 11 — nhập tên file đích và gọi `DuLieuFile::xuatFile()`.
-- `chucNangNap(bool thayThe)`: Điều phối chức năng 12 (`thayThe == true` $\to$ `docFile`) và chức năng 13 (`thayThe == false` $\to$ `themTuFile`).
-- `main()`: Điểm khởi đầu chương trình — tự động nạp dữ liệu từ `dulieu_mau.txt`, chạy vòng lặp `do-while` nhận lựa chọn từ người dùng trong khối `try-catch (const LoiNgoaiLe& e)`, và dọn dẹp bộ nhớ bằng `BaiBaoKH::clear()` trước khi thoát.
+- `hienMenu()`: Tạo tiêu đề động hiển thị số lượng bài báo hiện có (`BaiBaoKH::getSize()`), trạng thái thay đổi chưa lưu (`dbThayDoi`) và vẽ bảng menu 2 cột gồm 15 chức năng.
+- `xemChiTiet(const ThucThe& doiTuong)` & `nhapBaiBaoMoi(BaiBaoKH& bb)`: Minh họa tính đa hình động qua tham chiếu lớp cơ sở `ThucThe`.
+- `chucNangThem(bool dau)`, `chucNangChenViTri()`, `chucNangChenCoThuTu()`: Điều phối các chức năng thêm/chèn (2, 3, 4, 5), cập nhật `dbThayDoi = true` khi có thay đổi.
+- `chucNangTimKiem()`: Điều phối chức năng 6 — tìm kiếm bài báo theo 11 tiêu chí.
+- `chucNangLoc()` & `xuatKetQuaLocRaFile()`: Điều phối chức năng 7 — lọc bài báo theo 15 trường của Bài báo / Tạp chí / Tác giả, hiển thị danh sách đã lọc và cho phép xuất ra file mới trong `records/` hoặc lọc tiếp / quay lại menu chính.
+- `chucNangSapXep()`: Điều phối chức năng 8 — sắp xếp danh sách bài báo và đánh dấu `dbThayDoi = true`.
+- `chucNangTacGia()`: Điều phối chức năng 9 — xuất tất cả tác giả kèm đầy đủ thông tin & số bài báo góp mặt, hoặc tra cứu chi tiết tác giả theo 6 tiêu chí.
+- `chucNangXoa()`, `chucNangSua()`, `chucNangThongKe()`: Điều phối chức năng 10 (Xóa), 11 (Sửa), 12 (Thống kê).
+- `chucNangExport()`, `chucNangNap(bool thayThe)`: Điều phối chức năng 13, 14, 15 (tương tác file trong `records/`).
+- `xuLyLuuTruocKhiThoat()`: Kiểm tra cờ `dbThayDoi` khi người dùng chọn thoát (`0`); nếu có thay đổi chưa lưu sẽ hỏi người dùng chọn **1. Ghi đè**, **2. Lưu ra file mới**, **3. Huỷ bỏ không lưu**, hoặc **0. Quay lại**.
+- `main()`: Điểm khởi đầu chương trình — tự động nạp dữ liệu từ `records/dulieu_mau.txt`, chạy vòng lặp điều khiển chính và giải phóng bộ nhớ `BaiBaoKH::clear()` trước khi kết thúc.
 
 ---
 
@@ -654,126 +659,62 @@ Tệp `main.cpp` đóng vai trò tầng điều khiển (Controller / UI), kết
 ### 7.1. Quá trình biên dịch
 Chương trình được biên dịch từ mã nguồn gốc bằng trình biên dịch `g++` (Rev3, Built by MSYS2 project, GCC 16.2.0) với đầy đủ các cờ cảnh báo nghiêm ngặt:
 ```powershell
-g++ -Wall -Wextra -std=c++11 -o main.exe BaiBaoKH.cpp DinhDang.cpp DuLieuFile.cpp LoiNgoaiLe.cpp NhapLieu.cpp Search.cpp Sort.cpp String.cpp TacGia.cpp TapChi.cpp ThongKe.cpp main.cpp
+g++ -Wall -Wextra -std=c++11 -o main.exe BaiBaoKH.cpp DinhDang.cpp File.cpp LoiNgoaiLe.cpp NhapLieu.cpp Search.cpp Sort.cpp String.cpp TacGia.cpp TapChi.cpp ThongKe.cpp main.cpp
 ```
 **Kết quả:** Mã nguồn biên dịch hoàn tất **100% thành công**, sinh ra tệp thực thi `main.exe` với **0 lỗi (errors)** và **0 cảnh báo (warnings)**.
 
-### 7.2. Bộ dữ liệu thử nghiệm đầu vào (20 bản ghi)
-Bộ dữ liệu gồm **20 bài báo khoa học hoàn chỉnh** thuộc nhiều lĩnh vực (Trí tuệ nhân tạo, Năng lượng, Xử lý ngôn ngữ tự nhiên, IoT, Robot tự hành, Blockchain, An toàn thông tin, Mạng 6G...), được lưu tại:
-- Tệp nạp mặc định: `dulieu_mau.txt`
-- Tệp dữ liệu độc lập: `dulieu_20_records.txt`
-- 20 tệp bản ghi riêng lẻ: thư mục `records/record_01.txt` đến `records/record_20.txt`
+### 7.2. Bộ dữ liệu thử nghiệm đầu vào (20 bản ghi trong thư mục `records/`)
+Bộ dữ liệu gồm **20 bài báo khoa học kinh điển** trong lĩnh vực Học máy, Học sâu, Thị giác máy tính và Trí tuệ nhân tạo (với 46 tác giả khác nhau), được lưu theo định dạng mới (9 trường bài báo, 6 trường tác giả gồm Mã, Tên, Đơn vị, Email, Học vị, Vai trò; chương trình tự động đếm tác giả; có dòng kẻ ngăn cách `----------------------------------------------------------------------` giữa các bài báo) tại thư mục `records/` cùng cấp với file `.exe`:
+- Tệp nạp mặc định: `records/dulieu_mau.txt`
+- 20 tệp bản ghi tại thư mục: `records/record_01.txt` đến `records/record_20.txt`
 
 #### Bảng tóm tắt 20 bản ghi đầu vào:
-| STT | Mã BB | Tên bài báo khoa học | Tạp chí | Phân loại | Năm | NXB | Tác giả |
-| :-: | :---: | :--- | :--- | :---: | :-: | :--- | :--- |
-| 1 | BB001 | Deep Learning for Medical Image Segmentation | IEEE Trans. Medical Imaging | ISI-Q1 | 2023 | IEEE | Nguyen Van An, Tran Thi Binh |
-| 2 | BB002 | Optimization of Smart Grid Energy Management | Applied Energy | Scopus-Q1 | 2022 | Elsevier | Le Hoang Nam, Nguyen Van An, Pham Minh Duc |
-| 3 | BB003 | Vietnamese NLP with Transformers | J. Comp. Sci. & Cybernetics | Quoc gia | 2024 | VAST | Tran Thi Binh, Hoang Gia Huy |
-| 4 | BB004 | Lightweight Cryptography for IoT Devices | IEEE IoT Journal | ISI-Q1 | 2024 | IEEE | Vo Thanh Tung |
-| 5 | BB005 | Autonomous Drone Navigation in GPS-Denied Env. | Autonomous Robots | ISI-Q2 | 2023 | Springer | Le Hoang Nam, Vo Thanh Tung |
-| 6 | BB006 | Federated Learning for Privacy-Preserving Health | IEEE Trans. Medical Imaging | ISI-Q1 | 2024 | IEEE | Dang Minh Tuan, Nguyen Van An |
-| 7 | BB007 | Blockchain-Enabled Supply Chain Traceability | Computers & Industrial Eng. | Scopus-Q1 | 2023 | Elsevier | Phan Van Khoa, Pham Minh Duc, Vu Thi Mai |
-| 8 | BB008 | Cyber Threat Detection Using Graph Neural Net | IEEE Trans. Info. Forensics | ISI-Q1 | 2024 | IEEE | Bui Quoc Bao, Vo Thanh Tung |
-| 9 | BB009 | Hybrid Renewable Energy Microgrid Battery | Applied Energy | Scopus-Q1 | 2023 | Elsevier | Le Hoang Nam, Dinh Trong Hieu |
-| 10 | BB010 | Edge Computing Architecture Traffic Surveillance | ACM Trans. Embedded Comp. | ISI-Q2 | 2023 | ACM | Ngo Duc Thang, Hoang Gia Huy |
-| 11 | BB011 | Automated Vulnerability Assessment Smart Contracts| J. Systems and Software | Scopus-Q1 | 2024 | Elsevier | Bui Quoc Bao, Doan Minh Quang |
-| 12 | BB012 | Deep Reinforcement Learning Robotic Arm | Autonomous Robots | ISI-Q2 | 2024 | Springer | Le Hoang Nam, Luong Xuan Truong, Dang Minh Tuan |
-| 13 | BB013 | Quantum Key Distribution Optical Satellite | Physical Review Applied | ISI-Q1 | 2024 | APS | Nguyen Huu Phuoc, Vo Thanh Tung |
-| 14 | BB014 | Machine Learning Flood Forecasting Vietnam | J. Comp. Sci. & Cybernetics | Quoc gia | 2024 | VAST | Nguyen Van An, Trinh Dinh Phuc |
-| 15 | BB015 | Low-Latency 6G Wireless Terahertz Band | IEEE Wireless Comm. Letters | ISI-Q1 | 2024 | IEEE | Cao Viet Bach |
-| 16 | BB016 | Semantic Segmentation Satellite Imagery | ISPRS J. Photogrammetry | ISI-Q1 | 2023 | Elsevier | Tran Thi Binh, Chu Thi Lan |
-| 17 | BB017 | Secure Multi-Party Computation Genomic | IEEE Trans. Info. Forensics | ISI-Q1 | 2024 | IEEE | Bui Quoc Bao, Dang Minh Tuan, Ha Thi Thuy |
-| 18 | BB018 | Knowledge Graph Historical Documents | TC KH&CN Da Nang | Quoc gia | 2023 | DH Da Nang | Ta Quang Trung, Nguyen Van An |
-| 19 | BB019 | Energy-Efficient Task Offloading Vehicular Fog | IEEE IoT Journal | ISI-Q1 | 2024 | IEEE | Vo Thanh Tung, Ngo Duc Thang |
-| 20 | BB020 | Explainable AI Credit Risk Scoring Banking | Expert Systems with Apps | Scopus-Q1 | 2024 | Elsevier | Phan Van Khoa, Tran Thi Binh |
+| STT | Mã BB | Tên bài báo khoa học | Tạp chí | Phân loại | Năm | NXB | Số TG |
+| :-: | :---: | :--- | :--- | :---: | :-: | :--- | :-: |
+| 1 | BB001 | Deep learning | Nature | ISI-Q1 | 2015 | Nature Portfolio | 3 |
+| 2 | BB002 | Mastering the game of Go with deep neural networks and tree search | Nature | ISI-Q1 | 2016 | Nature Portfolio | 3 |
+| 3 | BB003 | Mastering the game of Go without human knowledge | Nature | ISI-Q1 | 2017 | Nature Portfolio | 3 |
+| 4 | BB004 | Highly accurate protein structure prediction with AlphaFold | Nature | ISI-Q1 | 2021 | Nature Portfolio | 3 |
+| 5 | BB005 | Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks | IEEE TPAMI | ISI-Q1 | 2017 | IEEE | 4 |
+| 6 | BB006 | Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition | IEEE TPAMI | ISI-Q1 | 2015 | IEEE | 4 |
+| 7 | BB007 | Mask R-CNN | IEEE TPAMI | ISI-Q1 | 2020 | IEEE | 4 |
+| 8 | BB008 | Fully Convolutional Networks for Semantic Segmentation | IEEE TPAMI | ISI-Q1 | 2017 | IEEE | 3 |
+| 9 | BB009 | DeepLab: Semantic Image Segmentation with Deep Convolutional Nets... | IEEE TPAMI | ISI-Q1 | 2018 | IEEE | 4 |
+| 10 | BB010 | SegNet: A Deep Convolutional Encoder-Decoder Architecture... | IEEE TPAMI | ISI-Q1 | 2017 | IEEE | 3 |
+| 11 | BB011 | ImageNet Classification with Deep Convolutional Neural Networks | Comm. of the ACM | ISI-Q1 | 2017 | ACM | 3 |
+| 12 | BB012 | Generative Adversarial Networks | Comm. of the ACM | ISI-Q1 | 2020 | ACM | 4 |
+| 13 | BB013 | Dropout: A Simple Way to Prevent Neural Networks from Overfitting | JMLR | ISI-Q1 | 2014 | JMLR | 4 |
+| 14 | BB014 | Latent Dirichlet Allocation | JMLR | ISI-Q1 | 2003 | JMLR | 3 |
+| 15 | BB015 | Visualizing Data using t-SNE | JMLR | ISI-Q1 | 2008 | JMLR | 2 |
+| 16 | BB016 | Scikit-learn: Machine Learning in Python | JMLR | ISI-Q1 | 2011 | JMLR | 3 |
+| 17 | BB017 | Long Short-Term Memory | Neural Computation | ISI-Q1 | 1997 | MIT Press | 2 |
+| 18 | BB018 | Support-Vector Networks | Machine Learning | ISI-Q1 | 1995 | Springer | 2 |
+| 19 | BB019 | Random Forests | Machine Learning | ISI-Q1 | 2001 | Springer | 1 |
+| 20 | BB020 | Gradient-Based Learning Applied to Document Recognition | Proc. of the IEEE | ISI-Q1 | 1998 | IEEE | 4 |
 
 ### 7.3. Minh chứng kết quả chạy thử các chức năng chính
 
-#### A. Khởi động và Nạp dữ liệu tự động
-Chương trình đọc tệp dữ liệu mẫu `dulieu_mau.txt`, nạp thành công 20 bản ghi vào bộ nhớ RAM:
+#### A. Khởi động và Nạp dữ liệu tự động từ `records/` (tự động đếm tác giả)
+Chương trình đọc tệp dữ liệu mẫu `records/dulieu_mau.txt`, tự động đếm số tác giả của từng bài báo và nạp thành công 20 bản ghi vào bộ nhớ RAM:
 ```text
-Da nap 20 bai bao tu file 'dulieu_mau.txt'.
+Da nap 20 bai bao tu file 'records/dulieu_mau.txt'.
 ```
 
-#### B. Chức năng Thống kê đa chiều (Chức năng 10 -> Lựa chọn 5)
-Kết quả phân tích thống kê tự động tính toán tổng số và phần trăm đóng góp:
+#### B. Chức năng Xuất dữ liệu ra file trong `records/` (Chức năng 13) & Lọc dữ liệu (Chức năng 7)
+Người dùng chỉ cần nhập tên file `export_test` (không cần gõ `records/` hay `.txt`), chương trình tự động chuẩn hóa thành `records/export_test.txt`:
 ```text
-=== THONG KE THEO NAM XUAT BAN ===
-2023                         7  (35.0%)
-2022                         1  (5.0%)
-2024                        12  (60.0%)
-Tong: 20 bai bao
-
-=== THONG KE THEO LOAI TAP CHI ===
-ISI-Q1                       9  (45.0%)
-Scopus-Q1                    5  (25.0%)
-Quoc gia                     3  (15.0%)
-ISI-Q2                       3  (15.0%)
-Tong: 20 bai bao
-
-=== THONG KE THEO NHA XUAT BAN ===
-IEEE                         7  (35.0%)
-Elsevier                     6  (30.0%)
-VAST                         2  (10.0%)
-Springer                     2  (10.0%)
-ACM                          1  (5.0%)
-APS                          1  (5.0%)
-DH Da Nang                   1  (5.0%)
-Tong: 20 bai bao
-
-=== THONG KE SO BAI BAO THEO TAC GIA ===
-TG01 - Nguyen Van An         5  (25.0%)
-TG02 - Tran Thi Binh         4  (20.0%)
-TG03 - Le Hoang Nam          4  (20.0%)
-TG04 - Pham Minh Duc         2  (10.0%)
-TG05 - Hoang Gia Huy         2  (10.0%)
-TG06 - Vo Thanh Tung         5  (25.0%)
-TG07 - Dang Minh Tuan        3  (15.0%)
-TG08 - Phan Van Khoa         2  (10.0%)
-TG09 - Vu Thi Mai            1  (5.0%)
-TG10 - Bui Quoc Bao          3  (15.0%)
-TG11 - Dinh Trong Hieu       1  (5.0%)
-TG12 - Ngo Duc Thang         2  (10.0%)
-TG13 - Doan Minh Quang       1  (5.0%)
-TG14 - Luong Xuan Truong     1  (5.0%)
-TG15 - Nguyen Huu Phuoc      1  (5.0%)
-TG16 - Trinh Dinh Phuc       1  (5.0%)
-TG17 - Cao Viet Bach         1  (5.0%)
-TG18 - Chu Thi Lan           1  (5.0%)
-TG19 - Ha Thi Thuy           1  (5.0%)
-TG20 - Ta Quang Trung        1  (5.0%)
-Tong: 20 tac gia, 20 bai bao
+Nhap ten file xuat (luu tai records/, khong can .txt, 0 de thoat): export_test
+Xac nhan xuat du lieu ra file 'records/export_test.txt'? (1: Dong y, 0: Huy bo): 1
+Da export 20 bai bao ra file 'records/export_test.txt'.
 ```
-
-#### C. Chức năng Tra cứu chi tiết theo Mã (Chức năng 6 -> Tiêu chí 1)
-Tra cứu mã `BB006`:
+Nội dung tệp xuất ra không chứa chỉ số số lượng tác giả, mỗi dòng tác giả gồm 6 trường (có Học vị và Vai trò) và có đường kẻ ngăn cách rõ ràng giữa các bài báo:
 ```text
--------------------------------------
-Ma bai bao  : BB006
-Ten bai bao : Federated Learning for Privacy-Preserving Healthcare
-Ma tap chi  : TC01
-Ten tap chi : IEEE Transactions on Medical Imaging
-Loai tap chi: ISI-Q1
-Nha xuat ban: IEEE
-So xuat ban : 5
-Tap xuat ban: 43
-Nam xuat ban: 2024
-Tac gia     : 2 nguoi
-  - TG07 : Dang Minh Tuan | DH Cong Nghe - VNU | dmtuan@vnu.edu.vn
-  - TG01 : Nguyen Van An | DH Bach Khoa Da Nang | nvan@dut.udn.vn
--------------------------------------
-Tim thay 1 mau tin.
+BB001|Deep learning|TC01|Nature|ISI-Q1|Nature Portfolio|7553|521|2015
+TG01|Yann LeCun|New York University|yann@cs.nyu.edu|GS.TS|Tac gia chinh
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia lien he
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Dong tac gia
+----------------------------------------------------------------------
 ```
-
-#### D. Chức năng Sắp xếp theo Năm xuất bản giảm dần (Chức năng 7)
-Chương trình sắp xếp toàn bộ danh sách đưa các bài báo năm 2024 lên đầu (BB003, BB004, BB006, BB008, BB011, BB012, BB013, BB014, BB015, BB017, BB019, BB020), tiếp theo là năm 2023, và cuối cùng là năm 2022 (BB002).
-
-#### E. Chức năng Xuất dữ liệu ra file (Chức năng 11)
-```text
-Da export 20 bai bao ra file 'export_test.txt'.
-```
-Tệp tin được xuất ra đúng chuẩn định dạng với đầy đủ 20 bài báo và danh sách tác giả tương ứng.
 
 ---
 

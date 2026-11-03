@@ -1,7 +1,7 @@
 class Search;
 class Sort;
 class ThongKe;
-class DuLieuFile;
+class File;
 
 // Tieu chi sap xep / chen co thu tu bai bao
 enum TieuChi { THEO_MA = 1, THEO_TEN, THEO_MATACGIA, THEO_MATAPCHI, THEO_TENTAPCHI, THEO_NXB, THEO_NAM };
@@ -29,6 +29,7 @@ class BaiBaoKH : public ThucThe
 
         void giaiPhong();
         void sao(const BaiBaoKH& other);
+        void nhapMotTacGia(bool xacNhanTruocKhiLuu);
 
         static BaiBaoKH* taoNut(const BaiBaoKH& bb);
         static void kiemTra(const BaiBaoKH& bb);
@@ -38,7 +39,7 @@ class BaiBaoKH : public ThucThe
         friend class Search;
         friend class Sort;
         friend class ThongKe;
-        friend class DuLieuFile;
+        friend class File;
     public:
         BaiBaoKH();
         BaiBaoKH(String maBaiBao, String tenBaiBao, const TapChi& tapChi,
@@ -67,6 +68,7 @@ class BaiBaoKH : public ThucThe
         void setTapChi(const TapChi& tc);
 
         void addTacGia(const TacGia& tg);
+        void ghiDeTacGia(const TacGia& tg);
         void removeTacGia(const String& maTacGia);
         void suaTacGia(const String& maTacGia);
 

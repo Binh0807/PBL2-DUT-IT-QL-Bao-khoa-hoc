@@ -12,7 +12,7 @@ void ThongKe::inDongThongKe(const String& nhom, int soLuong, int tong)
 {
     int nguyen = tong > 0 ? (soLuong * 100) / tong : 0;
     int le = tong > 0 ? ((soLuong * 1000) / tong) % 10 : 0;
-    cout << DinhDang::canTrai(nhom, 25) << DinhDang::canPhai(soLuong, 5)
+    cout << DinhDang::canTrai(nhom, 40) << DinhDang::canPhai(soLuong, 5)
          << "  (" << nguyen << "." << le << "%)\n";
 }
 
@@ -84,7 +84,7 @@ void ThongKe::ThongkeTacGia()
             for (BaiBaoKH* b = p; b; b = b->next) {
                 if (b->coTacGia(tg.getMaTacGia())) dem++;
             }
-            inDongThongKe(tg.getMaTacGia() + " - " + tg.getTenTacGia(), dem, BaiBaoKH::size);
+            inDongThongKe(tg.getMaTacGia() + " - " + tg.getTenTacGia() + " (" + tg.getHocVi() + ")", dem, BaiBaoKH::size);
         }
     }
     cout << "Tong: " << soTacGiaKhacNhau << " tac gia, " << BaiBaoKH::size << " bai bao\n";
