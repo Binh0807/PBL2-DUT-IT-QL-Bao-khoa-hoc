@@ -1,24 +1,29 @@
-BB034|Spatiotemporal Graph Networks for Urban Air Quality Prediction|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|10|86|2024|1
-TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
-BB035|Reconfigurable Intelligent Surfaces for Millimeter-Wave MIMO|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|103|2021|2
-TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
-TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
-BB036|Hyperspectral Image Classification Using 3D Convolutional Networks|TC02|Applied Energy|Scopus-Q1|Elsevier|14|120|2022|3
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
-TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
-BB037|Homomorphic Encryption for Outsourced Medical Cloud Computing|TC05|Autonomous Robots|ISI-Q2|Springer|1|137|2023|2
-TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
-TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
-BB038|Speech Recognition for Central Vietnamese Dialects Using Conformer|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|154|2024|2
-TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
-TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
-BB039|Cooperative Caching in Software-Defined Vehicular Networks|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|171|2021|3
-TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
-TG22|Ly Thanh Thao||ltthao@independent.vn
-TG04|Pham Minh Duc||pmduc@research.org
-BB040|Causal Inference Models for Customer Churn Prediction|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|188|2022|1
-TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
-BB041|Self-Supervised Contrastive Learning for Chest X-Ray Screening|TC02|Applied Energy|Scopus-Q1|Elsevier|9|205|2023|2
-TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
-TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+BB034|Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|140|21|2020|3
+TG74|Colin Raffel|Google Brain|craffel@google.com
+TG75|Noam Shazeer|Google Brain|noam@google.com
+TG76|Adam Roberts|Google Brain|adarob@google.com
+BB035|Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations|TC11|Journal of Computational Physics|ISI-Q1|Elsevier|1|378|2019|3
+TG77|Maziar Raissi|Brown University|maziar_raissi@brown.edu
+TG78|Paris Perdikaris|University of Pennsylvania|pgp@seas.upenn.edu
+TG79|George Em Karniadakis|Brown University|george_karniadakis@brown.edu
+BB036|Deep Learning in Neural Networks: An Overview|TC12|Neural Networks|ISI-Q1|Elsevier|1|61|2015|1
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch
+BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010|2
+TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk
+TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk
+BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021|3
+TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au
+TG83|Shirui Pan|Monash University|shirui.pan@monash.edu
+TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu
+BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009|3
+TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it
+TG86|Marco Gori|University of Siena|marco@dii.unisi.it
+TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu
+BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017|3
+TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl
+TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl
+TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl
+BB041|UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation|TC16|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|6|39|2020|3
+TG91|Zongwei Zhou|Arizona State University|zongweiz@asu.edu
+TG92|Md Mahfuzur Rahman Siddiquee|Arizona State University|msiddiq3@asu.edu
+TG93|Jianming Liang|Arizona State University|jianming.liang@asu.edu

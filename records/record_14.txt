@@ -1,31 +1,44 @@
-BB040|Causal Inference Models for Customer Churn Prediction|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|188|2022|1
-TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
-BB041|Self-Supervised Contrastive Learning for Chest X-Ray Screening|TC02|Applied Energy|Scopus-Q1|Elsevier|9|205|2023|2
-TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
-TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
-BB042|Stochastic Optimization of Wind-Hydro Hybrid Power Systems|TC05|Autonomous Robots|ISI-Q2|Springer|11|222|2024|3
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
-BB043|Aspect-Based Opinion Mining on Vietnamese E-Commerce Reviews|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|239|2021|2
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
-BB044|Physical Unclonable Functions for RFID Supply Chain Security|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|256|2022|2
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
-BB045|Multi-Agent Path Finding in Automated Warehouse Logistics|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|2|23|2023|3
-TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
-TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
-TG22|Ly Thanh Thao||ltthao@independent.vn
-BB046|Continual Learning for Wearable Arrhythmia Monitoring Devices|TC02|Applied Energy|Scopus-Q1|Elsevier|4|40|2024|1
-TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
-BB047|Cross-Chain Interoperability Protocol for Healthcare Data Exchange|TC05|Autonomous Robots|ISI-Q2|Springer|6|57|2021|2
-TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
-TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
-BB048|Adversarial Robustness of Deep Learning Malware Classifiers|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|8|74|2022|3
-TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-BB049|Hydrogen Fuel Cell Integration in Autonomous Marine Vessels|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|10|91|2023|2
-TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017|3
+TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl
+TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl
+TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl
+BB041|UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation|TC16|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|6|39|2020|3
+TG91|Zongwei Zhou|Arizona State University|zongweiz@asu.edu
+TG92|Md Mahfuzur Rahman Siddiquee|Arizona State University|msiddiq3@asu.edu
+TG93|Jianming Liang|Arizona State University|jianming.liang@asu.edu
+BB042|nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation|TC17|Nature Methods|ISI-Q1|Nature Portfolio|2|18|2021|3
+TG94|Fabian Isensee|German Cancer Research Center|f.isensee@dkfz.de
+TG95|Paul F. Jaeger|German Cancer Research Center|p.jaeger@dkfz.de
+TG96|Klaus H. Maier-Hein|German Cancer Research Center|k.maier-hein@dkfz.de
+BB043|Dermatologist-level classification of skin cancer with deep neural networks|TC01|Nature|ISI-Q1|Nature Portfolio|7639|542|2017|3
+TG97|Andre Esteva|Stanford University|esteva@cs.stanford.edu
+TG98|Brett Kuprel|Stanford University|kuprel@cs.stanford.edu
+TG99|Sebastian Thrun|Stanford University|thrun@stanford.edu
+BB044|Internet of Things (IoT): A vision, architectural elements, and future directions|TC18|Future Generation Computer Systems|ISI-Q1|Elsevier|7|29|2013|3
+TG100|Jayavardhana Gubbi|University of Melbourne|jgubbi@unimelb.edu.au
+TG101|Rajkumar Buyya|University of Melbourne|rbuyya@unimelb.edu.au
+TG102|Marimuthu Palaniswami|University of Melbourne|palani@unimelb.edu.au
+BB045|Internet of Things for Smart Cities|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|1|1|2014|4
+TG103|Andrea Zanella|University of Padova|zanella@dei.unipd.it
+TG104|Nicola Bui|University of Padova|bui@dei.unipd.it
+TG105|Lorenzo Vangelista|University of Padova|lorenzo.vangelista@unipd.it
+TG106|Michele Zorzi|University of Padova|zorzi@dei.unipd.it
+BB046|Edge Computing: Vision and Challenges|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|3|2016|3
+TG107|Weisong Shi|Wayne State University|weisong@wayne.edu
+TG108|Jie Cao|Wayne State University|jiecao@wayne.edu
+TG109|Quan Zhang|Wayne State University|quanzhang@wayne.edu
+BB047|A Survey on Internet of Things: Architecture, Enabling Technologies, Security and Privacy, and Applications|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|4|2017|4
+TG110|Jie Lin|Xi'an Jiaotong University|jielin@mail.xjtu.edu.cn
+TG111|Wei Yu|Towson University|wyu@towson.edu
+TG112|Nan Zhang|George Washington University|nzhang10@gwu.edu
+TG113|Xinwen Fu|University of Central Florida|xinwenfu@ucf.edu
+BB048|Federated Learning: Challenges, Methods, and Future Directions|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|3|37|2020|4
+TG114|Tian Li|Carnegie Mellon University|tianli@cmu.edu
+TG115|Anit Kumar Sahu|Carnegie Mellon University|anitsahu@cmu.edu
+TG116|Ameet Talwalkar|Carnegie Mellon University|talwalkar@cmu.edu
+TG117|Virginia Smith|Carnegie Mellon University|smithv@cmu.edu
+BB049|Deep Neural Networks for Acoustic Modeling in Speech Recognition|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|6|29|2012|4
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG118|Li Deng|Microsoft Research|deng@microsoft.com
+TG119|Dong Yu|Microsoft Research|dongyu@microsoft.com
+TG120|Abdel-rahman Mohamed|University of Toronto|asamir@cs.toronto.edu

@@ -1,25 +1,35 @@
-BB025|Visual-Inertial Odometry for Underwater Autonomous Vehicles|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|183|2023|2
-TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-BB026|Differential Privacy in Collaborative Clinical Trial Analytics|TC02|Applied Energy|Scopus-Q1|Elsevier|9|200|2024|2
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
-BB027|Decentralized Identity Management Using Zero-Knowledge Proofs|TC05|Autonomous Robots|ISI-Q2|Springer|11|217|2021|3
-TG04|Pham Minh Duc||pmduc@research.org
-TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
-TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
-BB028|Intrusion Detection in Industrial Control Systems via Autoencoders|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|234|2022|1
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-BB029|Optimal Scheduling of Electric Vehicle Charging Stations|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|251|2023|2
-TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
-TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-BB030|Hardware-Aware Neural Architecture Search for Edge Accelerators|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|2|18|2024|3
-TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
-TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-BB031|Formal Verification of Consensus Protocols in Distributed Ledgers|TC02|Applied Energy|Scopus-Q1|Elsevier|4|35|2021|2
-TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
-TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
-BB032|Sim-to-Real Transfer Learning for Bipedal Robot Locomotion|TC05|Autonomous Robots|ISI-Q2|Springer|6|52|2022|2
-TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+BB025|Image Super-Resolution Using Deep Convolutional Networks|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|38|2016|4
+TG57|Chao Dong|Chinese University of Hong Kong|dongchao@sensetime.com
+TG58|Chen Change Loy|Chinese University of Hong Kong|ccloy@ie.cuhk.edu.hk
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+TG59|Xiaoou Tang|Chinese University of Hong Kong|xtang@ie.cuhk.edu.hk
+BB026|Focal Loss for Dense Object Detection|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|42|2020|4
+TG60|Tsung-Yi Lin|Facebook AI Research|tsungyi@fb.com
+TG61|Priya Goyal|Facebook AI Research|priyagoyal@fb.com
+TG12|Ross Girshick|Facebook AI Research|rbg@fb.com
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+BB027|Human-level control through deep reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7540|518|2015|4
+TG62|Volodymyr Mnih|Google DeepMind|vmnih@google.com
+TG63|Koray Kavukcuoglu|Google DeepMind|korayk@google.com
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB028|Grandmaster level in StarCraft II using multi-agent reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7782|575|2019|3
+TG64|Oriol Vinyals|Google DeepMind|vinyals@google.com
+TG65|Igor Babuschkin|Google DeepMind|ibab@google.com
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+BB029|A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play|TC10|Science|ISI-Q1|AAAS|6419|362|2018|4
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG66|Thomas Hubert|Google DeepMind|thubert@google.com
+TG07|Julian Schrittwieser|Google DeepMind|julians@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB030|Reducing the Dimensionality of Data with Neural Networks|TC10|Science|ISI-Q1|AAAS|5786|313|2006|2
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG67|Ruslan Salakhutdinov|University of Toronto|rsalakhu@cs.toronto.edu
+BB031|A Fast Learning Algorithm for Deep Belief Nets|TC05|Neural Computation|ISI-Q1|MIT Press|7|18|2006|3
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG68|Simon Osindero|University of Toronto|osindero@cs.toronto.edu
+TG69|Yee-Whye Teh|National University of Singapore|tehyw@comp.nus.edu.sg
+BB032|A Neural Probabilistic Language Model|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003|3
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG70|Rejean Ducharme|Universite de Montreal|ducharme@iro.umontreal.ca
+TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca

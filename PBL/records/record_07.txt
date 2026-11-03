@@ -1,29 +1,36 @@
-BB019|Energy-Efficient Task Offloading in Vehicular Fog Networks|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|10|81|2021|2
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
-BB020|Explainable AI for Credit Risk Scoring in Banking Systems|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|98|2022|2
-TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
-TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
-BB021|Attention-Based Multimodal Fusion for Brain Tumor Diagnosis|TC02|Applied Energy|Scopus-Q1|Elsevier|14|115|2023|3
-TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
-TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
-TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
-BB022|Model Predictive Control for Grid-Connected Solar Inverters|TC05|Autonomous Robots|ISI-Q2|Springer|1|132|2024|1
-TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
-BB023|Zero-Shot Cross-Lingual Sentiment Analysis for Low-Resource Languages|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|149|2021|2
-TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
-BB024|Post-Quantum Lattice-Based Authentication for Smart Homes|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|166|2022|3
-TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
-BB025|Visual-Inertial Odometry for Underwater Autonomous Vehicles|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|183|2023|2
-TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-BB026|Differential Privacy in Collaborative Clinical Trial Analytics|TC02|Applied Energy|Scopus-Q1|Elsevier|9|200|2024|2
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
-BB027|Decentralized Identity Management Using Zero-Knowledge Proofs|TC05|Autonomous Robots|ISI-Q2|Springer|11|217|2021|3
-TG04|Pham Minh Duc||pmduc@research.org
-TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
-TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
+BB019|Random Forests|TC06|Machine Learning|ISI-Q1|Springer|1|45|2001|1
+TG44|Leo Breiman|UC Berkeley|breiman@stat.berkeley.edu
+BB020|Gradient-Based Learning Applied to Document Recognition|TC07|Proceedings of the IEEE|ISI-Q1|IEEE|11|86|1998|4
+TG01|Yann LeCun|AT&T Labs Research|yann@cs.nyu.edu
+TG45|Leon Bottou|AT&T Labs Research|leonb@research.att.com
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG46|Patrick Haffner|AT&T Labs Research|haffner@research.att.com
+BB021|ImageNet Large Scale Visual Recognition Challenge|TC08|International Journal of Computer Vision|ISI-Q1|Springer|3|115|2015|3
+TG47|Olga Russakovsky|Stanford University|olga@cs.stanford.edu
+TG48|Jia Deng|University of Michigan|jiadeng@umich.edu
+TG49|Li Fei-Fei|Stanford University|feifeili@cs.stanford.edu
+BB022|Distinctive Image Features from Scale-Invariant Keypoints|TC08|International Journal of Computer Vision|ISI-Q1|Springer|2|60|2004|1
+TG50|David G. Lowe|University of British Columbia|lowe@cs.ubc.ca
+BB023|Image Quality Assessment: From Error Visibility to Structural Similarity|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|4|13|2004|3
+TG51|Zhou Wang|New York University|zhouwang@ieee.org
+TG52|Alan C. Bovik|University of Texas at Austin|bovik@ece.utexas.edu
+TG53|Eero P. Simoncelli|New York University|eero.simoncelli@nyu.edu
+BB024|Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|7|26|2017|3
+TG54|Kai Zhang|Harbin Institute of Technology|cskaizhang@gmail.com
+TG55|Wangmeng Zuo|Harbin Institute of Technology|wmzuo@hit.edu.cn
+TG56|Lei Zhang|Hong Kong Polytechnic University|cslzhang@comp.polyu.edu.hk
+BB025|Image Super-Resolution Using Deep Convolutional Networks|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|38|2016|4
+TG57|Chao Dong|Chinese University of Hong Kong|dongchao@sensetime.com
+TG58|Chen Change Loy|Chinese University of Hong Kong|ccloy@ie.cuhk.edu.hk
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+TG59|Xiaoou Tang|Chinese University of Hong Kong|xtang@ie.cuhk.edu.hk
+BB026|Focal Loss for Dense Object Detection|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|42|2020|4
+TG60|Tsung-Yi Lin|Facebook AI Research|tsungyi@fb.com
+TG61|Priya Goyal|Facebook AI Research|priyagoyal@fb.com
+TG12|Ross Girshick|Facebook AI Research|rbg@fb.com
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+BB027|Human-level control through deep reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7540|518|2015|4
+TG62|Volodymyr Mnih|Google DeepMind|vmnih@google.com
+TG63|Koray Kavukcuoglu|Google DeepMind|korayk@google.com
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com

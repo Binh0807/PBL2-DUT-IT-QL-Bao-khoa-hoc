@@ -1,24 +1,24 @@
-BB052|Tactile Sensing and Grasp Stability in Soft Continuum Robots|TC05|Autonomous Robots|ISI-Q2|Springer|1|142|2022|1
-TG04|Pham Minh Duc||pmduc@research.org
-BB053|Continuous-Variable Quantum Cryptography over Fiber Channels|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|159|2023|2
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
-BB054|Ensemble Deep Learning for Tropical Cyclone Track Forecasting|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|176|2024|3
-TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
-TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
-BB055|Massive Grant-Free Access for Machine-Type 6G Communications|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|193|2021|2
-TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
-TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
-BB056|SAR and Optical Image Fusion for Deforestation Monitoring|TC02|Applied Energy|Scopus-Q1|Elsevier|9|210|2022|2
-TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
-TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
-BB057|Privacy-Preserving Federated Genomic Association Studies|TC05|Autonomous Robots|ISI-Q2|Springer|11|227|2023|3
-TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
-BB058|Optical Character Recognition for Ancient Han-Nom Manuscripts|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|244|2024|1
-TG22|Ly Thanh Thao||ltthao@independent.vn
-BB059|Digital Twin-Assisted Resource Allocation in Industrial IoT|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|11|2021|2
-TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
+BB052|A Method for Obtaining Digital Signatures and Public-Key Cryptosystems|TC03|Communications of the ACM|ISI-Q1|ACM|2|21|1978|3
+TG125|Ronald L. Rivest|MIT|rivest@lcs.mit.edu
+TG126|Adi Shamir|MIT|shamir@wisdom.weizmann.ac.il
+TG127|Leonard Adleman|MIT|adleman@usc.edu
+BB053|New Directions in Cryptography|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|6|22|1976|2
+TG128|Whitfield Diffie|Stanford University|diffie@stanford.edu
+TG129|Martin E. Hellman|Stanford University|hellman@ee.stanford.edu
+BB054|A Relational Model of Data for Large Shared Data Banks|TC03|Communications of the ACM|ISI-Q1|ACM|6|13|1970|1
+TG130|Edgar F. Codd|IBM Research Laboratory|efcodd@us.ibm.com
+BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978|1
+TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com
+BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998|1
+TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com
+BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008|2
+TG132|Jeffrey Dean|Google Inc|jeff@google.com
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
+BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008|3
+TG134|Fay Chang|Google Inc|fay@google.com
+TG132|Jeffrey Dean|Google Inc|jeff@google.com
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
+BB059|What Will 5G Be?|TC23|IEEE Journal on Selected Areas in Communications|ISI-Q1|IEEE|6|32|2014|3
+TG135|Jeffrey G. Andrews|University of Texas at Austin|jandrews@ece.utexas.edu
+TG136|Stefano Buzzi|University of Cassino|buzzi@unicas.it
+TG137|Vincent Lau|Hong Kong University of Science and Technology|eeknlau@ust.hk

@@ -1,28 +1,34 @@
-BB046|Continual Learning for Wearable Arrhythmia Monitoring Devices|TC02|Applied Energy|Scopus-Q1|Elsevier|4|40|2024|1
-TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
-BB047|Cross-Chain Interoperability Protocol for Healthcare Data Exchange|TC05|Autonomous Robots|ISI-Q2|Springer|6|57|2021|2
-TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
-TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
-BB048|Adversarial Robustness of Deep Learning Malware Classifiers|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|8|74|2022|3
-TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-BB049|Hydrogen Fuel Cell Integration in Autonomous Marine Vessels|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|10|91|2023|2
-TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-BB050|TinyML Anomaly Detection on Ultra-Low-Power Microcontrollers|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|108|2024|2
-TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-BB051|Dynamic Taint Analysis for WebAssembly Smart Contracts|TC02|Applied Energy|Scopus-Q1|Elsevier|14|125|2021|3
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
-TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
-BB052|Tactile Sensing and Grasp Stability in Soft Continuum Robots|TC05|Autonomous Robots|ISI-Q2|Springer|1|142|2022|1
-TG04|Pham Minh Duc||pmduc@research.org
-BB053|Continuous-Variable Quantum Cryptography over Fiber Channels|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|159|2023|2
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
-BB054|Ensemble Deep Learning for Tropical Cyclone Track Forecasting|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|176|2024|3
-TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
-TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
+BB046|Edge Computing: Vision and Challenges|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|3|2016|3
+TG107|Weisong Shi|Wayne State University|weisong@wayne.edu
+TG108|Jie Cao|Wayne State University|jiecao@wayne.edu
+TG109|Quan Zhang|Wayne State University|quanzhang@wayne.edu
+BB047|A Survey on Internet of Things: Architecture, Enabling Technologies, Security and Privacy, and Applications|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|4|2017|4
+TG110|Jie Lin|Xi'an Jiaotong University|jielin@mail.xjtu.edu.cn
+TG111|Wei Yu|Towson University|wyu@towson.edu
+TG112|Nan Zhang|George Washington University|nzhang10@gwu.edu
+TG113|Xinwen Fu|University of Central Florida|xinwenfu@ucf.edu
+BB048|Federated Learning: Challenges, Methods, and Future Directions|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|3|37|2020|4
+TG114|Tian Li|Carnegie Mellon University|tianli@cmu.edu
+TG115|Anit Kumar Sahu|Carnegie Mellon University|anitsahu@cmu.edu
+TG116|Ameet Talwalkar|Carnegie Mellon University|talwalkar@cmu.edu
+TG117|Virginia Smith|Carnegie Mellon University|smithv@cmu.edu
+BB049|Deep Neural Networks for Acoustic Modeling in Speech Recognition|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|6|29|2012|4
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG118|Li Deng|Microsoft Research|deng@microsoft.com
+TG119|Dong Yu|Microsoft Research|dongyu@microsoft.com
+TG120|Abdel-rahman Mohamed|University of Toronto|asamir@cs.toronto.edu
+BB050|Compressed Sensing|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|4|52|2006|1
+TG121|David L. Donoho|Stanford University|donoho@stanford.edu
+BB051|Robust Uncertainty Principles: Exact Signal Reconstruction from Highly Incomplete Frequency Information|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|2|52|2006|3
+TG122|Emmanuel J. Candes|California Institute of Technology|emmanuel@acm.caltech.edu
+TG123|Justin Romberg|Georgia Institute of Technology|jrom@ece.gatech.edu
+TG124|Terence Tao|UCLA|tao@math.ucla.edu
+BB052|A Method for Obtaining Digital Signatures and Public-Key Cryptosystems|TC03|Communications of the ACM|ISI-Q1|ACM|2|21|1978|3
+TG125|Ronald L. Rivest|MIT|rivest@lcs.mit.edu
+TG126|Adi Shamir|MIT|shamir@wisdom.weizmann.ac.il
+TG127|Leonard Adleman|MIT|adleman@usc.edu
+BB053|New Directions in Cryptography|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|6|22|1976|2
+TG128|Whitfield Diffie|Stanford University|diffie@stanford.edu
+TG129|Martin E. Hellman|Stanford University|hellman@ee.stanford.edu
+BB054|A Relational Model of Data for Large Shared Data Banks|TC03|Communications of the ACM|ISI-Q1|ACM|6|13|1970|1
+TG130|Edgar F. Codd|IBM Research Laboratory|efcodd@us.ibm.com

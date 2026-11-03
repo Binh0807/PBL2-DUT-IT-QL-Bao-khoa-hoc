@@ -1,28 +1,35 @@
-BB010|Edge Computing Architecture for Real-Time Traffic Surveillance|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|7|178|2024|1
-TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
-BB011|Automated Vulnerability Assessment in Smart Contracts|TC09|Journal of Systems and Software|Scopus-Q1|Elsevier|9|195|2021|2
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
-BB012|Deep Reinforcement Learning for Robotic Arm Manipulation|TC05|Autonomous Robots|ISI-Q2|Springer|11|212|2022|3
-TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
-TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
-TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
-BB013|Quantum Key Distribution over Optical Satellite Networks|TC10|Physical Review Applied|ISI-Q1|APS|13|229|2023|2
-TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
-TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
-BB014|Machine Learning Approaches for Flood Forecasting in Central Vietnam|TC03|Journal of Computer Science and Cybernetics|Quoc gia|VAST|15|246|2024|2
-TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
-TG22|Ly Thanh Thao||ltthao@independent.vn
-BB015|Low-Latency 6G Wireless Communication via Terahertz Band|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|2|13|2021|3
-TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
-TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-BB016|Semantic Segmentation of Satellite Imagery for Land Use Classification|TC12|ISPRS Journal of Photogrammetry and Remote Sensing|ISI-Q1|Elsevier|4|30|2022|1
-TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
-BB017|Secure Multi-Party Computation for Distributed Genomic Analysis|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|6|47|2023|2
-TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-BB018|Knowledge Graph Construction for Vietnamese Historical Documents|TC13|Tap chi Khoa hoc va Cong nghe Da Nang|Quoc gia|DH Da Nang|8|64|2024|3
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
-TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
+BB010|SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|12|39|2017|3
+TG24|Vijay Badrinarayanan|University of Cambridge|vb292@cam.ac.uk
+TG25|Alex Kendall|University of Cambridge|agk34@cam.ac.uk
+TG26|Roberto Cipolla|University of Cambridge|rc10001@cam.ac.uk
+BB011|ImageNet Classification with Deep Convolutional Neural Networks|TC03|Communications of the ACM|ISI-Q1|ACM|6|60|2017|3
+TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca
+TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+BB012|Generative Adversarial Networks|TC03|Communications of the ACM|ISI-Q1|ACM|11|63|2020|4
+TG29|Ian Goodfellow|Universite de Montreal|goodfeli@iro.umontreal.ca
+TG30|Jean Pouget-Abadie|Universite de Montreal|pougetab@iro.umontreal.ca
+TG31|Mehdi Mirza|Universite de Montreal|mirzamom@iro.umontreal.ca
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+BB013|Dropout: A Simple Way to Prevent Neural Networks from Overfitting|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|15|2014|4
+TG32|Nitish Srivastava|University of Toronto|nitish@cs.toronto.edu
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca
+TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca
+BB014|Latent Dirichlet Allocation|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003|3
+TG33|David M. Blei|UC Berkeley|blei@cs.berkeley.edu
+TG34|Andrew Y. Ng|Stanford University|ang@cs.stanford.edu
+TG35|Michael I. Jordan|UC Berkeley|jordan@cs.berkeley.edu
+BB015|Visualizing Data using t-SNE|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|9|2008|2
+TG36|Laurens van der Maaten|Tilburg University|lvdmaaten@gmail.com
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+BB016|Scikit-learn: Machine Learning in Python|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011|3
+TG37|Fabian Pedregosa|INRIA Saclay|fabian.pedregosa@inria.fr
+TG38|Gael Varoquaux|INRIA Saclay|gael.varoquaux@inria.fr
+TG39|Alexandre Gramfort|INRIA Saclay|alexandre.gramfort@inria.fr
+BB017|Long Short-Term Memory|TC05|Neural Computation|ISI-Q1|MIT Press|8|9|1997|2
+TG40|Sepp Hochreiter|TU Munich|hochreit@informatik.tu-muenchen.de
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch
+BB018|Support-Vector Networks|TC06|Machine Learning|ISI-Q1|Springer|3|20|1995|2
+TG42|Corinna Cortes|AT&T Bell Laboratories|corinna@research.att.com
+TG43|Vladimir Vapnik|AT&T Bell Laboratories|vlad@research.att.com
