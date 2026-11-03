@@ -1,23 +1,82 @@
-# File du lieu mau cac bai bao khoa hoc
-# Dinh dang dong bai bao: MaBB|TenBB|MaTC|TenTC|LoaiTC|NXB|SoXB|TapXB|NamXB|SoTacGia
-# Dinh dang dong tac gia: MaTG|TenTG|DonVi|Email
-
-BB001|Deep Learning for Medical Image Segmentation|TC01|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|3|42|2023|2
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-
-BB002|Optimization of Smart Grid Energy Management|TC02|Applied Energy|Scopus-Q1|Elsevier|12|310|2022|3
-TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-TG04|Pham Minh Duc||pmduc@research.org
-
-BB003|Vietnamese Natural Language Processing with Transformers|TC03|Journal of Computer Science and Cybernetics|Quoc gia|VAST|2|39|2024|2
-TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-
-BB004|Lightweight Cryptography for IoT Devices|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|8|11|2024|1
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-
-BB005|Autonomous Drone Navigation in GPS-Denied Environments|TC05|Autonomous Robots|ISI-Q2|Springer|4|47|2023|2
-TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+BB001|Deep learning|TC01|Nature|ISI-Q1|Nature Portfolio|7553|521|2015|3
+TG01|Yann LeCun|New York University|yann@cs.nyu.edu
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+BB002|Mastering the game of Go with deep neural networks and tree search|TC01|Nature|ISI-Q1|Nature Portfolio|7587|529|2016|3
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG05|Aja Huang|Google DeepMind|ajahuang@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB003|Mastering the game of Go without human knowledge|TC01|Nature|ISI-Q1|Nature Portfolio|7676|550|2017|3
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG07|Julian Schrittwieser|Google DeepMind|julians@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB004|Highly accurate protein structure prediction with AlphaFold|TC01|Nature|ISI-Q1|Nature Portfolio|7873|596|2021|3
+TG08|John Jumper|Google DeepMind|jumper@google.com
+TG09|Richard Evans|Google DeepMind|revans@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB005|Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|6|39|2017|4
+TG10|Shaoqing Ren|University of Science and Technology of China|sqren@ustc.edu.cn
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+TG12|Ross Girshick|Facebook AI Research|rbg@fb.com
+TG13|Jian Sun|Megvii Research|sunjian@megvii.com
+BB006|Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|9|37|2015|4
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+TG14|Xiangyu Zhang|Xi'an Jiaotong University|xyzhang@xjtu.edu.cn
+TG10|Shaoqing Ren|University of Science and Technology of China|sqren@ustc.edu.cn
+TG13|Jian Sun|Megvii Research|sunjian@megvii.com
+BB007|Mask R-CNN|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|42|2020|4
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+TG15|Georgia Gkioxari|Facebook AI Research|gkioxari@fb.com
+TG16|Piotr Dollar|Facebook AI Research|pdollar@fb.com
+TG12|Ross Girshick|Facebook AI Research|rbg@fb.com
+BB008|Fully Convolutional Networks for Semantic Segmentation|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|4|39|2017|3
+TG17|Jonathan Long|UC Berkeley|jonlong@cs.berkeley.edu
+TG18|Evan Shelhamer|UC Berkeley|shelhamer@cs.berkeley.edu
+TG19|Trevor Darrell|UC Berkeley|trevor@eecs.berkeley.edu
+BB009|DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|4|40|2018|4
+TG20|Liang-Chieh Chen|UCLA|lcchen@cs.ucla.edu
+TG21|George Papandreou|Google Inc|gpapan@google.com
+TG22|Iasonas Kokkinos|University College London|i.kokkinos@ucl.ac.uk
+TG23|Alan L. Yuille|Johns Hopkins University|ayuille1@jhu.edu
+BB010|SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|12|39|2017|3
+TG24|Vijay Badrinarayanan|University of Cambridge|vb292@cam.ac.uk
+TG25|Alex Kendall|University of Cambridge|agk34@cam.ac.uk
+TG26|Roberto Cipolla|University of Cambridge|rc10001@cam.ac.uk
+BB011|ImageNet Classification with Deep Convolutional Neural Networks|TC03|Communications of the ACM|ISI-Q1|ACM|6|60|2017|3
+TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca
+TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+BB012|Generative Adversarial Networks|TC03|Communications of the ACM|ISI-Q1|ACM|11|63|2020|4
+TG29|Ian Goodfellow|Universite de Montreal|goodfeli@iro.umontreal.ca
+TG30|Jean Pouget-Abadie|Universite de Montreal|pougetab@iro.umontreal.ca
+TG31|Mehdi Mirza|Universite de Montreal|mirzamom@iro.umontreal.ca
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+BB013|Dropout: A Simple Way to Prevent Neural Networks from Overfitting|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|15|2014|4
+TG32|Nitish Srivastava|University of Toronto|nitish@cs.toronto.edu
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca
+TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca
+BB014|Latent Dirichlet Allocation|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003|3
+TG33|David M. Blei|UC Berkeley|blei@cs.berkeley.edu
+TG34|Andrew Y. Ng|Stanford University|ang@cs.stanford.edu
+TG35|Michael I. Jordan|UC Berkeley|jordan@cs.berkeley.edu
+BB015|Visualizing Data using t-SNE|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|9|2008|2
+TG36|Laurens van der Maaten|Tilburg University|lvdmaaten@gmail.com
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+BB016|Scikit-learn: Machine Learning in Python|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011|3
+TG37|Fabian Pedregosa|INRIA Saclay|fabian.pedregosa@inria.fr
+TG38|Gael Varoquaux|INRIA Saclay|gael.varoquaux@inria.fr
+TG39|Alexandre Gramfort|INRIA Saclay|alexandre.gramfort@inria.fr
+BB017|Long Short-Term Memory|TC05|Neural Computation|ISI-Q1|MIT Press|8|9|1997|2
+TG40|Sepp Hochreiter|TU Munich|hochreit@informatik.tu-muenchen.de
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch
+BB018|Support-Vector Networks|TC06|Machine Learning|ISI-Q1|Springer|3|20|1995|2
+TG42|Corinna Cortes|AT&T Bell Laboratories|corinna@research.att.com
+TG43|Vladimir Vapnik|AT&T Bell Laboratories|vlad@research.att.com
+BB019|Random Forests|TC06|Machine Learning|ISI-Q1|Springer|1|45|2001|1
+TG44|Leo Breiman|UC Berkeley|breiman@stat.berkeley.edu
+BB020|Gradient-Based Learning Applied to Document Recognition|TC07|Proceedings of the IEEE|ISI-Q1|IEEE|11|86|1998|4
+TG01|Yann LeCun|AT&T Labs Research|yann@cs.nyu.edu
+TG45|Leon Bottou|AT&T Labs Research|leonb@research.att.com
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG46|Patrick Haffner|AT&T Labs Research|haffner@research.att.com

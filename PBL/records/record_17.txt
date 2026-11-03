@@ -1,4 +1,31 @@
-﻿BB017|Secure Multi-Party Computation for Distributed Genomic Analysis|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|4|19|2024|3
-TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
+BB049|Deep Neural Networks for Acoustic Modeling in Speech Recognition|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|6|29|2012|4
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG118|Li Deng|Microsoft Research|deng@microsoft.com
+TG119|Dong Yu|Microsoft Research|dongyu@microsoft.com
+TG120|Abdel-rahman Mohamed|University of Toronto|asamir@cs.toronto.edu
+BB050|Compressed Sensing|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|4|52|2006|1
+TG121|David L. Donoho|Stanford University|donoho@stanford.edu
+BB051|Robust Uncertainty Principles: Exact Signal Reconstruction from Highly Incomplete Frequency Information|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|2|52|2006|3
+TG122|Emmanuel J. Candes|California Institute of Technology|emmanuel@acm.caltech.edu
+TG123|Justin Romberg|Georgia Institute of Technology|jrom@ece.gatech.edu
+TG124|Terence Tao|UCLA|tao@math.ucla.edu
+BB052|A Method for Obtaining Digital Signatures and Public-Key Cryptosystems|TC03|Communications of the ACM|ISI-Q1|ACM|2|21|1978|3
+TG125|Ronald L. Rivest|MIT|rivest@lcs.mit.edu
+TG126|Adi Shamir|MIT|shamir@wisdom.weizmann.ac.il
+TG127|Leonard Adleman|MIT|adleman@usc.edu
+BB053|New Directions in Cryptography|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|6|22|1976|2
+TG128|Whitfield Diffie|Stanford University|diffie@stanford.edu
+TG129|Martin E. Hellman|Stanford University|hellman@ee.stanford.edu
+BB054|A Relational Model of Data for Large Shared Data Banks|TC03|Communications of the ACM|ISI-Q1|ACM|6|13|1970|1
+TG130|Edgar F. Codd|IBM Research Laboratory|efcodd@us.ibm.com
+BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978|1
+TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com
+BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998|1
+TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com
+BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008|2
+TG132|Jeffrey Dean|Google Inc|jeff@google.com
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
+BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008|3
+TG134|Fay Chang|Google Inc|fay@google.com
+TG132|Jeffrey Dean|Google Inc|jeff@google.com
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com

@@ -1,17 +1,31 @@
-// Lop TacGia: thong tin ve tac gia cua bai bao
-class TacGia
+
+// Tac gia khong con duoc quan ly trong danh sach rieng; moi BaiBaoKH chua cac tac gia cua minh.
+#pragma once
+class TacGia : public ThucThe
 {
     private:
-        String TacGiaTen;
+        String MaTacGia;
+        String TenTacGia;
+        String DonVi;
+        String Email;
     public:
         TacGia();
-        TacGia(String tacGia);
-        virtual ~TacGia() {}
+        TacGia(String maTacGia, String tenTacGia, String donVi, String email);
 
-        String getTacGia() const;
-        void setTacGia(String tacGia);
+        String getMaTacGia() const;
+        String getTenTacGia() const;
+        String getDonVi() const;
+        String getEmail() const;
+        bool coDonVi() const;
 
-        void Nhapthongtin();
-        void Xuatthongtin() const;
-        void Suathongtin();
+        void setMaTacGia(String maTacGia);
+        void setTenTacGia(String tenTacGia);
+        void setDonVi(String donVi);
+        void setEmail(String email);
+
+        void Nhapthongtin() override;
+        void Xuatthongtin() const override;
+        void Suathongtin() override;
+        String getID() const override;
+        String toDong() const override;
 };

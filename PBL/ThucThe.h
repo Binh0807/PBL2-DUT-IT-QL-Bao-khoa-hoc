@@ -9,6 +9,5 @@ class ThucThe
         virtual void Nhapthongtin() = 0;
         virtual void Xuatthongtin() const = 0;
         virtual void Suathongtin() = 0;
-        // Chuyen doi tuong thanh chuoi ban ghi (cac truong ngan cach bang '|') de ghi ra file
         virtual String toDong() const = 0;
 };

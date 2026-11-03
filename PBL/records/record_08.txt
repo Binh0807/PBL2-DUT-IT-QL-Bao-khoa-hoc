@@ -1,3 +1,41 @@
-﻿BB008|Cyber Threat Detection Using Graph Neural Networks|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|6|19|2024|2
-TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+BB022|Distinctive Image Features from Scale-Invariant Keypoints|TC08|International Journal of Computer Vision|ISI-Q1|Springer|2|60|2004|1
+TG50|David G. Lowe|University of British Columbia|lowe@cs.ubc.ca
+BB023|Image Quality Assessment: From Error Visibility to Structural Similarity|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|4|13|2004|3
+TG51|Zhou Wang|New York University|zhouwang@ieee.org
+TG52|Alan C. Bovik|University of Texas at Austin|bovik@ece.utexas.edu
+TG53|Eero P. Simoncelli|New York University|eero.simoncelli@nyu.edu
+BB024|Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|7|26|2017|3
+TG54|Kai Zhang|Harbin Institute of Technology|cskaizhang@gmail.com
+TG55|Wangmeng Zuo|Harbin Institute of Technology|wmzuo@hit.edu.cn
+TG56|Lei Zhang|Hong Kong Polytechnic University|cslzhang@comp.polyu.edu.hk
+BB025|Image Super-Resolution Using Deep Convolutional Networks|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|38|2016|4
+TG57|Chao Dong|Chinese University of Hong Kong|dongchao@sensetime.com
+TG58|Chen Change Loy|Chinese University of Hong Kong|ccloy@ie.cuhk.edu.hk
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+TG59|Xiaoou Tang|Chinese University of Hong Kong|xtang@ie.cuhk.edu.hk
+BB026|Focal Loss for Dense Object Detection|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|42|2020|4
+TG60|Tsung-Yi Lin|Facebook AI Research|tsungyi@fb.com
+TG61|Priya Goyal|Facebook AI Research|priyagoyal@fb.com
+TG12|Ross Girshick|Facebook AI Research|rbg@fb.com
+TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com
+BB027|Human-level control through deep reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7540|518|2015|4
+TG62|Volodymyr Mnih|Google DeepMind|vmnih@google.com
+TG63|Koray Kavukcuoglu|Google DeepMind|korayk@google.com
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB028|Grandmaster level in StarCraft II using multi-agent reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7782|575|2019|3
+TG64|Oriol Vinyals|Google DeepMind|vinyals@google.com
+TG65|Igor Babuschkin|Google DeepMind|ibab@google.com
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+BB029|A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play|TC10|Science|ISI-Q1|AAAS|6419|362|2018|4
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG66|Thomas Hubert|Google DeepMind|thubert@google.com
+TG07|Julian Schrittwieser|Google DeepMind|julians@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB030|Reducing the Dimensionality of Data with Neural Networks|TC10|Science|ISI-Q1|AAAS|5786|313|2006|2
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG67|Ruslan Salakhutdinov|University of Toronto|rsalakhu@cs.toronto.edu
+BB031|A Fast Learning Algorithm for Deep Belief Nets|TC05|Neural Computation|ISI-Q1|MIT Press|7|18|2006|3
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+TG68|Simon Osindero|University of Toronto|osindero@cs.toronto.edu
+TG69|Yee-Whye Teh|National University of Singapore|tehyw@comp.nus.edu.sg

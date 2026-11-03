@@ -1,7 +1,5 @@
 #include <iostream>
 using namespace std;
-
-// Lop String: tu quan ly chuoi ky tu dong bang mang char*, chi dung <iostream>
 class String
 {
     private:

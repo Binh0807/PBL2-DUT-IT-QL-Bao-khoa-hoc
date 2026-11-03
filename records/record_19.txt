@@ -1,3 +1,31 @@
-﻿BB019|Energy-Efficient Task Offloading in Vehicular Fog Networks|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|10|11|2024|2
-TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978|1
+TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com
+BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998|1
+TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com
+BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008|2
+TG132|Jeffrey Dean|Google Inc|jeff@google.com
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
+BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008|3
+TG134|Fay Chang|Google Inc|fay@google.com
+TG132|Jeffrey Dean|Google Inc|jeff@google.com
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
+BB059|What Will 5G Be?|TC23|IEEE Journal on Selected Areas in Communications|ISI-Q1|IEEE|6|32|2014|3
+TG135|Jeffrey G. Andrews|University of Texas at Austin|jandrews@ece.utexas.edu
+TG136|Stefano Buzzi|University of Cassino|buzzi@unicas.it
+TG137|Vincent Lau|Hong Kong University of Science and Technology|eeknlau@ust.hk
+BB060|Representation Learning: A Review and New Perspectives|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|8|35|2013|3
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG138|Aaron Courville|Universite de Montreal|aaron.courville@umontreal.ca
+TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca
+BB001|Deep learning|TC01|Nature|ISI-Q1|Nature Portfolio|7553|521|2015|3
+TG01|Yann LeCun|New York University|yann@cs.nyu.edu
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
+BB002|Mastering the game of Go with deep neural networks and tree search|TC01|Nature|ISI-Q1|Nature Portfolio|7587|529|2016|3
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG05|Aja Huang|Google DeepMind|ajahuang@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com
+BB003|Mastering the game of Go without human knowledge|TC01|Nature|ISI-Q1|Nature Portfolio|7676|550|2017|3
+TG04|David Silver|Google DeepMind|davidsilver@google.com
+TG07|Julian Schrittwieser|Google DeepMind|julians@google.com
+TG06|Demis Hassabis|Google DeepMind|demis@google.com

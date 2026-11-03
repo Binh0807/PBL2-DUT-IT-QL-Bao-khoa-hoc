@@ -1,3 +1,27 @@
-﻿BB006|Federated Learning for Privacy-Preserving Healthcare|TC01|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|5|43|2024|2
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+BB016|Scikit-learn: Machine Learning in Python|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011|3
+TG37|Fabian Pedregosa|INRIA Saclay|fabian.pedregosa@inria.fr
+TG38|Gael Varoquaux|INRIA Saclay|gael.varoquaux@inria.fr
+TG39|Alexandre Gramfort|INRIA Saclay|alexandre.gramfort@inria.fr
+BB017|Long Short-Term Memory|TC05|Neural Computation|ISI-Q1|MIT Press|8|9|1997|2
+TG40|Sepp Hochreiter|TU Munich|hochreit@informatik.tu-muenchen.de
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch
+BB018|Support-Vector Networks|TC06|Machine Learning|ISI-Q1|Springer|3|20|1995|2
+TG42|Corinna Cortes|AT&T Bell Laboratories|corinna@research.att.com
+TG43|Vladimir Vapnik|AT&T Bell Laboratories|vlad@research.att.com
+BB019|Random Forests|TC06|Machine Learning|ISI-Q1|Springer|1|45|2001|1
+TG44|Leo Breiman|UC Berkeley|breiman@stat.berkeley.edu
+BB020|Gradient-Based Learning Applied to Document Recognition|TC07|Proceedings of the IEEE|ISI-Q1|IEEE|11|86|1998|4
+TG01|Yann LeCun|AT&T Labs Research|yann@cs.nyu.edu
+TG45|Leon Bottou|AT&T Labs Research|leonb@research.att.com
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
+TG46|Patrick Haffner|AT&T Labs Research|haffner@research.att.com
+BB021|ImageNet Large Scale Visual Recognition Challenge|TC08|International Journal of Computer Vision|ISI-Q1|Springer|3|115|2015|3
+TG47|Olga Russakovsky|Stanford University|olga@cs.stanford.edu
+TG48|Jia Deng|University of Michigan|jiadeng@umich.edu
+TG49|Li Fei-Fei|Stanford University|feifeili@cs.stanford.edu
+BB022|Distinctive Image Features from Scale-Invariant Keypoints|TC08|International Journal of Computer Vision|ISI-Q1|Springer|2|60|2004|1
+TG50|David G. Lowe|University of British Columbia|lowe@cs.ubc.ca
+BB023|Image Quality Assessment: From Error Visibility to Structural Similarity|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|4|13|2004|3
+TG51|Zhou Wang|New York University|zhouwang@ieee.org
+TG52|Alan C. Bovik|University of Texas at Austin|bovik@ece.utexas.edu
+TG53|Eero P. Simoncelli|New York University|eero.simoncelli@nyu.edu

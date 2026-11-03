@@ -1,0 +1,29 @@
+BB034|Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|140|21|2020|3
+TG74|Colin Raffel|Google Brain|craffel@google.com
+TG75|Noam Shazeer|Google Brain|noam@google.com
+TG76|Adam Roberts|Google Brain|adarob@google.com
+BB035|Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations|TC11|Journal of Computational Physics|ISI-Q1|Elsevier|1|378|2019|3
+TG77|Maziar Raissi|Brown University|maziar_raissi@brown.edu
+TG78|Paris Perdikaris|University of Pennsylvania|pgp@seas.upenn.edu
+TG79|George Em Karniadakis|Brown University|george_karniadakis@brown.edu
+BB036|Deep Learning in Neural Networks: An Overview|TC12|Neural Networks|ISI-Q1|Elsevier|1|61|2015|1
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch
+BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010|2
+TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk
+TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk
+BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021|3
+TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au
+TG83|Shirui Pan|Monash University|shirui.pan@monash.edu
+TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu
+BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009|3
+TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it
+TG86|Marco Gori|University of Siena|marco@dii.unisi.it
+TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu
+BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017|3
+TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl
+TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl
+TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl
+BB041|UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation|TC16|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|6|39|2020|3
+TG91|Zongwei Zhou|Arizona State University|zongweiz@asu.edu
+TG92|Md Mahfuzur Rahman Siddiquee|Arizona State University|msiddiq3@asu.edu
+TG93|Jianming Liang|Arizona State University|jianming.liang@asu.edu
