@@ -1,0 +1,23 @@
+# File du lieu mau cac bai bao khoa hoc
+# Dinh dang dong bai bao: MaBB|TenBB|MaTC|TenTC|LoaiTC|NXB|SoXB|TapXB|NamXB|SoTacGia
+# Dinh dang dong tac gia: MaTG|TenTG|DonVi|Email
+
+BB001|Deep Learning for Medical Image Segmentation|TC01|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|3|42|2023|2
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+
+BB002|Optimization of Smart Grid Energy Management|TC02|Applied Energy|Scopus-Q1|Elsevier|12|310|2022|3
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+TG04|Pham Minh Duc||pmduc@research.org
+
+BB003|Vietnamese Natural Language Processing with Transformers|TC03|Journal of Computer Science and Cybernetics|Quoc gia|VAST|2|39|2024|2
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+
+BB004|Lightweight Cryptography for IoT Devices|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|8|11|2024|1
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+
+BB005|Autonomous Drone Navigation in GPS-Denied Environments|TC05|Autonomous Robots|ISI-Q2|Springer|4|47|2023|2
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn

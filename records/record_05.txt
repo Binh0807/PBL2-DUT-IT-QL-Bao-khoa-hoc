@@ -1,0 +1,3 @@
+﻿BB005|Autonomous Drone Navigation in GPS-Denied Environments|TC05|Autonomous Robots|ISI-Q2|Springer|4|47|2023|2
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn

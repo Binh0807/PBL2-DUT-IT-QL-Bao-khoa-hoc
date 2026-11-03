@@ -1,0 +1,18 @@
+# Executables and objects
+*.exe
+*.o
+*.obj
+*.out
+NUL.exe
+
+# Build directories
+build/
+Debug/
+Release/
+
+# IDE files
+.vscode/
+
+# OS / temporary
+.DS_Store
+Thumbs.db

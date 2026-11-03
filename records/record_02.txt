@@ -1,0 +1,4 @@
+﻿BB002|Optimization of Smart Grid Energy Management|TC02|Applied Energy|Scopus-Q1|Elsevier|12|310|2022|3
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+TG04|Pham Minh Duc||pmduc@research.org

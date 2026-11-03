@@ -1,0 +1,10 @@
+class ThongKe
+{
+    private:
+        static void inDongThongKe(const String& nhom, int soLuong, int tong);
+    public:
+        static void ThongkeNam();
+        static void ThongkeLoai();
+        static void ThongkeNXB();
+        static void ThongkeTacGia();
+};

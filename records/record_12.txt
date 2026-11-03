@@ -1,0 +1,4 @@
+﻿BB012|Deep Reinforcement Learning for Robotic Arm Manipulation|TC05|Autonomous Robots|ISI-Q2|Springer|6|48|2024|3
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
+TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn

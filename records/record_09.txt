@@ -1,0 +1,3 @@
+﻿BB009|Hybrid Renewable Energy Microgrid with Battery Storage|TC02|Applied Energy|Scopus-Q1|Elsevier|15|328|2023|2
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn

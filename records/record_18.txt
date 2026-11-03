@@ -1,0 +1,3 @@
+﻿BB018|Knowledge Graph Construction for Vietnamese Historical Documents|TC13|Tap chi Khoa hoc va Cong nghe Da Nang|Quoc gia|DH Da Nang|5|18|2023|2
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn

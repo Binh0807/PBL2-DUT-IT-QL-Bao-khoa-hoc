@@ -1,0 +1,4 @@
+﻿BB007|Blockchain-Enabled Supply Chain Traceability System|TC06|Computers & Industrial Engineering|Scopus-Q1|Elsevier|9|175|2023|3
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+TG04|Pham Minh Duc|Vien Nghien Cuu Quoc Te|pmduc@research.org
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn

@@ -1,0 +1,3 @@
+﻿BB019|Energy-Efficient Task Offloading in Vehicular Fog Networks|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|10|11|2024|2
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn

@@ -1,0 +1,3 @@
+﻿BB020|Explainable AI for Credit Risk Scoring in Banking Systems|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|8|240|2024|2
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn

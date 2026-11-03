@@ -1,0 +1,2 @@
+﻿BB004|Lightweight Cryptography for IoT Devices|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|8|11|2024|1
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn

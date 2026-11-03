@@ -1,0 +1,4 @@
+﻿BB017|Secure Multi-Party Computation for Distributed Genomic Analysis|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|4|19|2024|3
+TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
+TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
+TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn

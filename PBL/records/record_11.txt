@@ -1,0 +1,3 @@
+﻿BB011|Automated Vulnerability Assessment in Smart Contracts|TC09|Journal of Systems and Software|Scopus-Q1|Elsevier|3|208|2024|2
+TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
+TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn

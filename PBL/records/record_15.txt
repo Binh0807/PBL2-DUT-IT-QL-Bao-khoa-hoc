@@ -1,0 +1,2 @@
+﻿BB015|Low-Latency 6G Wireless Communication via Terahertz Band|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|7|13|2024|1
+TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
