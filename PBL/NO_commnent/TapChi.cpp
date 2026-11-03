@@ -25,7 +25,12 @@ String TapChi::getTenTapChi() const { return TenTapChi; }
 String TapChi::getLoaiTapChi() const { return LoaiTapChi; }
 String TapChi::getNXB() const { return NXB; }
 
-void TapChi::setMaTapChi(String maTapChi) { kiemTraKhongRong(maTapChi, "Ma tap chi"); MaTapChi = maTapChi; }
+void TapChi::setMaTapChi(String maTapChi) 
+{ 
+    kiemTraKhongRong(maTapChi, "Ma tap chi"); 
+    if (maTapChi.hasChar(' ')) throw LoiNgoaiLe("Ma tap chi khong duoc chua khoang trang");
+    MaTapChi = maTapChi; 
+}
 void TapChi::setTenTapChi(String tenTapChi) { kiemTraKhongRong(tenTapChi, "Ten tap chi"); TenTapChi = tenTapChi; }
 void TapChi::setLoaiTapChi(String loaiTapChi) { kiemTraKhongRong(loaiTapChi, "Loai tap chi"); LoaiTapChi = loaiTapChi; }
 void TapChi::setNXB(String nxb) { kiemTraKhongRong(nxb, "Nha xuat ban"); NXB = nxb; }

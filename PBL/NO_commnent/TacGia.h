@@ -1,3 +1,6 @@
+#pragma once
+#include "String.h"
+#include "ThucThe.h"
 class TacGia : public ThucThe
 {
     private:

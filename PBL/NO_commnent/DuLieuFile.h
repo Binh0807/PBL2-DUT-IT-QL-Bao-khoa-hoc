@@ -1,3 +1,6 @@
+#pragma once
+#include "String.h"
+class BaiBaoKH;
 class DuLieuFile
 {
     public:

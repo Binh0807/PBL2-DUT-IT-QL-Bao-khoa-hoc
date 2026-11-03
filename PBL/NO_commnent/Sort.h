@@ -1,3 +1,5 @@
+#pragma once
+#include "BaiBaoKH.h"
 class Sort
 {
     private:

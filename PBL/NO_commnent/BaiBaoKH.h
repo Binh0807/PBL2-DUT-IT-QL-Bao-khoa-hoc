@@ -1,3 +1,8 @@
+#pragma once
+#include "String.h"
+#include "ThucThe.h"
+#include "TapChi.h"
+#include "TacGia.h"
 class Search;
 class Sort;
 class ThongKe;
