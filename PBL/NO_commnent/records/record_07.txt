@@ -1,0 +1,29 @@
+BB019|Energy-Efficient Task Offloading in Vehicular Fog Networks|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|10|81|2021|2
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+BB020|Explainable AI for Credit Risk Scoring in Banking Systems|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|98|2022|2
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
+BB021|Attention-Based Multimodal Fusion for Brain Tumor Diagnosis|TC02|Applied Energy|Scopus-Q1|Elsevier|14|115|2023|3
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
+TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
+TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
+BB022|Model Predictive Control for Grid-Connected Solar Inverters|TC05|Autonomous Robots|ISI-Q2|Springer|1|132|2024|1
+TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
+BB023|Zero-Shot Cross-Lingual Sentiment Analysis for Low-Resource Languages|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|149|2021|2
+TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
+TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
+BB024|Post-Quantum Lattice-Based Authentication for Smart Homes|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|166|2022|3
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+BB025|Visual-Inertial Odometry for Underwater Autonomous Vehicles|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|183|2023|2
+TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+BB026|Differential Privacy in Collaborative Clinical Trial Analytics|TC02|Applied Energy|Scopus-Q1|Elsevier|9|200|2024|2
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+BB027|Decentralized Identity Management Using Zero-Knowledge Proofs|TC05|Autonomous Robots|ISI-Q2|Springer|11|217|2021|3
+TG04|Pham Minh Duc||pmduc@research.org
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
+TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn

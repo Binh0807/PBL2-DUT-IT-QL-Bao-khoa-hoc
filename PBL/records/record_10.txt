@@ -1,3 +1,28 @@
-﻿BB010|Edge Computing Architecture for Real-Time Traffic Surveillance|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|4|22|2023|2
-TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
-TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+BB028|Intrusion Detection in Industrial Control Systems via Autoencoders|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|234|2022|1
+TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
+BB029|Optimal Scheduling of Electric Vehicle Charging Stations|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|251|2023|2
+TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
+TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
+BB030|Hardware-Aware Neural Architecture Search for Edge Accelerators|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|2|18|2024|3
+TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+BB031|Formal Verification of Consensus Protocols in Distributed Ledgers|TC02|Applied Energy|Scopus-Q1|Elsevier|4|35|2021|2
+TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
+TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
+BB032|Sim-to-Real Transfer Learning for Bipedal Robot Locomotion|TC05|Autonomous Robots|ISI-Q2|Springer|6|52|2022|2
+TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+BB033|Entanglement Routing in Quantum Metropolitan Area Networks|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|8|69|2023|3
+TG22|Ly Thanh Thao||ltthao@independent.vn
+TG04|Pham Minh Duc||pmduc@research.org
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
+BB034|Spatiotemporal Graph Networks for Urban Air Quality Prediction|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|10|86|2024|1
+TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
+BB035|Reconfigurable Intelligent Surfaces for Millimeter-Wave MIMO|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|103|2021|2
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
+BB036|Hyperspectral Image Classification Using 3D Convolutional Networks|TC02|Applied Energy|Scopus-Q1|Elsevier|14|120|2022|3
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn

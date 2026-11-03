@@ -1,3 +1,24 @@
-﻿BB006|Federated Learning for Privacy-Preserving Healthcare|TC01|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|5|43|2024|2
-TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+BB016|Semantic Segmentation of Satellite Imagery for Land Use Classification|TC12|ISPRS Journal of Photogrammetry and Remote Sensing|ISI-Q1|Elsevier|4|30|2022|1
+TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
+BB017|Secure Multi-Party Computation for Distributed Genomic Analysis|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|6|47|2023|2
+TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+BB018|Knowledge Graph Construction for Vietnamese Historical Documents|TC13|Tap chi Khoa hoc va Cong nghe Da Nang|Quoc gia|DH Da Nang|8|64|2024|3
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
+BB019|Energy-Efficient Task Offloading in Vehicular Fog Networks|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|10|81|2021|2
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+BB020|Explainable AI for Credit Risk Scoring in Banking Systems|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|98|2022|2
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
+BB021|Attention-Based Multimodal Fusion for Brain Tumor Diagnosis|TC02|Applied Energy|Scopus-Q1|Elsevier|14|115|2023|3
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
+TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
+TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
+BB022|Model Predictive Control for Grid-Connected Solar Inverters|TC05|Autonomous Robots|ISI-Q2|Springer|1|132|2024|1
+TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
+BB023|Zero-Shot Cross-Lingual Sentiment Analysis for Low-Resource Languages|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|149|2021|2
+TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
+TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn

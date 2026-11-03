@@ -1,0 +1,31 @@
+BB022|Model Predictive Control for Grid-Connected Solar Inverters|TC05|Autonomous Robots|ISI-Q2|Springer|1|132|2024|1
+TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
+BB023|Zero-Shot Cross-Lingual Sentiment Analysis for Low-Resource Languages|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|149|2021|2
+TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
+TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
+BB024|Post-Quantum Lattice-Based Authentication for Smart Homes|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|166|2022|3
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+BB025|Visual-Inertial Odometry for Underwater Autonomous Vehicles|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|183|2023|2
+TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+BB026|Differential Privacy in Collaborative Clinical Trial Analytics|TC02|Applied Energy|Scopus-Q1|Elsevier|9|200|2024|2
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+BB027|Decentralized Identity Management Using Zero-Knowledge Proofs|TC05|Autonomous Robots|ISI-Q2|Springer|11|217|2021|3
+TG04|Pham Minh Duc||pmduc@research.org
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
+TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
+BB028|Intrusion Detection in Industrial Control Systems via Autoencoders|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|234|2022|1
+TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
+BB029|Optimal Scheduling of Electric Vehicle Charging Stations|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|251|2023|2
+TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
+TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
+BB030|Hardware-Aware Neural Architecture Search for Edge Accelerators|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|2|18|2024|3
+TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+BB031|Formal Verification of Consensus Protocols in Distributed Ledgers|TC02|Applied Energy|Scopus-Q1|Elsevier|4|35|2021|2
+TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
+TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn

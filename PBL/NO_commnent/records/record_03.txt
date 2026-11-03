@@ -1,0 +1,25 @@
+BB007|Blockchain-Enabled Supply Chain Traceability System|TC06|Computers & Industrial Engineering|Scopus-Q1|Elsevier|1|127|2021|2
+TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
+TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
+BB008|Cyber Threat Detection Using Graph Neural Networks|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|3|144|2022|2
+TG22|Ly Thanh Thao||ltthao@independent.vn
+TG04|Pham Minh Duc||pmduc@research.org
+BB009|Hybrid Renewable Energy Microgrid with Battery Storage|TC02|Applied Energy|Scopus-Q1|Elsevier|5|161|2023|3
+TG25|Huynh Gia Khanh|DH Khoa Hoc Hue|hgkhanh@husc.edu.vn
+TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
+TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
+BB010|Edge Computing Architecture for Real-Time Traffic Surveillance|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|7|178|2024|1
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+BB011|Automated Vulnerability Assessment in Smart Contracts|TC09|Journal of Systems and Software|Scopus-Q1|Elsevier|9|195|2021|2
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
+BB012|Deep Reinforcement Learning for Robotic Arm Manipulation|TC05|Autonomous Robots|ISI-Q2|Springer|11|212|2022|3
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
+TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
+BB013|Quantum Key Distribution over Optical Satellite Networks|TC10|Physical Review Applied|ISI-Q1|APS|13|229|2023|2
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
+BB014|Machine Learning Approaches for Flood Forecasting in Central Vietnam|TC03|Journal of Computer Science and Cybernetics|Quoc gia|VAST|15|246|2024|2
+TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
+TG22|Ly Thanh Thao||ltthao@independent.vn

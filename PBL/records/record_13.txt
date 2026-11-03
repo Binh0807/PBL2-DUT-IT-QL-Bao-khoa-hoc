@@ -1,3 +1,29 @@
-﻿BB013|Quantum Key Distribution over Optical Satellite Networks|TC10|Physical Review Applied|ISI-Q1|APS|2|21|2024|2
+BB037|Homomorphic Encryption for Outsourced Medical Cloud Computing|TC05|Autonomous Robots|ISI-Q2|Springer|1|137|2023|2
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
+BB038|Speech Recognition for Central Vietnamese Dialects Using Conformer|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|3|154|2024|2
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
+BB039|Cooperative Caching in Software-Defined Vehicular Networks|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|5|171|2021|3
 TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
+TG22|Ly Thanh Thao||ltthao@independent.vn
+TG04|Pham Minh Duc||pmduc@research.org
+BB040|Causal Inference Models for Customer Churn Prediction|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|7|188|2022|1
+TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
+BB041|Self-Supervised Contrastive Learning for Chest X-Ray Screening|TC02|Applied Energy|Scopus-Q1|Elsevier|9|205|2023|2
+TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
+TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
+BB042|Stochastic Optimization of Wind-Hydro Hybrid Power Systems|TC05|Autonomous Robots|ISI-Q2|Springer|11|222|2024|3
+TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
 TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
+BB043|Aspect-Based Opinion Mining on Vietnamese E-Commerce Reviews|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|239|2021|2
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+BB044|Physical Unclonable Functions for RFID Supply Chain Security|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|256|2022|2
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+BB045|Multi-Agent Path Finding in Automated Warehouse Logistics|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|2|23|2023|3
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
+TG22|Ly Thanh Thao||ltthao@independent.vn

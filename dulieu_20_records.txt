@@ -1,85 +1,62 @@
-# File du lieu 20 ban ghi bai bao khoa hoc
-# Dinh dang dong bai bao: MaBB|TenBB|MaTC|TenTC|LoaiTC|NXB|SoXB|TapXB|NamXB|SoTacGia
-# Dinh dang dong tac gia: MaTG|TenTG|DonVi|Email
-
 BB001|Deep Learning for Medical Image Segmentation|TC01|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|3|42|2023|2
 TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
 TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
-
 BB002|Optimization of Smart Grid Energy Management|TC02|Applied Energy|Scopus-Q1|Elsevier|12|310|2022|3
 TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
 TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
 TG04|Pham Minh Duc||pmduc@research.org
-
 BB003|Vietnamese Natural Language Processing with Transformers|TC03|Journal of Computer Science and Cybernetics|Quoc gia|VAST|2|39|2024|2
 TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
 TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-
 BB004|Lightweight Cryptography for IoT Devices|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|8|11|2024|1
 TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-
 BB005|Autonomous Drone Navigation in GPS-Denied Environments|TC05|Autonomous Robots|ISI-Q2|Springer|4|47|2023|2
 TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
 TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-
 BB006|Federated Learning for Privacy-Preserving Healthcare|TC01|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|5|43|2024|2
 TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
 TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-
 BB007|Blockchain-Enabled Supply Chain Traceability System|TC06|Computers & Industrial Engineering|Scopus-Q1|Elsevier|9|175|2023|3
 TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
 TG04|Pham Minh Duc|Vien Nghien Cuu Quoc Te|pmduc@research.org
 TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
-
 BB008|Cyber Threat Detection Using Graph Neural Networks|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|6|19|2024|2
 TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
 TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-
 BB009|Hybrid Renewable Energy Microgrid with Battery Storage|TC02|Applied Energy|Scopus-Q1|Elsevier|15|328|2023|2
 TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
 TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
-
 BB010|Edge Computing Architecture for Real-Time Traffic Surveillance|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|4|22|2023|2
 TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
 TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
-
 BB011|Automated Vulnerability Assessment in Smart Contracts|TC09|Journal of Systems and Software|Scopus-Q1|Elsevier|3|208|2024|2
 TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
 TG13|Doan Minh Quang|DH FPT|dmquang@fpt.edu.vn
-
 BB012|Deep Reinforcement Learning for Robotic Arm Manipulation|TC05|Autonomous Robots|ISI-Q2|Springer|6|48|2024|3
 TG03|Le Hoang Nam|DH Bach Khoa TP HCM|lhnam@hcmut.edu.vn
 TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
 TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
-
 BB013|Quantum Key Distribution over Optical Satellite Networks|TC10|Physical Review Applied|ISI-Q1|APS|2|21|2024|2
 TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
 TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
-
 BB014|Machine Learning Approaches for Flood Forecasting in Central Vietnam|TC03|Journal of Computer Science and Cybernetics|Quoc gia|VAST|1|40|2024|2
 TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
 TG16|Trinh Dinh Phuc|DH Da Nang|tdphuc@udn.vn
-
 BB015|Low-Latency 6G Wireless Communication via Terahertz Band|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|7|13|2024|1
 TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
-
 BB016|Semantic Segmentation of Satellite Imagery for Land Use Classification|TC12|ISPRS Journal of Photogrammetry and Remote Sensing|ISI-Q1|Elsevier|11|205|2023|2
 TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
 TG18|Chu Thi Lan|Vien Khoa Hoc Cong Nghe|ctlan@vast.gov.vn
-
 BB017|Secure Multi-Party Computation for Distributed Genomic Analysis|TC07|IEEE Transactions on Information Forensics and Security|ISI-Q1|IEEE|4|19|2024|3
 TG10|Bui Quoc Bao|Hoc Vien Ky Thuat Quan Su|bqbao@mta.edu.vn
 TG07|Dang Minh Tuan|DH Cong Nghe - VNU|dmtuan@vnu.edu.vn
 TG19|Ha Thi Thuy|DH Y Duoc TP HCM|htthuy@ump.edu.vn
-
 BB018|Knowledge Graph Construction for Vietnamese Historical Documents|TC13|Tap chi Khoa hoc va Cong nghe Da Nang|Quoc gia|DH Da Nang|5|18|2023|2
 TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
 TG01|Nguyen Van An|DH Bach Khoa Da Nang|nvan@dut.udn.vn
-
 BB019|Energy-Efficient Task Offloading in Vehicular Fog Networks|TC04|IEEE Internet of Things Journal|ISI-Q1|IEEE|10|11|2024|2
 TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
 TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
-
 BB020|Explainable AI for Credit Risk Scoring in Banking Systems|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|8|240|2024|2
 TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
 TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn

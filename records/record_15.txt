@@ -1,2 +1,25 @@
-﻿BB015|Low-Latency 6G Wireless Communication via Terahertz Band|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|7|13|2024|1
+BB043|Aspect-Based Opinion Mining on Vietnamese E-Commerce Reviews|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|13|239|2021|2
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+TG09|Vu Thi Mai|DH Su Pham Ky Thuat|vtmai@ute.udn.vn
+BB044|Physical Unclonable Functions for RFID Supply Chain Security|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|15|256|2022|2
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
+TG12|Ngo Duc Thang|DH Can Tho|ndthang@ctu.edu.vn
+BB045|Multi-Agent Path Finding in Automated Warehouse Logistics|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|2|23|2023|3
+TG08|Phan Van Khoa|DH Kinh Te Da Nang|pvkhoa@due.udn.vn
+TG15|Nguyen Huu Phuoc|DH Khoa Hoc Tu Nhien|nhphuoc@hcmus.edu.vn
+TG22|Ly Thanh Thao||ltthao@independent.vn
+BB046|Continual Learning for Wearable Arrhythmia Monitoring Devices|TC02|Applied Energy|Scopus-Q1|Elsevier|4|40|2024|1
+TG11|Dinh Trong Hieu|DH Dien Luc|dthieu@epu.edu.vn
+BB047|Cross-Chain Interoperability Protocol for Healthcare Data Exchange|TC05|Autonomous Robots|ISI-Q2|Springer|6|57|2021|2
+TG14|Luong Xuan Truong|DH Bach Khoa Ha Noi|lxtruong@hust.edu.vn
+TG21|Mai Xuan Hoang|DH Quoc Te - VNU HCM|mxhoang@hcmiu.edu.vn
+BB048|Adversarial Robustness of Deep Learning Malware Classifiers|TC08|ACM Transactions on Embedded Computing Systems|ISI-Q2|ACM|8|74|2022|3
 TG17|Cao Viet Bach|DH Ton Duc Thang|cvbach@tdtu.edu.vn
+TG24|Do Thi Ngoc|DH Nong Lam TP HCM|dtngoc@hcmuaf.edu.vn
+TG06|Vo Thanh Tung|DH Bach Khoa Da Nang|vttung@dut.udn.vn
+BB049|Hydrogen Fuel Cell Integration in Autonomous Marine Vessels|TC11|IEEE Wireless Communications Letters|ISI-Q1|IEEE|10|91|2023|2
+TG20|Ta Quang Trung|DH Su Pham Da Nang|tqtrung@ued.udn.vn
+TG02|Tran Thi Binh|DH Quoc Gia Ha Noi|ttbinh@vnu.edu.vn
+BB050|TinyML Anomaly Detection on Ultra-Low-Power Microcontrollers|TC14|Expert Systems with Applications|Scopus-Q1|Elsevier|12|108|2024|2
+TG23|Kieu Minh Tuan|DH Giao Thong Van Tai|kmtuan@utc.edu.vn
+TG05|Hoang Gia Huy|Vien CNTT - VAST|hghuy@ioit.ac.vn
