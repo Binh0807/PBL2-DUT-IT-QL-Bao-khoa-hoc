@@ -1,0 +1,4 @@
+phải cho nhiều file đầu vào không được gộp chung vào một file ( vì có thể các bài báo sẽ có thông tin quản lí khác nhau) : ví dụ file về tác giả, mã tác giả, tạp chí, loại tạp chí ,...
+2. Còn đơn giản giống pbl1 hơn là pbl2 , chưa có sự thừa kế giữa các lớp , ví dụ khi in ra phải in thông tin rõ ràng của tạp chí, tác giả ,... ( có thể dùng các mã như mã tác giả , mã tạp chí để truy cập)
+3.Màn hình hiển thị có thể hiện mã những phải có cách truy cập hiển thị được thông tin, ví dụ : có mã tác giả và từ mã đó truy caapj được vào thông tin tác giả.
+4. ví dụ tác giả có thể có nhiều cách quản lí giống như thay vì nhập email thì có thể nhập số điện thoại , không nhất thiết phải một loại trong cùng thông tin quản lí 
