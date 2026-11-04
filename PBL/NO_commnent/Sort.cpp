@@ -22,41 +22,26 @@ int Sort::compare(const BaiBaoKH& a, const BaiBaoKH& b, int tieuchi)
     throw LoiNgoaiLe("Tieu chi sap xep bai bao khong hop le");
 }
 
+void Sort::swapData(BaiBaoKH* a, BaiBaoKH* b)
+{
+    BaiBaoKH* na = a->next;
+    BaiBaoKH* nb = b->next;
+    BaiBaoKH t = *a;
+    *a = *b;
+    *b = t;
+    a->next = na;
+    b->next = nb;
+}
+
 void Sort::sort(int tieuchi, bool tang)
 {
     if (tieuchi < THEO_MA || tieuchi > THEO_NAM) {
         throw LoiNgoaiLe("Tieu chi sap xep bai bao khong hop le");
     }
-
-    int n = BaiBaoKH::getSize();
-    if (n <= 1) return; 
-
-    BaiBaoKH** arr = new BaiBaoKH*[static_cast<size_t>(n)];
-    BaiBaoKH* cur = BaiBaoKH::head;
-    for (int i = 0; i < n; i++) {
-        arr[i] = cur;
-        cur = cur->next;
-    }
-
     int dau = tang ? 1 : -1;
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = i + 1; j < n; j++) {
-            if (compare(*arr[i], *arr[j], tieuchi) * dau > 0) {
-                BaiBaoKH* temp = arr[i];
-                arr[i] = arr[j];
-                arr[j] = temp;
-            }
-        }
-    }
-
-    BaiBaoKH::head = arr[0];
-    for (int i = 0; i < n - 1; i++) {
-        arr[i]->next = arr[i + 1];
-    }
-    arr[n - 1]->next = nullptr; 
-    BaiBaoKH::tail = arr[n - 1]; 
-
-    delete[] arr;
+    for (BaiBaoKH* i = BaiBaoKH::head; i && i->next; i = i->next)
+        for (BaiBaoKH* j = i->next; j; j = j->next)
+            if (compare(*i, *j, tieuchi) * dau > 0) swapData(i, j);
 }
 
 void Sort::addSorted(const BaiBaoKH& bb, int tieuchi, bool tang)

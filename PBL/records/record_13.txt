@@ -1,36 +1,45 @@
-BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010|2
-TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk
-TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk
-BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021|3
-TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au
-TG83|Shirui Pan|Monash University|shirui.pan@monash.edu
-TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu
-BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009|3
-TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it
-TG86|Marco Gori|University of Siena|marco@dii.unisi.it
-TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu
-BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017|3
-TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl
-TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl
-TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl
-BB041|UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation|TC16|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|6|39|2020|3
-TG91|Zongwei Zhou|Arizona State University|zongweiz@asu.edu
-TG92|Md Mahfuzur Rahman Siddiquee|Arizona State University|msiddiq3@asu.edu
-TG93|Jianming Liang|Arizona State University|jianming.liang@asu.edu
-BB042|nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation|TC17|Nature Methods|ISI-Q1|Nature Portfolio|2|18|2021|3
-TG94|Fabian Isensee|German Cancer Research Center|f.isensee@dkfz.de
-TG95|Paul F. Jaeger|German Cancer Research Center|p.jaeger@dkfz.de
-TG96|Klaus H. Maier-Hein|German Cancer Research Center|k.maier-hein@dkfz.de
-BB043|Dermatologist-level classification of skin cancer with deep neural networks|TC01|Nature|ISI-Q1|Nature Portfolio|7639|542|2017|3
-TG97|Andre Esteva|Stanford University|esteva@cs.stanford.edu
-TG98|Brett Kuprel|Stanford University|kuprel@cs.stanford.edu
-TG99|Sebastian Thrun|Stanford University|thrun@stanford.edu
-BB044|Internet of Things (IoT): A vision, architectural elements, and future directions|TC18|Future Generation Computer Systems|ISI-Q1|Elsevier|7|29|2013|3
-TG100|Jayavardhana Gubbi|University of Melbourne|jgubbi@unimelb.edu.au
-TG101|Rajkumar Buyya|University of Melbourne|rbuyya@unimelb.edu.au
-TG102|Marimuthu Palaniswami|University of Melbourne|palani@unimelb.edu.au
-BB045|Internet of Things for Smart Cities|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|1|1|2014|4
-TG103|Andrea Zanella|University of Padova|zanella@dei.unipd.it
-TG104|Nicola Bui|University of Padova|bui@dei.unipd.it
-TG105|Lorenzo Vangelista|University of Padova|lorenzo.vangelista@unipd.it
-TG106|Michele Zorzi|University of Padova|zorzi@dei.unipd.it
+BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010
+TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk|TS|Tac gia chinh
+TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk|TS|Tac gia lien he
+----------------------------------------------------------------------
+BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021
+TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au|TS|Tac gia chinh
+TG83|Shirui Pan|Monash University|shirui.pan@monash.edu|TS|Tac gia lien he
+TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009
+TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it|TS|Tac gia chinh
+TG86|Marco Gori|University of Siena|marco@dii.unisi.it|TS|Tac gia lien he
+TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017
+TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl|TS|Tac gia chinh
+TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl|TS|Tac gia lien he
+TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl|TS|Dong tac gia
+----------------------------------------------------------------------
+BB041|UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation|TC16|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|6|39|2020
+TG91|Zongwei Zhou|Arizona State University|zongweiz@asu.edu|TS|Tac gia chinh
+TG92|Md Mahfuzur Rahman Siddiquee|Arizona State University|msiddiq3@asu.edu|TS|Tac gia lien he
+TG93|Jianming Liang|Arizona State University|jianming.liang@asu.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB042|nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation|TC17|Nature Methods|ISI-Q1|Nature Portfolio|2|18|2021
+TG94|Fabian Isensee|German Cancer Research Center|f.isensee@dkfz.de|TS|Tac gia chinh
+TG95|Paul F. Jaeger|German Cancer Research Center|p.jaeger@dkfz.de|TS|Tac gia lien he
+TG96|Klaus H. Maier-Hein|German Cancer Research Center|k.maier-hein@dkfz.de|TS|Dong tac gia
+----------------------------------------------------------------------
+BB043|Dermatologist-level classification of skin cancer with deep neural networks|TC01|Nature|ISI-Q1|Nature Portfolio|7639|542|2017
+TG97|Andre Esteva|Stanford University|esteva@cs.stanford.edu|TS|Tac gia chinh
+TG98|Brett Kuprel|Stanford University|kuprel@cs.stanford.edu|TS|Tac gia lien he
+TG99|Sebastian Thrun|Stanford University|thrun@stanford.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB044|Internet of Things (IoT): A vision, architectural elements, and future directions|TC18|Future Generation Computer Systems|ISI-Q1|Elsevier|7|29|2013
+TG100|Jayavardhana Gubbi|University of Melbourne|jgubbi@unimelb.edu.au|TS|Tac gia chinh
+TG101|Rajkumar Buyya|University of Melbourne|rbuyya@unimelb.edu.au|TS|Tac gia lien he
+TG102|Marimuthu Palaniswami|University of Melbourne|palani@unimelb.edu.au|TS|Dong tac gia
+----------------------------------------------------------------------
+BB045|Internet of Things for Smart Cities|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|1|1|2014
+TG103|Andrea Zanella|University of Padova|zanella@dei.unipd.it|TS|Tac gia chinh
+TG104|Nicola Bui|University of Padova|bui@dei.unipd.it|TS|Tac gia lien he
+TG105|Lorenzo Vangelista|University of Padova|lorenzo.vangelista@unipd.it|TS|Dong tac gia
+TG106|Michele Zorzi|University of Padova|zorzi@dei.unipd.it|TS|Dong tac gia
+----------------------------------------------------------------------

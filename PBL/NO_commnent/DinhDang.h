@@ -1,5 +1,3 @@
-#pragma once
-#include "String.h"
 class DinhDang
 {
     public:

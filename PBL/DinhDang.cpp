@@ -10,7 +10,7 @@ String DinhDang::canTrai(const String& s, int w)
 String DinhDang::canPhai(int giaTri, int w)
 {
     String s = String::fromInt(giaTri);
-    if (s.size() >= w) return s;
+    if (s.size() > w) return canTrai(s, w);
     return String::repeat(' ', w - s.size()) + s;
 }
 

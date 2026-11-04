@@ -11,7 +11,7 @@ BaiBaoKH* BaiBaoKH::head = nullptr;
 BaiBaoKH* BaiBaoKH::tail = nullptr;
 int BaiBaoKH::size = 0;
 
-static const int DO_RONG[11] = { 4, 7, 22, 7, 16, 10, 3, 3, 4, 10, 22 };
+static const int DO_RONG[11] = { 3, 5, 20, 5, 11, 6, 4, 3, 4, 8, 16 };
 
 void BaiBaoKH::giaiPhong()
 {
@@ -146,6 +146,17 @@ void BaiBaoKH::addTacGia(const TacGia& tg)
     soTacGia++;
 }
 
+void BaiBaoKH::ghiDeTacGia(const TacGia& tg)
+{
+    for (int i = 0; i < soTacGia; i++) {
+        if (dsTacGia[i].getMaTacGia().equalsIgnoreCase(tg.getMaTacGia())) {
+            dsTacGia[i] = tg;
+            return;
+        }
+    }
+    addTacGia(tg);
+}
+
 void BaiBaoKH::removeTacGia(const String& maTacGia)
 {
     int vt = -1;
@@ -170,23 +181,60 @@ void BaiBaoKH::suaTacGia(const String& maTacGia)
     throw LoiNgoaiLe(String("Bai bao khong co tac gia '") + maTacGia + "'");
 }
 
+void BaiBaoKH::nhapMotTacGia(bool xacNhanTruocKhiLuu)
+{
+    String maTG;
+    bool ghiDe = false;
+    while (true) {
+        maTG = NhapLieu::docDong("Nhap ma tac gia (nhap 0 de thoat): ", false, true);
+        if (!coTacGia(maTG)) break;
+        cout << "Canh bao: Ma tac gia '" << maTG << "' da ton tai trong bai bao nay!\n"
+             << "-> Ban muon: 1. Ghi de tac gia nay   2. Nhap lai ma tac gia   0. Thoat\n";
+        int chon = NhapLieu::docSo("   Chon (0..2): ", 0, 2);
+        if (chon == 0) throw LoiNgoaiLe::taoHuy();
+        if (chon == 1) { ghiDe = true; break; }
+    }
+    TacGia tg;
+    tg.nhapThongTinVoiMa(maTG);
+    if (xacNhanTruocKhiLuu) {
+        String cauHoi = ghiDe ? (String("Xac nhan ghi de tac gia '") + maTG + "'?")
+                              : (String("Xac nhan them tac gia '") + maTG + "'?");
+        if (!NhapLieu::xacNhan(cauHoi)) {
+            cout << "Da huy thao tac.\n";
+            return;
+        }
+    }
+    if (ghiDe) ghiDeTacGia(tg);
+    else addTacGia(tg);
+}
+
 void BaiBaoKH::Nhapthongtin()
 {
-    setMaBaiBao(NhapLieu::docDong("Nhap ma bai bao: ", false));
-    setTenBaiBao(NhapLieu::docDong("Nhap ten bai bao: ", false));
+    while (true) {
+        String ma = NhapLieu::docDong("Nhap ma bai bao (nhap 0 de thoat): ", false, true);
+        setMaBaiBao(ma);
+        if (!timID(ma)) break;
+        cout << "Canh bao: Ma bai bao '" << ma << "' da ton tai trong danh sach!\n"
+             << "-> Ban muon: 1. Ghi de bai bao cu   2. Nhap lai ma bai bao   0. Thoat\n";
+        int chon = NhapLieu::docSo("   Chon (0..2): ", 0, 2);
+        if (chon == 0) throw LoiNgoaiLe::taoHuy();
+        if (chon == 1) {
+            cout << "-> Se ghi de len bai bao '" << ma << "' sau khi nhap xong va xac nhan.\n";
+            break;
+        }
+    }
+    setTenBaiBao(NhapLieu::docDong("Nhap ten bai bao (nhap 0 de thoat): ", false, true));
     TapChi tc;
     tc.Nhapthongtin();
     setTapChi(tc);
-    setSoxuatban(NhapLieu::docSo("Nhap so xuat ban: ", 1, 100000));
-    setTapxuatban(NhapLieu::docSo("Nhap tap xuat ban: ", 1, 100000));
-    setNamxuatban(NhapLieu::docSo("Nhap nam xuat ban: ", 1900, 2100));
+    setSoxuatban(NhapLieu::docSo("Nhap so xuat ban (>= 1): ", 1, 100000));
+    setTapxuatban(NhapLieu::docSo("Nhap tap xuat ban (>= 1): ", 1, 100000));
+    setNamxuatban(NhapLieu::docSo("Nhap nam xuat ban (1900..2100): ", 1900, 2100));
     int n = NhapLieu::docSo("Nhap so luong tac gia (>= 1): ", 1, 10000);
     giaiPhong();
     for (int i = 0; i < n; i++) {
         cout << "--- Tac gia thu " << (i + 1) << " ---\n";
-        TacGia tg;
-        tg.Nhapthongtin();
-        addTacGia(tg);
+        nhapMotTacGia(false);
     }
 }
 
@@ -202,8 +250,10 @@ void BaiBaoKH::Xuatthongtin() const
          << "Tac gia     : " << soTacGia << " nguoi\n";
     for (int i = 0; i < soTacGia; i++) {
         cout << "  - " << dsTacGia[i].getMaTacGia() << " : " << dsTacGia[i].getTenTacGia()
-             << " | " << (dsTacGia[i].coDonVi() ? dsTacGia[i].getDonVi() : String("(khong co don vi)"))
-             << " | " << dsTacGia[i].getEmail() << "\n";
+             << " | Hoc vi: " << dsTacGia[i].getHocVi()
+             << " | Vai tro: " << dsTacGia[i].getVaiTro()
+             << " | Don vi: " << (dsTacGia[i].coDonVi() ? dsTacGia[i].getDonVi() : String("(khong co don vi)"))
+             << " | Email: " << dsTacGia[i].getEmail() << "\n";
     }
     cout << "-------------------------------------\n";
 }
@@ -212,37 +262,87 @@ void BaiBaoKH::Suathongtin()
 {
     int c = -1;
     do {
+        DinhDang::inTieuDeMenu(String("SUA BAI BAO: ") + MaBaiBao);
+        DinhDang::inDong2Cot(" 1. Ten bai bao", " 5. Thong tin tap chi");
+        DinhDang::inDong2Cot(" 2. So xuat ban", " 6. Them tac gia");
+        DinhDang::inDong2Cot(" 3. Tap xuat ban", " 7. Xoa tac gia");
+        DinhDang::inDong2Cot(" 4. Nam xuat ban", " 8. Sua tac gia");
+        DinhDang::inNganCach2Cot();
+        DinhDang::inDong1Cot(" 0. Hoan tat chinh sua");
+        DinhDang::inChanMenu();
+        c = NhapLieu::docSo("Chon truong can sua (0..8): ", 0, 8);
+        if (c == 0) break;
         try {
-            DinhDang::inTieuDeMenu("SUA THONG TIN BAI BAO");
-            DinhDang::inDong2Cot(" 1. Ten bai bao", " 5. Thong tin tap chi");
-            DinhDang::inDong2Cot(" 2. So xuat ban", " 6. Them tac gia");
-            DinhDang::inDong2Cot(" 3. Tap xuat ban", " 7. Xoa tac gia");
-            DinhDang::inDong2Cot(" 4. Nam xuat ban", " 8. Sua tac gia");
-            DinhDang::inNganCach2Cot();
-            DinhDang::inDong1Cot(" 0. Hoan tat chinh sua");
-            DinhDang::inChanMenu();
-            c = NhapLieu::docSo("Chon: ", 0, 8);
             switch (c) {
-                case 1: setTenBaiBao(NhapLieu::docDong("Ten bai bao moi: ", false)); break;
-                case 2: setSoxuatban(NhapLieu::docSo("So xuat ban moi: ", 1, 100000)); break;
-                case 3: setTapxuatban(NhapLieu::docSo("Tap xuat ban moi: ", 1, 100000)); break;
-                case 4: setNamxuatban(NhapLieu::docSo("Nam xuat ban moi: ", 1900, 2100)); break;
-                case 5: tapChi.Suathongtin(); break;
-                case 6: { TacGia tg; tg.Nhapthongtin(); addTacGia(tg); break; }
-                case 7: removeTacGia(NhapLieu::docDong("Ma tac gia can xoa: ", false)); break;
-                case 8: suaTacGia(NhapLieu::docDong("Ma tac gia can sua: ", false)); break;
+                case 1: {
+                    String v = NhapLieu::docDong("Ten bai bao moi (nhap 0 de huy): ", false, true);
+                    if (NhapLieu::xacNhan("Xac nhan doi ten bai bao?")) setTenBaiBao(v);
+                    break;
+                }
+                case 2: {
+                    int v = NhapLieu::docSo("So xuat ban moi (>= 1): ", 1, 100000);
+                    if (NhapLieu::xacNhan("Xac nhan doi so xuat ban?")) setSoxuatban(v);
+                    break;
+                }
+                case 3: {
+                    int v = NhapLieu::docSo("Tap xuat ban moi (>= 1): ", 1, 100000);
+                    if (NhapLieu::xacNhan("Xac nhan doi tap xuat ban?")) setTapxuatban(v);
+                    break;
+                }
+                case 4: {
+                    int v = NhapLieu::docSo("Nam xuat ban moi (1900..2100): ", 1900, 2100);
+                    if (NhapLieu::xacNhan("Xac nhan doi nam xuat ban?")) setNamxuatban(v);
+                    break;
+                }
+                case 5:
+                    tapChi.Suathongtin();
+                    break;
+                case 6:
+                    nhapMotTacGia(true);
+                    break;
+                case 7: {
+                    if (soTacGia <= 1) {
+                        cout << "Loi: Bai bao phai con it nhat mot tac gia, khong the xoa them!\n";
+                        break;
+                    }
+                    while (true) {
+                        String maTG = NhapLieu::docDong("Ma tac gia can xoa (nhap 0 de huy): ", false, true);
+                        if (!coTacGia(maTG)) {
+                            NhapLieu::hoiNhapLaiHayThoat(String("Bai bao khong co tac gia '") + maTG + "'");
+                            continue;
+                        }
+                        if (NhapLieu::xacNhan(String("Xac nhan xoa tac gia '") + maTG + "'?")) {
+                            removeTacGia(maTG);
+                            cout << "Da xoa tac gia '" << maTG << "'.\n";
+                        }
+                        break;
+                    }
+                    break;
+                }
+                case 8: {
+                    while (true) {
+                        String maTG = NhapLieu::docDong("Ma tac gia can sua (nhap 0 de huy): ", false, true);
+                        if (!coTacGia(maTG)) {
+                            NhapLieu::hoiNhapLaiHayThoat(String("Bai bao khong co tac gia '") + maTG + "'");
+                            continue;
+                        }
+                        suaTacGia(maTG);
+                        break;
+                    }
+                    break;
+                }
                 default: break;
             }
         } catch (const LoiNgoaiLe& e) {
-            cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
             if (cin.eof()) return;
-            c = -1;
         }
     } while (c != 0);
 }
 
 void BaiBaoKH::xuatDong(int stt) const
 {
+    String tgDau = soTacGia > 0 ? dsTacGia[0].getTenTacGia() : String("");
     cout << "| " << DinhDang::canTrai(String::fromInt(stt), DO_RONG[0])
          << " | " << DinhDang::canTrai(MaBaiBao, DO_RONG[1])
          << " | " << DinhDang::canTrai(TenBaiBao, DO_RONG[2])
@@ -253,7 +353,21 @@ void BaiBaoKH::xuatDong(int stt) const
          << " | " << DinhDang::canPhai(tapxuatban, DO_RONG[7])
          << " | " << DinhDang::canPhai(namxuatban, DO_RONG[8])
          << " | " << DinhDang::canTrai(tapChi.getNXB(), DO_RONG[9])
-         << " | " << DinhDang::canTrai(getDanhSachTenTacGia(), DO_RONG[10]) << " |\n";
+         << " | " << DinhDang::canTrai(tgDau, DO_RONG[10]) << " |\n";
+    for (int i = 1; i < soTacGia; i++) {
+        cout << "| " << DinhDang::canTrai("", DO_RONG[0])
+             << " | " << DinhDang::canTrai("", DO_RONG[1])
+             << " | " << DinhDang::canTrai("", DO_RONG[2])
+             << " | " << DinhDang::canTrai("", DO_RONG[3])
+             << " | " << DinhDang::canTrai("", DO_RONG[4])
+             << " | " << DinhDang::canTrai("", DO_RONG[5])
+             << " | " << DinhDang::canTrai("", DO_RONG[6])
+             << " | " << DinhDang::canTrai("", DO_RONG[7])
+             << " | " << DinhDang::canTrai("", DO_RONG[8])
+             << " | " << DinhDang::canTrai("", DO_RONG[9])
+             << " | " << DinhDang::canTrai(dsTacGia[i].getTenTacGia(), DO_RONG[10]) << " |\n";
+    }
+    cout << DinhDang::duongKe(DO_RONG, 11);
 }
 
 String BaiBaoKH::getID() const { return MaBaiBao; }
@@ -262,7 +376,7 @@ String BaiBaoKH::toDong() const
 {
     String kq = MaBaiBao + "|" + TenBaiBao + "|" + tapChi.toDong() + "|" +
                 String::fromInt(soxuatban) + "|" + String::fromInt(tapxuatban) + "|" +
-                String::fromInt(namxuatban) + "|" + String::fromInt(soTacGia);
+                String::fromInt(namxuatban);
     for (int i = 0; i < soTacGia; i++) kq = kq + "\n" + dsTacGia[i].toDong();
     return kq;
 }
@@ -421,7 +535,6 @@ void BaiBaoKH::printHeader()
 
 void BaiBaoKH::printFooter()
 {
-    cout << DinhDang::duongKe(DO_RONG, 11);
 }
 
 void BaiBaoKH::print()

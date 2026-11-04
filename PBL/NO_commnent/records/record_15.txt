@@ -1,34 +1,42 @@
-BB043|Dermatologist-level classification of skin cancer with deep neural networks|TC01|Nature|ISI-Q1|Nature Portfolio|7639|542|2017|3
-TG97|Andre Esteva|Stanford University|esteva@cs.stanford.edu
-TG98|Brett Kuprel|Stanford University|kuprel@cs.stanford.edu
-TG99|Sebastian Thrun|Stanford University|thrun@stanford.edu
-BB044|Internet of Things (IoT): A vision, architectural elements, and future directions|TC18|Future Generation Computer Systems|ISI-Q1|Elsevier|7|29|2013|3
-TG100|Jayavardhana Gubbi|University of Melbourne|jgubbi@unimelb.edu.au
-TG101|Rajkumar Buyya|University of Melbourne|rbuyya@unimelb.edu.au
-TG102|Marimuthu Palaniswami|University of Melbourne|palani@unimelb.edu.au
-BB045|Internet of Things for Smart Cities|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|1|1|2014|4
-TG103|Andrea Zanella|University of Padova|zanella@dei.unipd.it
-TG104|Nicola Bui|University of Padova|bui@dei.unipd.it
-TG105|Lorenzo Vangelista|University of Padova|lorenzo.vangelista@unipd.it
-TG106|Michele Zorzi|University of Padova|zorzi@dei.unipd.it
-BB046|Edge Computing: Vision and Challenges|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|3|2016|3
-TG107|Weisong Shi|Wayne State University|weisong@wayne.edu
-TG108|Jie Cao|Wayne State University|jiecao@wayne.edu
-TG109|Quan Zhang|Wayne State University|quanzhang@wayne.edu
-BB047|A Survey on Internet of Things: Architecture, Enabling Technologies, Security and Privacy, and Applications|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|4|2017|4
-TG110|Jie Lin|Xi'an Jiaotong University|jielin@mail.xjtu.edu.cn
-TG111|Wei Yu|Towson University|wyu@towson.edu
-TG112|Nan Zhang|George Washington University|nzhang10@gwu.edu
-TG113|Xinwen Fu|University of Central Florida|xinwenfu@ucf.edu
-BB048|Federated Learning: Challenges, Methods, and Future Directions|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|3|37|2020|4
-TG114|Tian Li|Carnegie Mellon University|tianli@cmu.edu
-TG115|Anit Kumar Sahu|Carnegie Mellon University|anitsahu@cmu.edu
-TG116|Ameet Talwalkar|Carnegie Mellon University|talwalkar@cmu.edu
-TG117|Virginia Smith|Carnegie Mellon University|smithv@cmu.edu
-BB049|Deep Neural Networks for Acoustic Modeling in Speech Recognition|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|6|29|2012|4
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
-TG118|Li Deng|Microsoft Research|deng@microsoft.com
-TG119|Dong Yu|Microsoft Research|dongyu@microsoft.com
-TG120|Abdel-rahman Mohamed|University of Toronto|asamir@cs.toronto.edu
-BB050|Compressed Sensing|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|4|52|2006|1
-TG121|David L. Donoho|Stanford University|donoho@stanford.edu
+BB043|Dermatologist-level classification of skin cancer with deep neural networks|TC01|Nature|ISI-Q1|Nature Portfolio|7639|542|2017
+TG97|Andre Esteva|Stanford University|esteva@cs.stanford.edu|TS|Tac gia chinh
+TG98|Brett Kuprel|Stanford University|kuprel@cs.stanford.edu|TS|Tac gia lien he
+TG99|Sebastian Thrun|Stanford University|thrun@stanford.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB044|Internet of Things (IoT): A vision, architectural elements, and future directions|TC18|Future Generation Computer Systems|ISI-Q1|Elsevier|7|29|2013
+TG100|Jayavardhana Gubbi|University of Melbourne|jgubbi@unimelb.edu.au|TS|Tac gia chinh
+TG101|Rajkumar Buyya|University of Melbourne|rbuyya@unimelb.edu.au|TS|Tac gia lien he
+TG102|Marimuthu Palaniswami|University of Melbourne|palani@unimelb.edu.au|TS|Dong tac gia
+----------------------------------------------------------------------
+BB045|Internet of Things for Smart Cities|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|1|1|2014
+TG103|Andrea Zanella|University of Padova|zanella@dei.unipd.it|TS|Tac gia chinh
+TG104|Nicola Bui|University of Padova|bui@dei.unipd.it|TS|Tac gia lien he
+TG105|Lorenzo Vangelista|University of Padova|lorenzo.vangelista@unipd.it|TS|Dong tac gia
+TG106|Michele Zorzi|University of Padova|zorzi@dei.unipd.it|TS|Dong tac gia
+----------------------------------------------------------------------
+BB046|Edge Computing: Vision and Challenges|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|3|2016
+TG107|Weisong Shi|Wayne State University|weisong@wayne.edu|TS|Tac gia chinh
+TG108|Jie Cao|Wayne State University|jiecao@wayne.edu|TS|Tac gia lien he
+TG109|Quan Zhang|Wayne State University|quanzhang@wayne.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB047|A Survey on Internet of Things: Architecture, Enabling Technologies, Security and Privacy, and Applications|TC19|IEEE Internet of Things Journal|ISI-Q1|IEEE|5|4|2017
+TG110|Jie Lin|Xi'an Jiaotong University|jielin@mail.xjtu.edu.cn|TS|Tac gia chinh
+TG111|Wei Yu|Towson University|wyu@towson.edu|TS|Tac gia lien he
+TG112|Nan Zhang|George Washington University|nzhang10@gwu.edu|TS|Dong tac gia
+TG113|Xinwen Fu|University of Central Florida|xinwenfu@ucf.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB048|Federated Learning: Challenges, Methods, and Future Directions|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|3|37|2020
+TG114|Tian Li|Carnegie Mellon University|tianli@cmu.edu|TS|Tac gia chinh
+TG115|Anit Kumar Sahu|Carnegie Mellon University|anitsahu@cmu.edu|TS|Tac gia lien he
+TG116|Ameet Talwalkar|Carnegie Mellon University|talwalkar@cmu.edu|TS|Dong tac gia
+TG117|Virginia Smith|Carnegie Mellon University|smithv@cmu.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB049|Deep Neural Networks for Acoustic Modeling in Speech Recognition|TC20|IEEE Signal Processing Magazine|ISI-Q1|IEEE|6|29|2012
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia chinh
+TG118|Li Deng|Microsoft Research|deng@microsoft.com|TS|Tac gia lien he
+TG119|Dong Yu|Microsoft Research|dongyu@microsoft.com|TS|Dong tac gia
+TG120|Abdel-rahman Mohamed|University of Toronto|asamir@cs.toronto.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB050|Compressed Sensing|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|4|52|2006
+TG121|David L. Donoho|Stanford University|donoho@stanford.edu|TS|Tac gia chinh
+----------------------------------------------------------------------

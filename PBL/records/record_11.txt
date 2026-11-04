@@ -1,37 +1,47 @@
-BB031|A Fast Learning Algorithm for Deep Belief Nets|TC05|Neural Computation|ISI-Q1|MIT Press|7|18|2006|3
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca
-TG68|Simon Osindero|University of Toronto|osindero@cs.toronto.edu
-TG69|Yee-Whye Teh|National University of Singapore|tehyw@comp.nus.edu.sg
-BB032|A Neural Probabilistic Language Model|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003|3
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca
-TG70|Rejean Ducharme|Universite de Montreal|ducharme@iro.umontreal.ca
-TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca
-BB033|Natural Language Processing (Almost) from Scratch|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011|3
-TG72|Ronan Collobert|NEC Laboratories America|collober@nec-labs.com
-TG73|Jason Weston|Google Inc|jweston@google.com
-TG45|Leon Bottou|NEC Laboratories America|leonb@research.att.com
-BB034|Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|140|21|2020|3
-TG74|Colin Raffel|Google Brain|craffel@google.com
-TG75|Noam Shazeer|Google Brain|noam@google.com
-TG76|Adam Roberts|Google Brain|adarob@google.com
-BB035|Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations|TC11|Journal of Computational Physics|ISI-Q1|Elsevier|1|378|2019|3
-TG77|Maziar Raissi|Brown University|maziar_raissi@brown.edu
-TG78|Paris Perdikaris|University of Pennsylvania|pgp@seas.upenn.edu
-TG79|George Em Karniadakis|Brown University|george_karniadakis@brown.edu
-BB036|Deep Learning in Neural Networks: An Overview|TC12|Neural Networks|ISI-Q1|Elsevier|1|61|2015|1
-TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch
-BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010|2
-TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk
-TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk
-BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021|3
-TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au
-TG83|Shirui Pan|Monash University|shirui.pan@monash.edu
-TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu
-BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009|3
-TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it
-TG86|Marco Gori|University of Siena|marco@dii.unisi.it
-TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu
-BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017|3
-TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl
-TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl
-TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl
+BB031|A Fast Learning Algorithm for Deep Belief Nets|TC05|Neural Computation|ISI-Q1|MIT Press|7|18|2006
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia chinh
+TG68|Simon Osindero|University of Toronto|osindero@cs.toronto.edu|TS|Tac gia lien he
+TG69|Yee-Whye Teh|National University of Singapore|tehyw@comp.nus.edu.sg|TS|Dong tac gia
+----------------------------------------------------------------------
+BB032|A Neural Probabilistic Language Model|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia chinh
+TG70|Rejean Ducharme|Universite de Montreal|ducharme@iro.umontreal.ca|TS|Tac gia lien he
+TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca|TS|Dong tac gia
+----------------------------------------------------------------------
+BB033|Natural Language Processing (Almost) from Scratch|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011
+TG72|Ronan Collobert|NEC Laboratories America|collober@nec-labs.com|TS|Tac gia chinh
+TG73|Jason Weston|Google Inc|jweston@google.com|TS|Tac gia lien he
+TG45|Leon Bottou|NEC Laboratories America|leonb@research.att.com|TS|Dong tac gia
+----------------------------------------------------------------------
+BB034|Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|140|21|2020
+TG74|Colin Raffel|Google Brain|craffel@google.com|TS|Tac gia chinh
+TG75|Noam Shazeer|Google Brain|noam@google.com|TS|Tac gia lien he
+TG76|Adam Roberts|Google Brain|adarob@google.com|TS|Dong tac gia
+----------------------------------------------------------------------
+BB035|Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations|TC11|Journal of Computational Physics|ISI-Q1|Elsevier|1|378|2019
+TG77|Maziar Raissi|Brown University|maziar_raissi@brown.edu|TS|Tac gia chinh
+TG78|Paris Perdikaris|University of Pennsylvania|pgp@seas.upenn.edu|TS|Tac gia lien he
+TG79|George Em Karniadakis|Brown University|george_karniadakis@brown.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB036|Deep Learning in Neural Networks: An Overview|TC12|Neural Networks|ISI-Q1|Elsevier|1|61|2015
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch|GS.TS|Tac gia chinh
+----------------------------------------------------------------------
+BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010
+TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk|TS|Tac gia chinh
+TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk|TS|Tac gia lien he
+----------------------------------------------------------------------
+BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021
+TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au|TS|Tac gia chinh
+TG83|Shirui Pan|Monash University|shirui.pan@monash.edu|TS|Tac gia lien he
+TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009
+TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it|TS|Tac gia chinh
+TG86|Marco Gori|University of Siena|marco@dii.unisi.it|TS|Tac gia lien he
+TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017
+TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl|TS|Tac gia chinh
+TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl|TS|Tac gia lien he
+TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl|TS|Dong tac gia
+----------------------------------------------------------------------

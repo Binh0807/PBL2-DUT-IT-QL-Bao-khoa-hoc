@@ -25,22 +25,17 @@ String TapChi::getTenTapChi() const { return TenTapChi; }
 String TapChi::getLoaiTapChi() const { return LoaiTapChi; }
 String TapChi::getNXB() const { return NXB; }
 
-void TapChi::setMaTapChi(String maTapChi) 
-{ 
-    kiemTraKhongRong(maTapChi, "Ma tap chi"); 
-    if (maTapChi.hasChar(' ')) throw LoiNgoaiLe("Ma tap chi khong duoc chua khoang trang");
-    MaTapChi = maTapChi; 
-}
+void TapChi::setMaTapChi(String maTapChi) { kiemTraKhongRong(maTapChi, "Ma tap chi"); MaTapChi = maTapChi; }
 void TapChi::setTenTapChi(String tenTapChi) { kiemTraKhongRong(tenTapChi, "Ten tap chi"); TenTapChi = tenTapChi; }
 void TapChi::setLoaiTapChi(String loaiTapChi) { kiemTraKhongRong(loaiTapChi, "Loai tap chi"); LoaiTapChi = loaiTapChi; }
 void TapChi::setNXB(String nxb) { kiemTraKhongRong(nxb, "Nha xuat ban"); NXB = nxb; }
 
 void TapChi::Nhapthongtin()
 {
-    setMaTapChi(NhapLieu::docDong("Nhap ma tap chi: ", false));
-    setTenTapChi(NhapLieu::docDong("Nhap ten tap chi: ", false));
-    setLoaiTapChi(NhapLieu::docDong("Nhap loai tap chi: ", false));
-    setNXB(NhapLieu::docDong("Nhap nha xuat ban: ", false));
+    setMaTapChi(NhapLieu::docDong("Nhap ma tap chi (nhap 0 de thoat): ", false, true));
+    setTenTapChi(NhapLieu::docDong("Nhap ten tap chi (nhap 0 de thoat): ", false, true));
+    setLoaiTapChi(NhapLieu::docDong("Nhap loai tap chi (nhap 0 de thoat): ", false, true));
+    setNXB(NhapLieu::docDong("Nhap nha xuat ban (nhap 0 de thoat): ", false, true));
 }
 
 void TapChi::Xuatthongtin() const
@@ -55,22 +50,26 @@ void TapChi::Suathongtin()
 {
     int c = -1;
     do {
+        DinhDang::inTieuDeMenu("SUA THONG TIN TAP CHI");
+        DinhDang::inDong2Cot(" 1. Ten tap chi", " 3. Nha xuat ban");
+        DinhDang::inDong2Cot(" 2. Loai tap chi", " 0. Quay lai");
+        DinhDang::inChanMenu();
+        c = NhapLieu::docSo("Chon truong can sua (0..3): ", 0, 3);
+        if (c == 0) break;
         try {
-            DinhDang::inTieuDeMenu("SUA THONG TIN TAP CHI");
-            DinhDang::inDong2Cot(" 1. Ten tap chi", " 3. Nha xuat ban");
-            DinhDang::inDong2Cot(" 2. Loai tap chi", " 0. Hoan tat");
-            DinhDang::inChanMenu();
-            c = NhapLieu::docSo("Chon: ", 0, 3);
-            switch (c) {
-                case 1: setTenTapChi(NhapLieu::docDong("Ten tap chi moi: ", false)); break;
-                case 2: setLoaiTapChi(NhapLieu::docDong("Loai tap chi moi: ", false)); break;
-                case 3: setNXB(NhapLieu::docDong("Nha xuat ban moi: ", false)); break;
-                default: break;
+            if (c == 1) {
+                String v = NhapLieu::docDong("Ten tap chi moi (nhap 0 de huy): ", false, true);
+                if (NhapLieu::xacNhan("Xac nhan doi ten tap chi?")) setTenTapChi(v);
+            } else if (c == 2) {
+                String v = NhapLieu::docDong("Loai tap chi moi (nhap 0 de huy): ", false, true);
+                if (NhapLieu::xacNhan("Xac nhan doi loai tap chi?")) setLoaiTapChi(v);
+            } else if (c == 3) {
+                String v = NhapLieu::docDong("Nha xuat ban moi (nhap 0 de huy): ", false, true);
+                if (NhapLieu::xacNhan("Xac nhan doi nha xuat ban?")) setNXB(v);
             }
         } catch (const LoiNgoaiLe& e) {
-            cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
             if (cin.eof()) return;
-            c = -1;
         }
     } while (c != 0);
 }

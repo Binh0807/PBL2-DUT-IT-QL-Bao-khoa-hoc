@@ -1,24 +1,32 @@
-BB052|A Method for Obtaining Digital Signatures and Public-Key Cryptosystems|TC03|Communications of the ACM|ISI-Q1|ACM|2|21|1978|3
-TG125|Ronald L. Rivest|MIT|rivest@lcs.mit.edu
-TG126|Adi Shamir|MIT|shamir@wisdom.weizmann.ac.il
-TG127|Leonard Adleman|MIT|adleman@usc.edu
-BB053|New Directions in Cryptography|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|6|22|1976|2
-TG128|Whitfield Diffie|Stanford University|diffie@stanford.edu
-TG129|Martin E. Hellman|Stanford University|hellman@ee.stanford.edu
-BB054|A Relational Model of Data for Large Shared Data Banks|TC03|Communications of the ACM|ISI-Q1|ACM|6|13|1970|1
-TG130|Edgar F. Codd|IBM Research Laboratory|efcodd@us.ibm.com
-BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978|1
-TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com
-BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998|1
-TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com
-BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008|2
-TG132|Jeffrey Dean|Google Inc|jeff@google.com
-TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
-BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008|3
-TG134|Fay Chang|Google Inc|fay@google.com
-TG132|Jeffrey Dean|Google Inc|jeff@google.com
-TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com
-BB059|What Will 5G Be?|TC23|IEEE Journal on Selected Areas in Communications|ISI-Q1|IEEE|6|32|2014|3
-TG135|Jeffrey G. Andrews|University of Texas at Austin|jandrews@ece.utexas.edu
-TG136|Stefano Buzzi|University of Cassino|buzzi@unicas.it
-TG137|Vincent Lau|Hong Kong University of Science and Technology|eeknlau@ust.hk
+BB052|A Method for Obtaining Digital Signatures and Public-Key Cryptosystems|TC03|Communications of the ACM|ISI-Q1|ACM|2|21|1978
+TG125|Ronald L. Rivest|MIT|rivest@lcs.mit.edu|TS|Tac gia chinh
+TG126|Adi Shamir|MIT|shamir@wisdom.weizmann.ac.il|TS|Tac gia lien he
+TG127|Leonard Adleman|MIT|adleman@usc.edu|TS|Dong tac gia
+----------------------------------------------------------------------
+BB053|New Directions in Cryptography|TC21|IEEE Transactions on Information Theory|ISI-Q1|IEEE|6|22|1976
+TG128|Whitfield Diffie|Stanford University|diffie@stanford.edu|TS|Tac gia chinh
+TG129|Martin E. Hellman|Stanford University|hellman@ee.stanford.edu|TS|Tac gia lien he
+----------------------------------------------------------------------
+BB054|A Relational Model of Data for Large Shared Data Banks|TC03|Communications of the ACM|ISI-Q1|ACM|6|13|1970
+TG130|Edgar F. Codd|IBM Research Laboratory|efcodd@us.ibm.com|TS|Tac gia chinh
+----------------------------------------------------------------------
+BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978
+TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com|TS|Tac gia chinh
+----------------------------------------------------------------------
+BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998
+TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com|TS|Tac gia chinh
+----------------------------------------------------------------------
+BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008
+TG132|Jeffrey Dean|Google Inc|jeff@google.com|TS|Tac gia chinh
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com|TS|Tac gia lien he
+----------------------------------------------------------------------
+BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008
+TG134|Fay Chang|Google Inc|fay@google.com|TS|Tac gia chinh
+TG132|Jeffrey Dean|Google Inc|jeff@google.com|TS|Tac gia lien he
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com|TS|Dong tac gia
+----------------------------------------------------------------------
+BB059|What Will 5G Be?|TC23|IEEE Journal on Selected Areas in Communications|ISI-Q1|IEEE|6|32|2014
+TG135|Jeffrey G. Andrews|University of Texas at Austin|jandrews@ece.utexas.edu|TS|Tac gia chinh
+TG136|Stefano Buzzi|University of Cassino|buzzi@unicas.it|TS|Tac gia lien he
+TG137|Vincent Lau|Hong Kong University of Science and Technology|eeknlau@ust.hk|TS|Dong tac gia
+----------------------------------------------------------------------
