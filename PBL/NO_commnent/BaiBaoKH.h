@@ -13,9 +13,9 @@ class BaiBaoKH : public ThucThe
         int soxuatban;
         int tapxuatban;
         int namxuatban;
-        TapChi tapChi;
+        String MaTapChi;
 
-        TacGia* dsTacGia;
+        String* dsMaTacGia;
         int soTacGia;
 
         BaiBaoKH* next;
@@ -39,8 +39,8 @@ class BaiBaoKH : public ThucThe
         friend class File;
     public:
         BaiBaoKH();
-        BaiBaoKH(String maBaiBao, String tenBaiBao, const TapChi& tapChi,
-                 int soXB, int tapXB, int namXB, const TacGia* dsTG, int soLuongTacGia);
+        BaiBaoKH(String maBaiBao, String tenBaiBao, const String& maTapChi,
+                 int soXB, int tapXB, int namXB, const String* dsMaTG, int soLuongTacGia);
         BaiBaoKH(const BaiBaoKH& other);
         BaiBaoKH& operator=(const BaiBaoKH& other);
         ~BaiBaoKH() override;
@@ -50,11 +50,11 @@ class BaiBaoKH : public ThucThe
         int getSoxuatban() const;
         int getTapxuatban() const;
         int getNamxuatban() const;
-        const TapChi& getTapChi() const;
+        String getMaTapChi() const;
         int getSoTacGia() const;
-        const TacGia& getTacGia(int i) const;
+        const String& getMaTacGia(int i) const;
         bool coTacGia(const String& maTacGia) const;
-        String getDanhSachTenTacGia() const;
+        String getDanhSachMaTacGia() const;
         BaiBaoKH* getNext() const;
 
         void setMaBaiBao(String maBaiBao);
@@ -62,12 +62,12 @@ class BaiBaoKH : public ThucThe
         void setSoxuatban(int soXB);
         void setTapxuatban(int tapXB);
         void setNamxuatban(int namXB);
-        void setTapChi(const TapChi& tc);
+        void setMaTapChi(const String& maTapChi);
 
-        void addTacGia(const TacGia& tg);
-        void ghiDeTacGia(const TacGia& tg);
-        void removeTacGia(const String& maTacGia);
-        void suaTacGia(const String& maTacGia);
+        void addMaTacGia(const String& maTG);
+        void ghiDeMaTacGia(int i, const String& maTG);
+        void removeMaTacGia(const String& maTG);
+        void suaMaTacGia(const String& maTacGiaCu, const String& maTacGiaMoi);
 
         void Nhapthongtin() override;
         void Xuatthongtin() const override;
