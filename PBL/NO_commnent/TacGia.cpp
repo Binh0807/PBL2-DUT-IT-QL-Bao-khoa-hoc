@@ -175,6 +175,11 @@ void TacGia::add(int k, const TacGia& tg) {
 
 void TacGia::goBo(TacGia* target) {
     if (!target) throw LoiNgoaiLe("Khong tim thay tac gia can xoa");
+    for ( BaiBaoKH* b = BaiBaoKH::getHead(); b ; b = b->getNext()){
+        if( b -> coTacGia(target -> getMa())){
+            throw LoiNgoaiLe(String("Khong the xoa! Tac gia nay dang duoc su dung trong bai bao") + b->getMaBaiBao());
+        }
+    }
     if (target == head) {
         head = head->getNext();
         if (!head) tail = nullptr;

@@ -4,6 +4,7 @@
 #include "DinhDang.h"
 #include "ThucThe.h"
 #include "TapChi.h"
+#include"BaiBaoKH.h"
 
 TapChi* TapChi::head = nullptr;
 TapChi* TapChi::tail = nullptr;
@@ -187,6 +188,11 @@ void TapChi::add(int k, const TapChi& tc)
 void TapChi::goBo(TapChi* target)
 {
     if (!target) throw LoiNgoaiLe("Khong tim thay tap chi can xoa");
+    for (BaiBaoKH* b = BaiBaoKH::getHead(); b ; b =b->getNext()){
+        if ( b->getMaTapChi() . equalsIgnoreCase(target->getMaTapChi())) {
+            throw LoiNgoaiLe(String("Khong the xoa! Tap chi nay dang duoc su dung trong bai bao ") + b->getMaBaiBao());
+        }
+    }
     if (target == head) {
         head = head->next;
         if (!head) tail = nullptr;
