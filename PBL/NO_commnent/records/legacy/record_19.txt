@@ -1,0 +1,40 @@
+BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978
+TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com|TS|Tac gia chinh
+----------------------------------------------------------------------
+BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998
+TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com|TS|Tac gia chinh
+----------------------------------------------------------------------
+BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008
+TG132|Jeffrey Dean|Google Inc|jeff@google.com|TS|Tac gia chinh
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com|TS|Tac gia lien he
+----------------------------------------------------------------------
+BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008
+TG134|Fay Chang|Google Inc|fay@google.com|TS|Tac gia chinh
+TG132|Jeffrey Dean|Google Inc|jeff@google.com|TS|Tac gia lien he
+TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com|TS|Dong tac gia
+----------------------------------------------------------------------
+BB059|What Will 5G Be?|TC23|IEEE Journal on Selected Areas in Communications|ISI-Q1|IEEE|6|32|2014
+TG135|Jeffrey G. Andrews|University of Texas at Austin|jandrews@ece.utexas.edu|TS|Tac gia chinh
+TG136|Stefano Buzzi|University of Cassino|buzzi@unicas.it|TS|Tac gia lien he
+TG137|Vincent Lau|Hong Kong University of Science and Technology|eeknlau@ust.hk|TS|Dong tac gia
+----------------------------------------------------------------------
+BB060|Representation Learning: A Review and New Perspectives|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|8|35|2013
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia chinh
+TG138|Aaron Courville|Universite de Montreal|aaron.courville@umontreal.ca|TS|Tac gia lien he
+TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca|TS|Dong tac gia
+----------------------------------------------------------------------
+BB001|Deep learning|TC01|Nature|ISI-Q1|Nature Portfolio|7553|521|2015
+TG01|Yann LeCun|New York University|yann@cs.nyu.edu|GS.TS|Tac gia chinh
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia lien he
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Dong tac gia
+----------------------------------------------------------------------
+BB002|Mastering the game of Go with deep neural networks and tree search|TC01|Nature|ISI-Q1|Nature Portfolio|7587|529|2016
+TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
+TG05|Aja Huang|Google DeepMind|ajahuang@google.com|TS|Tac gia lien he
+TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
+----------------------------------------------------------------------
+BB003|Mastering the game of Go without human knowledge|TC01|Nature|ISI-Q1|Nature Portfolio|7676|550|2017
+TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
+TG07|Julian Schrittwieser|Google DeepMind|julians@google.com|TS|Tac gia lien he
+TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
+----------------------------------------------------------------------

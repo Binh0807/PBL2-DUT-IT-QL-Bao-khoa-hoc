@@ -41,6 +41,8 @@ class String
         bool containsIgnoreCase(const String& key) const;
         bool hasChar(char c) const;
         String substr(int start, int count) const;
+        // Cat bo khoang trang / tab / xuong dong o hai dau chuoi
+        String trim() const;
 
         static String repeat(char c, int count);
         static String fromInt(int value);

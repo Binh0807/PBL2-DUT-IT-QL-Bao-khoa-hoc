@@ -1,43 +1,292 @@
-BB028|Grandmaster level in StarCraft II using multi-agent reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7782|575|2019
-TG64|Oriol Vinyals|Google DeepMind|vinyals@google.com|TS|Tac gia chinh
-TG65|Igor Babuschkin|Google DeepMind|ibab@google.com|TS|Tac gia lien he
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB029|A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play|TC10|Science|ISI-Q1|AAAS|6419|362|2018
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
-TG66|Thomas Hubert|Google DeepMind|thubert@google.com|TS|Tac gia lien he
-TG07|Julian Schrittwieser|Google DeepMind|julians@google.com|TS|Dong tac gia
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB030|Reducing the Dimensionality of Data with Neural Networks|TC10|Science|ISI-Q1|AAAS|5786|313|2006
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia chinh
-TG67|Ruslan Salakhutdinov|University of Toronto|rsalakhu@cs.toronto.edu|TS|Tac gia lien he
-----------------------------------------------------------------------
-BB031|A Fast Learning Algorithm for Deep Belief Nets|TC05|Neural Computation|ISI-Q1|MIT Press|7|18|2006
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia chinh
-TG68|Simon Osindero|University of Toronto|osindero@cs.toronto.edu|TS|Tac gia lien he
-TG69|Yee-Whye Teh|National University of Singapore|tehyw@comp.nus.edu.sg|TS|Dong tac gia
-----------------------------------------------------------------------
-BB032|A Neural Probabilistic Language Model|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia chinh
-TG70|Rejean Ducharme|Universite de Montreal|ducharme@iro.umontreal.ca|TS|Tac gia lien he
-TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca|TS|Dong tac gia
-----------------------------------------------------------------------
-BB033|Natural Language Processing (Almost) from Scratch|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011
-TG72|Ronan Collobert|NEC Laboratories America|collober@nec-labs.com|TS|Tac gia chinh
-TG73|Jason Weston|Google Inc|jweston@google.com|TS|Tac gia lien he
-TG45|Leon Bottou|NEC Laboratories America|leonb@research.att.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB034|Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|140|21|2020
-TG74|Colin Raffel|Google Brain|craffel@google.com|TS|Tac gia chinh
-TG75|Noam Shazeer|Google Brain|noam@google.com|TS|Tac gia lien he
-TG76|Adam Roberts|Google Brain|adarob@google.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB035|Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations|TC11|Journal of Computational Physics|ISI-Q1|Elsevier|1|378|2019
-TG77|Maziar Raissi|Brown University|maziar_raissi@brown.edu|TS|Tac gia chinh
-TG78|Paris Perdikaris|University of Pennsylvania|pgp@seas.upenn.edu|TS|Tac gia lien he
-TG79|George Em Karniadakis|Brown University|george_karniadakis@brown.edu|TS|Dong tac gia
-----------------------------------------------------------------------
-BB036|Deep Learning in Neural Networks: An Overview|TC12|Neural Networks|ISI-Q1|Elsevier|1|61|2015
-TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch|GS.TS|Tac gia chinh
-----------------------------------------------------------------------
+#TACGIA
+Ma tac gia: TG02
+Ho ten: Yoshua Bengio
+Hoc vi: GS.TS
+Linh vuc: Machine Learning
+Don vi: Universite de Montreal
+SDT: 0987654321
+Dia chi: Montreal, Canada
+---
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG04
+Ho ten: David Silver
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: davidsilver@google.com
+SDT: 0911223304
+---
+Ma tac gia: TG06
+Ho ten: Demis Hassabis
+Hoc vi: GS.TS
+Linh vuc: Artificial Intelligence
+Don vi: Google DeepMind
+Email: demis@google.com
+Dia chi: London, UK
+---
+Ma tac gia: TG07
+Ho ten: Julian Schrittwieser
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: julians@google.com
+---
+Ma tac gia: TG41
+Ho ten: Jurgen Schmidhuber
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: IDSIA
+Email: juergen@idsia.ch
+---
+Ma tac gia: TG45
+Ho ten: Leon Bottou
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Labs Research
+Email: leonb@research.att.com
+---
+Ma tac gia: TG64
+Ho ten: Oriol Vinyals
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: vinyals@google.com
+---
+Ma tac gia: TG65
+Ho ten: Igor Babuschkin
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: ibab@google.com
+---
+Ma tac gia: TG66
+Ho ten: Thomas Hubert
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: thubert@google.com
+---
+Ma tac gia: TG67
+Ho ten: Ruslan Salakhutdinov
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: rsalakhu@cs.toronto.edu
+---
+Ma tac gia: TG68
+Ho ten: Simon Osindero
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: osindero@cs.toronto.edu
+---
+Ma tac gia: TG69
+Ho ten: Yee-Whye Teh
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: National University of Singapore
+Email: tehyw@comp.nus.edu.sg
+---
+Ma tac gia: TG70
+Ho ten: Rejean Ducharme
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: ducharme@iro.umontreal.ca
+---
+Ma tac gia: TG71
+Ho ten: Pascal Vincent
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: vincentp@iro.umontreal.ca
+---
+Ma tac gia: TG72
+Ho ten: Ronan Collobert
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: NEC Laboratories America
+Email: collober@nec-labs.com
+---
+Ma tac gia: TG73
+Ho ten: Jason Weston
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: jweston@google.com
+---
+Ma tac gia: TG74
+Ho ten: Colin Raffel
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Brain
+Email: craffel@google.com
+---
+Ma tac gia: TG75
+Ho ten: Noam Shazeer
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Brain
+Email: noam@google.com
+---
+Ma tac gia: TG76
+Ho ten: Adam Roberts
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Brain
+Email: adarob@google.com
+---
+Ma tac gia: TG77
+Ho ten: Maziar Raissi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Brown University
+Email: maziar_raissi@brown.edu
+---
+Ma tac gia: TG78
+Ho ten: Paris Perdikaris
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Pennsylvania
+Email: pgp@seas.upenn.edu
+---
+Ma tac gia: TG79
+Ho ten: George Em Karniadakis
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Brown University
+Email: george_karniadakis@brown.edu
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC04
+Phan loai: QUOCTE
+Ten tap chi: Journal of Machine Learning Research
+Nha xuat ban: JMLR
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 6.0
+---
+Ma tap chi: TC05
+Phan loai: QUOCTE
+Ten tap chi: Neural Computation
+Nha xuat ban: MIT Press
+Chi muc: ISI
+Quartile: Q2
+Impact Factor: 2.7
+---
+Ma tap chi: TC10
+Phan loai: QUOCTE
+Ten tap chi: Science
+Nha xuat ban: AAAS
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC11
+Phan loai: QUOCTE
+Ten tap chi: Journal of Computational Physics
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC12
+Phan loai: QUOCTE
+Ten tap chi: Neural Networks
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB028
+Ten bai bao: Grandmaster level in StarCraft II using multi-agent reinforcement learning
+Ma tap chi: TC01
+So xuat ban: 7782
+Tap xuat ban: 575
+Nam xuat ban: 2019
+Tac gia: TG64 (Tac gia chinh), TG65 (Tac gia lien he), TG04 (Dong tac gia)
+---
+Ma bai bao: BB029
+Ten bai bao: A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play
+Ma tap chi: TC10
+So xuat ban: 6419
+Tap xuat ban: 362
+Nam xuat ban: 2018
+Tac gia: TG04 (Tac gia chinh), TG66 (Tac gia lien he), TG07 (Dong tac gia), TG06 (Dong tac gia)
+---
+Ma bai bao: BB030
+Ten bai bao: Reducing the Dimensionality of Data with Neural Networks
+Ma tap chi: TC10
+So xuat ban: 5786
+Tap xuat ban: 313
+Nam xuat ban: 2006
+Tac gia: TG03 (Tac gia chinh), TG67 (Tac gia lien he)
+---
+Ma bai bao: BB031
+Ten bai bao: A Fast Learning Algorithm for Deep Belief Nets
+Ma tap chi: TC05
+So xuat ban: 7
+Tap xuat ban: 18
+Nam xuat ban: 2006
+Tac gia: TG03 (Tac gia chinh), TG68 (Tac gia lien he), TG69 (Dong tac gia)
+---
+Ma bai bao: BB032
+Ten bai bao: A Neural Probabilistic Language Model
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 3
+Nam xuat ban: 2003
+Tac gia: TG02 (Tac gia chinh), TG70 (Tac gia lien he), TG71 (Dong tac gia)
+---
+Ma bai bao: BB033
+Ten bai bao: Natural Language Processing (Almost) from Scratch
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 12
+Nam xuat ban: 2011
+Tac gia: TG72 (Tac gia chinh), TG73 (Tac gia lien he), TG45 (Dong tac gia)
+---
+Ma bai bao: BB034
+Ten bai bao: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+Ma tap chi: TC04
+So xuat ban: 140
+Tap xuat ban: 21
+Nam xuat ban: 2020
+Tac gia: TG74 (Tac gia chinh), TG75 (Tac gia lien he), TG76 (Dong tac gia)
+---
+Ma bai bao: BB035
+Ten bai bao: Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations
+Ma tap chi: TC11
+So xuat ban: 1
+Tap xuat ban: 378
+Nam xuat ban: 2019
+Tac gia: TG77 (Tac gia chinh), TG78 (Tac gia lien he), TG79 (Dong tac gia)
+---
+Ma bai bao: BB036
+Ten bai bao: Deep Learning in Neural Networks: An Overview
+Ma tap chi: TC12
+So xuat ban: 1
+Tap xuat ban: 61
+Nam xuat ban: 2015
+Tac gia: TG41 (Tac gia chinh)
+---
+====

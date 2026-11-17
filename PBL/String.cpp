@@ -207,3 +207,13 @@ ostream& operator<<(ostream& out, const String& s)
     out << s.data;
     return out;
 }
+
+
+String String::trim() const
+{
+    int a = 0;
+    int b = length;
+    while (a < b && (data[a] == ' ' || data[a] == '\t' || data[a] == '\r' || data[a] == '\n')) a++;
+    while (b > a && (data[b - 1] == ' ' || data[b - 1] == '\t' || data[b - 1] == '\r' || data[b - 1] == '\n')) b--;
+    return substr(a, b - a);
+}

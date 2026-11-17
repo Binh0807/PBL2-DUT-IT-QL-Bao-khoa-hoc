@@ -1,7 +1,82 @@
-TC01|Nature|ISI-Q1|Nature Portfolio
-TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE
-TC03|Communications of the ACM|ISI-Q1|ACM
-TC04|Journal of Machine Learning Research|ISI-Q1|JMLR
-TC05|Neural Computation|ISI-Q1|MIT Press
-TC06|Machine Learning|ISI-Q1|Springer
-TC07|Proceedings of the IEEE|ISI-Q1|IEEE
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC02
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Pattern Analysis and Machine Intelligence
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 20.8
+---
+Ma tap chi: TC03
+Phan loai: QUOCTE
+Ten tap chi: Communications of the ACM
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 11.1
+---
+Ma tap chi: TC04
+Phan loai: QUOCTE
+Ten tap chi: Journal of Machine Learning Research
+Nha xuat ban: JMLR
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 6.0
+---
+Ma tap chi: TC05
+Phan loai: QUOCTE
+Ten tap chi: Neural Computation
+Nha xuat ban: MIT Press
+Chi muc: ISI
+Quartile: Q2
+Impact Factor: 2.7
+---
+Ma tap chi: TC06
+Phan loai: QUOCTE
+Ten tap chi: Machine Learning
+Nha xuat ban: Springer
+Chi muc: SCIE
+Quartile: Q2
+Impact Factor: 5.7
+---
+Ma tap chi: TC07
+Phan loai: QUOCTE
+Ten tap chi: Proceedings of the IEEE
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 23.2
+---
+Ma tap chi: TC24
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Khoa hoc va Cong nghe Viet Nam
+Nha xuat ban: Bo KH&CN
+ISSN: 1859-4794
+Diem HDGS: 1.0
+Nganh: Cong nghe thong tin
+---
+Ma tap chi: TC25
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Tin hoc va Dieu khien hoc
+Nha xuat ban: Vien Han lam KH&CN VN
+ISSN: 1813-9663
+Diem HDGS: 1.0
+Nganh: Khoa hoc may tinh
+---
+Ma tap chi: TC26
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Khoa hoc Dai hoc Da Nang
+Nha xuat ban: Dai hoc Da Nang
+ISSN: 1859-1531
+Diem HDGS: 0.75
+Nganh: Ky thuat may tinh
+---
+====

@@ -1,0 +1,255 @@
+================================================================================
+                    BAO CAO THONG KE DANH MUC TAC GIA
+================================================================================
+Tong so tac gia trong he thong: 50
+
+1. [TG01] Yann LeCun (GS.TS - Deep Learning)
+   Don vi : New York University
+   Lien he: yann@cs.nyu.edu | SDT: 0912345601 | DC: New York, USA
+   So bai bao da viet: 2 | Danh sach Ma BB: BB001, BB020
+--------------------------------------------------------------------------------
+2. [TG02] Yoshua Bengio (GS.TS - Machine Learning)
+   Don vi : Universite de Montreal
+   Lien he: SDT: 0987654321 | DC: Montreal, Canada
+   So bai bao da viet: 3 | Danh sach Ma BB: BB001, BB012, BB020
+--------------------------------------------------------------------------------
+3. [TG03] Geoffrey Hinton (GS.TS - Neural Networks)
+   Don vi : University of Toronto
+   Lien he: geoffrey.hinton@utoronto.ca
+   So bai bao da viet: 4 | Danh sach Ma BB: BB001, BB011, BB013, BB015
+--------------------------------------------------------------------------------
+4. [TG04] David Silver (TS - Reinforcement Learning)
+   Don vi : Google DeepMind
+   Lien he: davidsilver@google.com | SDT: 0911223304
+   So bai bao da viet: 3 | Danh sach Ma BB: BB002, BB003, BB025
+--------------------------------------------------------------------------------
+5. [TG05] Aja Huang (TS - Search & Games)
+   Don vi : Google DeepMind
+   Lien he: SDT: 0911223305
+   So bai bao da viet: 1 | Danh sach Ma BB: BB002
+--------------------------------------------------------------------------------
+6. [TG06] Demis Hassabis (GS.TS - Artificial Intelligence)
+   Don vi : Google DeepMind
+   Lien he: demis@google.com | DC: London, UK
+   So bai bao da viet: 4 | Danh sach Ma BB: BB002, BB003, BB004, BB025
+--------------------------------------------------------------------------------
+7. [TG07] Julian Schrittwieser (TS - Reinforcement Learning)
+   Don vi : Google DeepMind
+   Lien he: julians@google.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB003
+--------------------------------------------------------------------------------
+8. [TG08] John Jumper (TS - Computational Biology)
+   Don vi : Google DeepMind
+   Lien he: jumper@google.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB004
+--------------------------------------------------------------------------------
+9. [TG09] Richard Evans (ThS - Bioinformatics)
+   Don vi : Google DeepMind
+   Lien he: DC: King's Cross, London, UK
+   So bai bao da viet: 1 | Danh sach Ma BB: BB004
+--------------------------------------------------------------------------------
+10. [TG10] Shaoqing Ren (TS - Computer Vision)
+   Don vi : University of Science and Technology of China
+   Lien he: sqren@ustc.edu.cn
+   So bai bao da viet: 3 | Danh sach Ma BB: BB005, BB006, BB026
+--------------------------------------------------------------------------------
+11. [TG11] Kaiming He (TS - Deep Computer Vision)
+   Don vi : Facebook AI Research
+   Lien he: kaiminghe@fb.com | SDT: 0911223311
+   So bai bao da viet: 4 | Danh sach Ma BB: BB005, BB006, BB007, BB026
+--------------------------------------------------------------------------------
+12. [TG12] Ross Girshick (TS - Object Detection)
+   Don vi : Facebook AI Research
+   Lien he: rbg@fb.com
+   So bai bao da viet: 2 | Danh sach Ma BB: BB005, BB007
+--------------------------------------------------------------------------------
+13. [TG13] Jian Sun (TS - Visual Recognition)
+   Don vi : Megvii Research
+   Lien he: sunjian@megvii.com
+   So bai bao da viet: 3 | Danh sach Ma BB: BB005, BB006, BB026
+--------------------------------------------------------------------------------
+14. [TG14] Xiangyu Zhang (TS - Khoa hoc may tinh)
+   Don vi : Xi'an Jiaotong University
+   Lien he: xyzhang@xjtu.edu.cn
+   So bai bao da viet: 2 | Danh sach Ma BB: BB006, BB026
+--------------------------------------------------------------------------------
+15. [TG15] Georgia Gkioxari (TS - Khoa hoc may tinh)
+   Don vi : Facebook AI Research
+   Lien he: SDT: 0911223315
+   So bai bao da viet: 1 | Danh sach Ma BB: BB007
+--------------------------------------------------------------------------------
+16. [TG16] Piotr Dollar (TS - Khoa hoc may tinh)
+   Don vi : Facebook AI Research
+   Lien he: pdollar@fb.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB007
+--------------------------------------------------------------------------------
+17. [TG17] Jonathan Long (TS - Khoa hoc may tinh)
+   Don vi : UC Berkeley
+   Lien he: jonlong@cs.berkeley.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB008
+--------------------------------------------------------------------------------
+18. [TG18] Evan Shelhamer (ThS - Khoa hoc may tinh)
+   Don vi : UC Berkeley
+   Lien he: shelhamer@cs.berkeley.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB008
+--------------------------------------------------------------------------------
+19. [TG19] Trevor Darrell (GS.TS - Khoa hoc may tinh)
+   Don vi : UC Berkeley
+   Lien he: trevor@eecs.berkeley.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB008
+--------------------------------------------------------------------------------
+20. [TG20] Liang-Chieh Chen (TS - Khoa hoc may tinh)
+   Don vi : UCLA
+   Lien he: lcchen@cs.ucla.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB009
+--------------------------------------------------------------------------------
+21. [TG21] George Papandreou (PGS.TS - Khoa hoc may tinh)
+   Don vi : Google Inc
+   Lien he: gpapan@google.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB009
+--------------------------------------------------------------------------------
+22. [TG22] Iasonas Kokkinos (PGS.TS - Khoa hoc may tinh)
+   Don vi : University College London
+   Lien he: i.kokkinos@ucl.ac.uk
+   So bai bao da viet: 1 | Danh sach Ma BB: BB009
+--------------------------------------------------------------------------------
+23. [TG23] Alan L. Yuille (GS.TS - Khoa hoc may tinh)
+   Don vi : Johns Hopkins University
+   Lien he: ayuille1@jhu.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB009
+--------------------------------------------------------------------------------
+24. [TG24] Vijay Badrinarayanan (TS - Khoa hoc may tinh)
+   Don vi : University of Cambridge
+   Lien he: vb292@cam.ac.uk
+   So bai bao da viet: 1 | Danh sach Ma BB: BB010
+--------------------------------------------------------------------------------
+25. [TG25] Alex Kendall (TS - Khoa hoc may tinh)
+   Don vi : University of Cambridge
+   Lien he: agk34@cam.ac.uk
+   So bai bao da viet: 1 | Danh sach Ma BB: BB010
+--------------------------------------------------------------------------------
+26. [TG26] Roberto Cipolla (GS.TS - Khoa hoc may tinh)
+   Don vi : University of Cambridge
+   Lien he: rc10001@cam.ac.uk
+   So bai bao da viet: 1 | Danh sach Ma BB: BB010
+--------------------------------------------------------------------------------
+27. [TG27] Alex Krizhevsky (TS - Khoa hoc may tinh)
+   Don vi : University of Toronto
+   Lien he: kriz@cs.utoronto.ca
+   So bai bao da viet: 2 | Danh sach Ma BB: BB011, BB013
+--------------------------------------------------------------------------------
+28. [TG28] Ilya Sutskever (TS - Khoa hoc may tinh)
+   Don vi : University of Toronto
+   Lien he: ilya@cs.utoronto.ca
+   So bai bao da viet: 2 | Danh sach Ma BB: BB011, BB013
+--------------------------------------------------------------------------------
+29. [TG29] Ian Goodfellow (TS - Khoa hoc may tinh)
+   Don vi : Universite de Montreal
+   Lien he: goodfeli@iro.umontreal.ca
+   So bai bao da viet: 1 | Danh sach Ma BB: BB012
+--------------------------------------------------------------------------------
+30. [TG30] Jean Pouget-Abadie (ThS - Khoa hoc may tinh)
+   Don vi : Universite de Montreal
+   Lien he: pougetab@iro.umontreal.ca
+   So bai bao da viet: 1 | Danh sach Ma BB: BB012
+--------------------------------------------------------------------------------
+31. [TG31] Mehdi Mirza (ThS - Khoa hoc may tinh)
+   Don vi : Universite de Montreal
+   Lien he: DC: Montreal, QC, Canada
+   So bai bao da viet: 1 | Danh sach Ma BB: BB012
+--------------------------------------------------------------------------------
+32. [TG32] Nitish Srivastava (TS - Khoa hoc may tinh)
+   Don vi : University of Toronto
+   Lien he: nitish@cs.toronto.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB013
+--------------------------------------------------------------------------------
+33. [TG33] David M. Blei (GS.TS - Khoa hoc may tinh)
+   Don vi : UC Berkeley
+   Lien he: blei@cs.berkeley.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB014
+--------------------------------------------------------------------------------
+34. [TG34] Andrew Y. Ng (GS.TS - Khoa hoc may tinh)
+   Don vi : Stanford University
+   Lien he: ang@cs.stanford.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB014
+--------------------------------------------------------------------------------
+35. [TG35] Michael I. Jordan (GS.TS - Khoa hoc may tinh)
+   Don vi : UC Berkeley
+   Lien he: jordan@cs.berkeley.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB014
+--------------------------------------------------------------------------------
+36. [TG36] Laurens van der Maaten (TS - Khoa hoc may tinh)
+   Don vi : Tilburg University
+   Lien he: lvdmaaten@gmail.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB015
+--------------------------------------------------------------------------------
+37. [TG37] Fabian Pedregosa (TS - Khoa hoc may tinh)
+   Don vi : INRIA Saclay
+   Lien he: fabian.pedregosa@inria.fr
+   So bai bao da viet: 1 | Danh sach Ma BB: BB016
+--------------------------------------------------------------------------------
+38. [TG38] Gael Varoquaux (PGS.TS - Khoa hoc may tinh)
+   Don vi : INRIA Saclay
+   Lien he: gael.varoquaux@inria.fr
+   So bai bao da viet: 1 | Danh sach Ma BB: BB016
+--------------------------------------------------------------------------------
+39. [TG39] Alexandre Gramfort (PGS.TS - Khoa hoc may tinh)
+   Don vi : INRIA Saclay
+   Lien he: alexandre.gramfort@inria.fr
+   So bai bao da viet: 1 | Danh sach Ma BB: BB016
+--------------------------------------------------------------------------------
+40. [TG40] Sepp Hochreiter (GS.TS - Khoa hoc may tinh)
+   Don vi : TU Munich
+   Lien he: hochreit@informatik.tu-muenchen.de
+   So bai bao da viet: 1 | Danh sach Ma BB: BB017
+--------------------------------------------------------------------------------
+41. [TG41] Jurgen Schmidhuber (GS.TS - Khoa hoc may tinh)
+   Don vi : IDSIA
+   Lien he: juergen@idsia.ch
+   So bai bao da viet: 1 | Danh sach Ma BB: BB017
+--------------------------------------------------------------------------------
+42. [TG42] Corinna Cortes (TS - Khoa hoc may tinh)
+   Don vi : AT&T Bell Laboratories
+   Lien he: corinna@research.att.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB018
+--------------------------------------------------------------------------------
+43. [TG43] Vladimir Vapnik (GS.TS - Khoa hoc may tinh)
+   Don vi : AT&T Bell Laboratories
+   Lien he: vlad@research.att.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB018
+--------------------------------------------------------------------------------
+44. [TG44] Leo Breiman (GS.TS - Khoa hoc may tinh)
+   Don vi : UC Berkeley
+   Lien he: breiman@stat.berkeley.edu
+   So bai bao da viet: 1 | Danh sach Ma BB: BB019
+--------------------------------------------------------------------------------
+45. [TG45] Leon Bottou (TS - Khoa hoc may tinh)
+   Don vi : AT&T Labs Research
+   Lien he: leonb@research.att.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB020
+--------------------------------------------------------------------------------
+46. [TG46] Patrick Haffner (TS - Khoa hoc may tinh)
+   Don vi : AT&T Labs Research
+   Lien he: haffner@research.att.com
+   So bai bao da viet: 1 | Danh sach Ma BB: BB020
+--------------------------------------------------------------------------------
+47. [TG139] Nguyen Van An (PGS.TS - Tri tue nhan tao)
+   Don vi : DH Bach Khoa Da Nang
+   Lien he: nvan@dut.udn.vn | SDT: 0905123456 | DC: 54 Nguyen Luong Bang, Da Nang
+   So bai bao da viet: 3 | Danh sach Ma BB: BB061, BB062, BB063
+--------------------------------------------------------------------------------
+48. [TG140] Tran Thi Binh (TS - Xu ly ngon ngu tu nhien)
+   Don vi : DH Cong nghe - DHQG HN
+   Lien he: SDT: 0912987654
+   So bai bao da viet: 2 | Danh sach Ma BB: BB061, BB062
+--------------------------------------------------------------------------------
+49. [TG141] Le Hoang Cuong (ThS - Thi giac may tinh)
+   Don vi : Vien CNTT - VAST
+   Lien he: lhcuong@ioit.ac.vn
+   So bai bao da viet: 2 | Danh sach Ma BB: BB062, BB063
+--------------------------------------------------------------------------------
+50. [TG142] Pham Minh Duc (TS - He thong nhung & IoT)
+   Don vi : DH Bach Khoa TP.HCM
+   Lien he: DC: Hai Chau, Da Nang
+   So bai bao da viet: 1 | Danh sach Ma BB: BB063
+--------------------------------------------------------------------------------

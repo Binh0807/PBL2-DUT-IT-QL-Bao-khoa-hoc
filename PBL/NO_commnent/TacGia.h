@@ -12,9 +12,8 @@ class File;
 class TacGia : public Nguoi
 {
     private:
-        String DonVi;
         String HocVi;
-        String VaiTro;
+        String LinhVuc;
 
         static TacGia* head;
         static TacGia* tail;
@@ -25,34 +24,37 @@ class TacGia : public Nguoi
         static void goBo(TacGia* target);
         static void chenSau(TacGia* cur, const TacGia& tg);
 
+        void nhapChiTiet();
+
         friend class Search;
         friend class Sort;
         friend class ThongKe;
         friend class File;
-        
+
     public:
         TacGia();
-        TacGia(String maTacGia, String tenTacGia, String lienHe, String donVi, String hocVi, String vaiTro);
+        TacGia(String maTacGia, String tenTacGia, String donVi, String email, String sdt,
+               String diaChi, String hocVi, String linhVuc);
         TacGia(const TacGia& other);
         TacGia& operator=(const TacGia& other);
         ~TacGia() override;
 
-        String getDonVi() const;
+        String getMaTacGia() const;
+        String getHoTen() const;
         String getHocVi() const;
-        String getVaiTro() const;
-        bool coDonVi() const;
-        
-        TacGia* getNext() const; 
+        String getLinhVuc() const;
+        String getLienHeTomTat() const;
+        TacGia* getNext() const;
 
-        void setDonVi(String donVi);
         void setHocVi(String hocVi);
-        void setVaiTro(String vaiTro);
+        void setLinhVuc(String linhVuc);
 
         void nhapThongTinVoiMa(const String& maTacGia);
 
         void Nhapthongtin() override;
         void Xuatthongtin() const override;
         void Suathongtin() override;
+        void xuatChiTietKemBaiBao() const;
         void xuatDong(int stt) const;
         String toDong() const override;
 
@@ -64,8 +66,11 @@ class TacGia : public Nguoi
         static void clear();
 
         static void addfirst(const TacGia& tg);
+        static void addFirst(const TacGia& tg);
         static void addlast(const TacGia& tg);
+        static void addLast(const TacGia& tg);
         static void add(int k, const TacGia& tg);
+        static void ghiDeHoacThem(const TacGia& tg);
 
         static void removefirst();
         static void removelast();
@@ -73,6 +78,7 @@ class TacGia : public Nguoi
         static void removeID(const String& maTacGia);
         static void editID(const String& maTacGia);
 
+        static void inTomTatMa();
         static void print();
         static void printHeader();
         static void printFooter();

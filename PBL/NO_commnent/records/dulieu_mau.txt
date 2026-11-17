@@ -1,102 +1,671 @@
-BB001|Deep learning|TC01|Nature|ISI-Q1|Nature Portfolio|7553|521|2015
-TG01|Yann LeCun|New York University|yann@cs.nyu.edu|GS.TS|Tac gia chinh
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia lien he
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB002|Mastering the game of Go with deep neural networks and tree search|TC01|Nature|ISI-Q1|Nature Portfolio|7587|529|2016
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
-TG05|Aja Huang|Google DeepMind|ajahuang@google.com|TS|Tac gia lien he
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB003|Mastering the game of Go without human knowledge|TC01|Nature|ISI-Q1|Nature Portfolio|7676|550|2017
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
-TG07|Julian Schrittwieser|Google DeepMind|julians@google.com|TS|Tac gia lien he
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB004|Highly accurate protein structure prediction with AlphaFold|TC01|Nature|ISI-Q1|Nature Portfolio|7873|596|2021
-TG08|John Jumper|Google DeepMind|jumper@google.com|TS|Tac gia chinh
-TG09|Richard Evans|Google DeepMind|revans@google.com|ThS|Tac gia lien he
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB005|Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|6|39|2017
-TG10|Shaoqing Ren|University of Science and Technology of China|sqren@ustc.edu.cn|TS|Tac gia chinh
-TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com|TS|Tac gia lien he
-TG12|Ross Girshick|Facebook AI Research|rbg@fb.com|TS|Dong tac gia
-TG13|Jian Sun|Megvii Research|sunjian@megvii.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB006|Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|9|37|2015
-TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com|TS|Tac gia chinh
-TG14|Xiangyu Zhang|Xi'an Jiaotong University|xyzhang@xjtu.edu.cn|TS|Tac gia lien he
-TG10|Shaoqing Ren|University of Science and Technology of China|sqren@ustc.edu.cn|TS|Dong tac gia
-TG13|Jian Sun|Megvii Research|sunjian@megvii.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB007|Mask R-CNN|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|42|2020
-TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com|TS|Tac gia chinh
-TG15|Georgia Gkioxari|Facebook AI Research|gkioxari@fb.com|TS|Tac gia lien he
-TG16|Piotr Dollar|Facebook AI Research|pdollar@fb.com|TS|Dong tac gia
-TG12|Ross Girshick|Facebook AI Research|rbg@fb.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB008|Fully Convolutional Networks for Semantic Segmentation|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|4|39|2017
-TG17|Jonathan Long|UC Berkeley|jonlong@cs.berkeley.edu|TS|Tac gia chinh
-TG18|Evan Shelhamer|UC Berkeley|shelhamer@cs.berkeley.edu|ThS|Tac gia lien he
-TG19|Trevor Darrell|UC Berkeley|trevor@eecs.berkeley.edu|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB009|DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|4|40|2018
-TG20|Liang-Chieh Chen|UCLA|lcchen@cs.ucla.edu|TS|Tac gia chinh
-TG21|George Papandreou|Google Inc|gpapan@google.com|PGS.TS|Tac gia lien he
-TG22|Iasonas Kokkinos|University College London|i.kokkinos@ucl.ac.uk|PGS.TS|Dong tac gia
-TG23|Alan L. Yuille|Johns Hopkins University|ayuille1@jhu.edu|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB010|SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|12|39|2017
-TG24|Vijay Badrinarayanan|University of Cambridge|vb292@cam.ac.uk|TS|Tac gia chinh
-TG25|Alex Kendall|University of Cambridge|agk34@cam.ac.uk|TS|Tac gia lien he
-TG26|Roberto Cipolla|University of Cambridge|rc10001@cam.ac.uk|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB011|ImageNet Classification with Deep Convolutional Neural Networks|TC03|Communications of the ACM|ISI-Q1|ACM|6|60|2017
-TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca|TS|Tac gia chinh
-TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca|TS|Tac gia lien he
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB012|Generative Adversarial Networks|TC03|Communications of the ACM|ISI-Q1|ACM|11|63|2020
-TG29|Ian Goodfellow|Universite de Montreal|goodfeli@iro.umontreal.ca|TS|Tac gia chinh
-TG30|Jean Pouget-Abadie|Universite de Montreal|pougetab@iro.umontreal.ca|ThS|Tac gia lien he
-TG31|Mehdi Mirza|Universite de Montreal|mirzamom@iro.umontreal.ca|ThS|Dong tac gia
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB013|Dropout: A Simple Way to Prevent Neural Networks from Overfitting|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|15|2014
-TG32|Nitish Srivastava|University of Toronto|nitish@cs.toronto.edu|TS|Tac gia chinh
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia lien he
-TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca|TS|Dong tac gia
-TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca|TS|Dong tac gia
-----------------------------------------------------------------------
-BB014|Latent Dirichlet Allocation|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003
-TG33|David M. Blei|UC Berkeley|blei@cs.berkeley.edu|GS.TS|Tac gia chinh
-TG34|Andrew Y. Ng|Stanford University|ang@cs.stanford.edu|GS.TS|Tac gia lien he
-TG35|Michael I. Jordan|UC Berkeley|jordan@cs.berkeley.edu|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB015|Visualizing Data using t-SNE|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|9|2008
-TG36|Laurens van der Maaten|Tilburg University|lvdmaaten@gmail.com|TS|Tac gia chinh
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia lien he
-----------------------------------------------------------------------
-BB016|Scikit-learn: Machine Learning in Python|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011
-TG37|Fabian Pedregosa|INRIA Saclay|fabian.pedregosa@inria.fr|TS|Tac gia chinh
-TG38|Gael Varoquaux|INRIA Saclay|gael.varoquaux@inria.fr|PGS.TS|Tac gia lien he
-TG39|Alexandre Gramfort|INRIA Saclay|alexandre.gramfort@inria.fr|PGS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB017|Long Short-Term Memory|TC05|Neural Computation|ISI-Q1|MIT Press|8|9|1997
-TG40|Sepp Hochreiter|TU Munich|hochreit@informatik.tu-muenchen.de|GS.TS|Tac gia chinh
-TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch|GS.TS|Tac gia lien he
-----------------------------------------------------------------------
-BB018|Support-Vector Networks|TC06|Machine Learning|ISI-Q1|Springer|3|20|1995
-TG42|Corinna Cortes|AT&T Bell Laboratories|corinna@research.att.com|TS|Tac gia chinh
-TG43|Vladimir Vapnik|AT&T Bell Laboratories|vlad@research.att.com|GS.TS|Tac gia lien he
-----------------------------------------------------------------------
-BB019|Random Forests|TC06|Machine Learning|ISI-Q1|Springer|1|45|2001
-TG44|Leo Breiman|UC Berkeley|breiman@stat.berkeley.edu|GS.TS|Tac gia chinh
-----------------------------------------------------------------------
-BB020|Gradient-Based Learning Applied to Document Recognition|TC07|Proceedings of the IEEE|ISI-Q1|IEEE|11|86|1998
-TG01|Yann LeCun|AT&T Labs Research|yann@cs.nyu.edu|GS.TS|Tac gia chinh
-TG45|Leon Bottou|AT&T Labs Research|leonb@research.att.com|TS|Tac gia lien he
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Dong tac gia
-TG46|Patrick Haffner|AT&T Labs Research|haffner@research.att.com|TS|Dong tac gia
-----------------------------------------------------------------------
+#TACGIA
+Ma tac gia: TG01
+Ho ten: Yann LeCun
+Hoc vi: GS.TS
+Linh vuc: Deep Learning
+Don vi: New York University
+Email: yann@cs.nyu.edu
+SDT: 0912345601
+Dia chi: New York, USA
+---
+Ma tac gia: TG02
+Ho ten: Yoshua Bengio
+Hoc vi: GS.TS
+Linh vuc: Machine Learning
+Don vi: Universite de Montreal
+SDT: 0987654321
+Dia chi: Montreal, Canada
+---
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG04
+Ho ten: David Silver
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: davidsilver@google.com
+SDT: 0911223304
+---
+Ma tac gia: TG05
+Ho ten: Aja Huang
+Hoc vi: TS
+Linh vuc: Search & Games
+Don vi: Google DeepMind
+SDT: 0911223305
+---
+Ma tac gia: TG06
+Ho ten: Demis Hassabis
+Hoc vi: GS.TS
+Linh vuc: Artificial Intelligence
+Don vi: Google DeepMind
+Email: demis@google.com
+Dia chi: London, UK
+---
+Ma tac gia: TG07
+Ho ten: Julian Schrittwieser
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: julians@google.com
+---
+Ma tac gia: TG08
+Ho ten: John Jumper
+Hoc vi: TS
+Linh vuc: Computational Biology
+Don vi: Google DeepMind
+Email: jumper@google.com
+---
+Ma tac gia: TG09
+Ho ten: Richard Evans
+Hoc vi: ThS
+Linh vuc: Bioinformatics
+Don vi: Google DeepMind
+Dia chi: King's Cross, London, UK
+---
+Ma tac gia: TG10
+Ho ten: Shaoqing Ren
+Hoc vi: TS
+Linh vuc: Computer Vision
+Don vi: University of Science and Technology of China
+Email: sqren@ustc.edu.cn
+---
+Ma tac gia: TG11
+Ho ten: Kaiming He
+Hoc vi: TS
+Linh vuc: Deep Computer Vision
+Don vi: Facebook AI Research
+Email: kaiminghe@fb.com
+SDT: 0911223311
+---
+Ma tac gia: TG12
+Ho ten: Ross Girshick
+Hoc vi: TS
+Linh vuc: Object Detection
+Don vi: Facebook AI Research
+Email: rbg@fb.com
+---
+Ma tac gia: TG13
+Ho ten: Jian Sun
+Hoc vi: TS
+Linh vuc: Visual Recognition
+Don vi: Megvii Research
+Email: sunjian@megvii.com
+---
+Ma tac gia: TG14
+Ho ten: Xiangyu Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Xi'an Jiaotong University
+Email: xyzhang@xjtu.edu.cn
+---
+Ma tac gia: TG15
+Ho ten: Georgia Gkioxari
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+SDT: 0911223315
+---
+Ma tac gia: TG16
+Ho ten: Piotr Dollar
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+Email: pdollar@fb.com
+---
+Ma tac gia: TG17
+Ho ten: Jonathan Long
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: jonlong@cs.berkeley.edu
+---
+Ma tac gia: TG18
+Ho ten: Evan Shelhamer
+Hoc vi: ThS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: shelhamer@cs.berkeley.edu
+---
+Ma tac gia: TG19
+Ho ten: Trevor Darrell
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: trevor@eecs.berkeley.edu
+---
+Ma tac gia: TG20
+Ho ten: Liang-Chieh Chen
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UCLA
+Email: lcchen@cs.ucla.edu
+---
+Ma tac gia: TG21
+Ho ten: George Papandreou
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: gpapan@google.com
+---
+Ma tac gia: TG22
+Ho ten: Iasonas Kokkinos
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University College London
+Email: i.kokkinos@ucl.ac.uk
+---
+Ma tac gia: TG23
+Ho ten: Alan L. Yuille
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Johns Hopkins University
+Email: ayuille1@jhu.edu
+---
+Ma tac gia: TG24
+Ho ten: Vijay Badrinarayanan
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cambridge
+Email: vb292@cam.ac.uk
+---
+Ma tac gia: TG25
+Ho ten: Alex Kendall
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cambridge
+Email: agk34@cam.ac.uk
+---
+Ma tac gia: TG26
+Ho ten: Roberto Cipolla
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cambridge
+Email: rc10001@cam.ac.uk
+---
+Ma tac gia: TG27
+Ho ten: Alex Krizhevsky
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: kriz@cs.utoronto.ca
+---
+Ma tac gia: TG28
+Ho ten: Ilya Sutskever
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: ilya@cs.utoronto.ca
+---
+Ma tac gia: TG29
+Ho ten: Ian Goodfellow
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: goodfeli@iro.umontreal.ca
+---
+Ma tac gia: TG30
+Ho ten: Jean Pouget-Abadie
+Hoc vi: ThS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: pougetab@iro.umontreal.ca
+---
+Ma tac gia: TG31
+Ho ten: Mehdi Mirza
+Hoc vi: ThS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Dia chi: Montreal, QC, Canada
+---
+Ma tac gia: TG32
+Ho ten: Nitish Srivastava
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: nitish@cs.toronto.edu
+---
+Ma tac gia: TG33
+Ho ten: David M. Blei
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: blei@cs.berkeley.edu
+---
+Ma tac gia: TG34
+Ho ten: Andrew Y. Ng
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: ang@cs.stanford.edu
+---
+Ma tac gia: TG35
+Ho ten: Michael I. Jordan
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: jordan@cs.berkeley.edu
+---
+Ma tac gia: TG36
+Ho ten: Laurens van der Maaten
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Tilburg University
+Email: lvdmaaten@gmail.com
+---
+Ma tac gia: TG37
+Ho ten: Fabian Pedregosa
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: INRIA Saclay
+Email: fabian.pedregosa@inria.fr
+---
+Ma tac gia: TG38
+Ho ten: Gael Varoquaux
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: INRIA Saclay
+Email: gael.varoquaux@inria.fr
+---
+Ma tac gia: TG39
+Ho ten: Alexandre Gramfort
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: INRIA Saclay
+Email: alexandre.gramfort@inria.fr
+---
+Ma tac gia: TG40
+Ho ten: Sepp Hochreiter
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: TU Munich
+Email: hochreit@informatik.tu-muenchen.de
+---
+Ma tac gia: TG41
+Ho ten: Jurgen Schmidhuber
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: IDSIA
+Email: juergen@idsia.ch
+---
+Ma tac gia: TG42
+Ho ten: Corinna Cortes
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Bell Laboratories
+Email: corinna@research.att.com
+---
+Ma tac gia: TG43
+Ho ten: Vladimir Vapnik
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Bell Laboratories
+Email: vlad@research.att.com
+---
+Ma tac gia: TG44
+Ho ten: Leo Breiman
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: breiman@stat.berkeley.edu
+---
+Ma tac gia: TG45
+Ho ten: Leon Bottou
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Labs Research
+Email: leonb@research.att.com
+---
+Ma tac gia: TG46
+Ho ten: Patrick Haffner
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Labs Research
+Email: haffner@research.att.com
+---
+Ma tac gia: TG139
+Ho ten: Nguyen Van An
+Hoc vi: PGS.TS
+Linh vuc: Tri tue nhan tao
+Don vi: DH Bach Khoa Da Nang
+Email: nvan@dut.udn.vn
+SDT: 0905123456
+Dia chi: 54 Nguyen Luong Bang, Da Nang
+---
+Ma tac gia: TG140
+Ho ten: Tran Thi Binh
+Hoc vi: TS
+Linh vuc: Xu ly ngon ngu tu nhien
+Don vi: DH Cong nghe - DHQG HN
+SDT: 0912987654
+---
+Ma tac gia: TG141
+Ho ten: Le Hoang Cuong
+Hoc vi: ThS
+Linh vuc: Thi giac may tinh
+Don vi: Vien CNTT - VAST
+Email: lhcuong@ioit.ac.vn
+---
+Ma tac gia: TG142
+Ho ten: Pham Minh Duc
+Hoc vi: TS
+Linh vuc: He thong nhung & IoT
+Don vi: DH Bach Khoa TP.HCM
+Dia chi: Hai Chau, Da Nang
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC02
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Pattern Analysis and Machine Intelligence
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 20.8
+---
+Ma tap chi: TC03
+Phan loai: QUOCTE
+Ten tap chi: Communications of the ACM
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 11.1
+---
+Ma tap chi: TC04
+Phan loai: QUOCTE
+Ten tap chi: Journal of Machine Learning Research
+Nha xuat ban: JMLR
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 6.0
+---
+Ma tap chi: TC05
+Phan loai: QUOCTE
+Ten tap chi: Neural Computation
+Nha xuat ban: MIT Press
+Chi muc: ISI
+Quartile: Q2
+Impact Factor: 2.7
+---
+Ma tap chi: TC06
+Phan loai: QUOCTE
+Ten tap chi: Machine Learning
+Nha xuat ban: Springer
+Chi muc: SCIE
+Quartile: Q2
+Impact Factor: 5.7
+---
+Ma tap chi: TC07
+Phan loai: QUOCTE
+Ten tap chi: Proceedings of the IEEE
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 23.2
+---
+Ma tap chi: TC24
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Khoa hoc va Cong nghe Viet Nam
+Nha xuat ban: Bo KH&CN
+ISSN: 1859-4794
+Diem HDGS: 1.0
+Nganh: Cong nghe thong tin
+---
+Ma tap chi: TC25
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Tin hoc va Dieu khien hoc
+Nha xuat ban: Vien Han lam KH&CN VN
+ISSN: 1813-9663
+Diem HDGS: 1.0
+Nganh: Khoa hoc may tinh
+---
+Ma tap chi: TC26
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Khoa hoc Dai hoc Da Nang
+Nha xuat ban: Dai hoc Da Nang
+ISSN: 1859-1531
+Diem HDGS: 0.75
+Nganh: Ky thuat may tinh
+---
+====
+
+#BAIBAO
+Ma bai bao: BB001
+Loai bai bao: TAPCHI
+Ten bai bao: Deep learning
+Ma tap chi: TC01
+So xuat ban: 7553
+Tap xuat ban: 521
+Nam xuat ban: 2015
+Tac gia: TG01 (Tac gia chinh), TG02 (Tac gia lien he), TG03 (Dong tac gia)
+---
+Ma bai bao: BB002
+Loai bai bao: TAPCHI
+Ten bai bao: Mastering the game of Go with deep neural networks and tree search
+Ma tap chi: TC01
+So xuat ban: 7587
+Tap xuat ban: 529
+Nam xuat ban: 2016
+Tac gia: TG04 (Tac gia chinh), TG05 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB003
+Loai bai bao: TAPCHI
+Ten bai bao: Mastering the game of Go without human knowledge
+Ma tap chi: TC01
+So xuat ban: 7676
+Tap xuat ban: 550
+Nam xuat ban: 2017
+Tac gia: TG04 (Tac gia chinh), TG07 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB004
+Loai bai bao: TAPCHI
+Ten bai bao: Highly accurate protein structure prediction with AlphaFold
+Ma tap chi: TC01
+So xuat ban: 7873
+Tap xuat ban: 596
+Nam xuat ban: 2021
+Tac gia: TG08 (Tac gia chinh), TG09 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB005
+Loai bai bao: TAPCHI
+Ten bai bao: Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+Ma tap chi: TC02
+So xuat ban: 6
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG10 (Tac gia chinh), TG11 (Tac gia lien he), TG12 (Dong tac gia), TG13 (Dong tac gia)
+---
+Ma bai bao: BB006
+Loai bai bao: TAPCHI
+Ten bai bao: Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+Ma tap chi: TC02
+So xuat ban: 9
+Tap xuat ban: 37
+Nam xuat ban: 2015
+Tac gia: TG11 (Tac gia chinh), TG14 (Tac gia lien he), TG10 (Dong tac gia), TG13 (Dong tac gia)
+---
+Ma bai bao: BB007
+Loai bai bao: TAPCHI
+Ten bai bao: Mask R-CNN
+Ma tap chi: TC02
+So xuat ban: 2
+Tap xuat ban: 42
+Nam xuat ban: 2020
+Tac gia: TG11 (Tac gia chinh), TG15 (Tac gia lien he), TG16 (Dong tac gia), TG12 (Dong tac gia)
+---
+Ma bai bao: BB008
+Loai bai bao: TAPCHI
+Ten bai bao: Fully Convolutional Networks for Semantic Segmentation
+Ma tap chi: TC02
+So xuat ban: 4
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG17 (Tac gia chinh), TG18 (Tac gia lien he), TG19 (Dong tac gia)
+---
+Ma bai bao: BB009
+Loai bai bao: TAPCHI
+Ten bai bao: DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs
+Ma tap chi: TC02
+So xuat ban: 4
+Tap xuat ban: 40
+Nam xuat ban: 2018
+Tac gia: TG20 (Tac gia chinh), TG21 (Tac gia lien he), TG22 (Dong tac gia), TG23 (Dong tac gia)
+---
+Ma bai bao: BB010
+Loai bai bao: TAPCHI
+Ten bai bao: SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation
+Ma tap chi: TC02
+So xuat ban: 12
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG24 (Tac gia chinh), TG25 (Tac gia lien he), TG26 (Dong tac gia)
+---
+Ma bai bao: BB011
+Loai bai bao: TAPCHI
+Ten bai bao: ImageNet Classification with Deep Convolutional Neural Networks
+Ma tap chi: TC03
+So xuat ban: 6
+Tap xuat ban: 60
+Nam xuat ban: 2017
+Tac gia: TG27 (Tac gia chinh), TG28 (Tac gia lien he), TG03 (Dong tac gia)
+---
+Ma bai bao: BB012
+Loai bai bao: TAPCHI
+Ten bai bao: Generative Adversarial Networks
+Ma tap chi: TC03
+So xuat ban: 11
+Tap xuat ban: 63
+Nam xuat ban: 2020
+Tac gia: TG29 (Tac gia chinh), TG30 (Tac gia lien he), TG31 (Dong tac gia), TG02 (Dong tac gia)
+---
+Ma bai bao: BB013
+Loai bai bao: TAPCHI
+Ten bai bao: Dropout: A Simple Way to Prevent Neural Networks from Overfitting
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 15
+Nam xuat ban: 2014
+Tac gia: TG32 (Tac gia chinh), TG03 (Tac gia lien he), TG27 (Dong tac gia), TG28 (Dong tac gia)
+---
+Ma bai bao: BB014
+Loai bai bao: TAPCHI
+Ten bai bao: Latent Dirichlet Allocation
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 3
+Nam xuat ban: 2003
+Tac gia: TG33 (Tac gia chinh), TG34 (Tac gia lien he), TG35 (Dong tac gia)
+---
+Ma bai bao: BB015
+Loai bai bao: TAPCHI
+Ten bai bao: Visualizing Data using t-SNE
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 9
+Nam xuat ban: 2008
+Tac gia: TG36 (Tac gia chinh), TG03 (Tac gia lien he)
+---
+Ma bai bao: BB016
+Loai bai bao: TAPCHI
+Ten bai bao: Scikit-learn: Machine Learning in Python
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 12
+Nam xuat ban: 2011
+Tac gia: TG37 (Tac gia chinh), TG38 (Tac gia lien he), TG39 (Dong tac gia)
+---
+Ma bai bao: BB017
+Loai bai bao: TAPCHI
+Ten bai bao: Long Short-Term Memory
+Ma tap chi: TC05
+So xuat ban: 8
+Tap xuat ban: 9
+Nam xuat ban: 1997
+Tac gia: TG40 (Tac gia chinh), TG41 (Tac gia lien he)
+---
+Ma bai bao: BB018
+Loai bai bao: TAPCHI
+Ten bai bao: Support-Vector Networks
+Ma tap chi: TC06
+So xuat ban: 3
+Tap xuat ban: 20
+Nam xuat ban: 1995
+Tac gia: TG42 (Tac gia chinh), TG43 (Tac gia lien he)
+---
+Ma bai bao: BB019
+Loai bai bao: TAPCHI
+Ten bai bao: Random Forests
+Ma tap chi: TC06
+So xuat ban: 1
+Tap xuat ban: 45
+Nam xuat ban: 2001
+Tac gia: TG44 (Tac gia chinh)
+---
+Ma bai bao: BB020
+Loai bai bao: TAPCHI
+Ten bai bao: Gradient-Based Learning Applied to Document Recognition
+Ma tap chi: TC07
+So xuat ban: 11
+Tap xuat ban: 86
+Nam xuat ban: 1998
+Tac gia: TG01 (Tac gia chinh), TG45 (Tac gia lien he), TG02 (Dong tac gia), TG46 (Dong tac gia)
+---
+Ma bai bao: BB061
+Loai bai bao: TAPCHI
+Ten bai bao: Nhan dang chu Viet bang mang hoc sau ket hop co che chu y
+Ma tap chi: TC24
+So xuat ban: 4
+Tap xuat ban: 65
+Nam xuat ban: 2023
+Tac gia: TG139 (Tac gia chinh), TG140 (Tac gia lien he)
+---
+Ma bai bao: BB062
+Loai bai bao: TAPCHI
+Ten bai bao: Ung dung Transformer trong phan loai van ban tieng Viet
+Ma tap chi: TC25
+So xuat ban: 2
+Tap xuat ban: 39
+Nam xuat ban: 2024
+Tac gia: TG140 (Tac gia chinh), TG141 (Tac gia lien he), TG139 (Dong tac gia)
+---
+Ma bai bao: BB063
+Loai bai bao: TAPCHI
+Ten bai bao: Giam sat giao thong thong minh tai Da Nang bang thi giac may tinh
+Ma tap chi: TC26
+So xuat ban: 8
+Tap xuat ban: 22
+Nam xuat ban: 2025
+Tac gia: TG139 (Tac gia chinh), TG142 (Tac gia lien he), TG141 (Dong tac gia)
+---
+Ma bai bao: BB025
+Loai bai bao: HOINGHI
+Ten bai bao: Attention Is All You Need
+Ten hoi nghi: NeurIPS 2017
+Dia diem: Long Beach, California, USA
+Hang hoi nghi: CORE A*
+Nam xuat ban: 2017
+Tac gia: TG04:Tac gia chinh, TG06:Dong tac gia
+---
+Ma bai bao: BB026
+Loai bai bao: HOINGHI
+Ten bai bao: Deep Residual Learning for Image Recognition
+Ten hoi nghi: IEEE CVPR 2016
+Dia diem: Las Vegas, Nevada, USA
+Hang hoi nghi: CORE A*
+Nam xuat ban: 2016
+Tac gia: TG11:Tac gia chinh, TG14:Tac gia lien he, TG10:Dong tac gia, TG13:Dong tac gia
+---
+====

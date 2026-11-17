@@ -1,0 +1,45 @@
+BB013|Dropout: A Simple Way to Prevent Neural Networks from Overfitting|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|15|2014
+TG32|Nitish Srivastava|University of Toronto|nitish@cs.toronto.edu|TS|Tac gia chinh
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia lien he
+TG27|Alex Krizhevsky|University of Toronto|kriz@cs.utoronto.ca|TS|Dong tac gia
+TG28|Ilya Sutskever|University of Toronto|ilya@cs.utoronto.ca|TS|Dong tac gia
+----------------------------------------------------------------------
+BB014|Latent Dirichlet Allocation|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|3|2003
+TG33|David M. Blei|UC Berkeley|blei@cs.berkeley.edu|GS.TS|Tac gia chinh
+TG34|Andrew Y. Ng|Stanford University|ang@cs.stanford.edu|GS.TS|Tac gia lien he
+TG35|Michael I. Jordan|UC Berkeley|jordan@cs.berkeley.edu|GS.TS|Dong tac gia
+----------------------------------------------------------------------
+BB015|Visualizing Data using t-SNE|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|9|2008
+TG36|Laurens van der Maaten|Tilburg University|lvdmaaten@gmail.com|TS|Tac gia chinh
+TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia lien he
+----------------------------------------------------------------------
+BB016|Scikit-learn: Machine Learning in Python|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|1|12|2011
+TG37|Fabian Pedregosa|INRIA Saclay|fabian.pedregosa@inria.fr|TS|Tac gia chinh
+TG38|Gael Varoquaux|INRIA Saclay|gael.varoquaux@inria.fr|PGS.TS|Tac gia lien he
+TG39|Alexandre Gramfort|INRIA Saclay|alexandre.gramfort@inria.fr|PGS.TS|Dong tac gia
+----------------------------------------------------------------------
+BB017|Long Short-Term Memory|TC05|Neural Computation|ISI-Q1|MIT Press|8|9|1997
+TG40|Sepp Hochreiter|TU Munich|hochreit@informatik.tu-muenchen.de|GS.TS|Tac gia chinh
+TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch|GS.TS|Tac gia lien he
+----------------------------------------------------------------------
+BB018|Support-Vector Networks|TC06|Machine Learning|ISI-Q1|Springer|3|20|1995
+TG42|Corinna Cortes|AT&T Bell Laboratories|corinna@research.att.com|TS|Tac gia chinh
+TG43|Vladimir Vapnik|AT&T Bell Laboratories|vlad@research.att.com|GS.TS|Tac gia lien he
+----------------------------------------------------------------------
+BB019|Random Forests|TC06|Machine Learning|ISI-Q1|Springer|1|45|2001
+TG44|Leo Breiman|UC Berkeley|breiman@stat.berkeley.edu|GS.TS|Tac gia chinh
+----------------------------------------------------------------------
+BB020|Gradient-Based Learning Applied to Document Recognition|TC07|Proceedings of the IEEE|ISI-Q1|IEEE|11|86|1998
+TG01|Yann LeCun|AT&T Labs Research|yann@cs.nyu.edu|GS.TS|Tac gia chinh
+TG45|Leon Bottou|AT&T Labs Research|leonb@research.att.com|TS|Tac gia lien he
+TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Dong tac gia
+TG46|Patrick Haffner|AT&T Labs Research|haffner@research.att.com|TS|Dong tac gia
+----------------------------------------------------------------------
+BB021|ImageNet Large Scale Visual Recognition Challenge|TC08|International Journal of Computer Vision|ISI-Q1|Springer|3|115|2015
+TG47|Olga Russakovsky|Stanford University|olga@cs.stanford.edu|PGS.TS|Tac gia chinh
+TG48|Jia Deng|University of Michigan|jiadeng@umich.edu|PGS.TS|Tac gia lien he
+TG49|Li Fei-Fei|Stanford University|feifeili@cs.stanford.edu|GS.TS|Dong tac gia
+----------------------------------------------------------------------
+BB022|Distinctive Image Features from Scale-Invariant Keypoints|TC08|International Journal of Computer Vision|ISI-Q1|Springer|2|60|2004
+TG50|David G. Lowe|University of British Columbia|lowe@cs.ubc.ca|GS.TS|Tac gia chinh
+----------------------------------------------------------------------

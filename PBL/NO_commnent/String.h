@@ -36,11 +36,11 @@ class String
         String operator+(const char* s) const;
 
         String toLower() const;
-        String trim() const;
         bool equalsIgnoreCase(const String& other) const;
         bool containsIgnoreCase(const String& key) const;
         bool hasChar(char c) const;
         String substr(int start, int count) const;
+        String trim() const;
 
         static String repeat(char c, int count);
         static String fromInt(int value);

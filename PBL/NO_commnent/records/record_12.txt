@@ -1,37 +1,275 @@
-BB034|Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer|TC04|Journal of Machine Learning Research|ISI-Q1|JMLR|140|21|2020
-TG74|Colin Raffel|Google Brain|craffel@google.com|TS|Tac gia chinh
-TG75|Noam Shazeer|Google Brain|noam@google.com|TS|Tac gia lien he
-TG76|Adam Roberts|Google Brain|adarob@google.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB035|Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations|TC11|Journal of Computational Physics|ISI-Q1|Elsevier|1|378|2019
-TG77|Maziar Raissi|Brown University|maziar_raissi@brown.edu|TS|Tac gia chinh
-TG78|Paris Perdikaris|University of Pennsylvania|pgp@seas.upenn.edu|TS|Tac gia lien he
-TG79|George Em Karniadakis|Brown University|george_karniadakis@brown.edu|TS|Dong tac gia
-----------------------------------------------------------------------
-BB036|Deep Learning in Neural Networks: An Overview|TC12|Neural Networks|ISI-Q1|Elsevier|1|61|2015
-TG41|Jurgen Schmidhuber|IDSIA|juergen@idsia.ch|GS.TS|Tac gia chinh
-----------------------------------------------------------------------
-BB037|A Survey on Transfer Learning|TC13|IEEE Transactions on Knowledge and Data Engineering|ISI-Q1|IEEE|10|22|2010
-TG80|Sinno Jialin Pan|Hong Kong University of Science and Technology|sinnopan@ust.hk|TS|Tac gia chinh
-TG81|Qiang Yang|Hong Kong University of Science and Technology|qyang@cse.ust.hk|TS|Tac gia lien he
-----------------------------------------------------------------------
-BB038|A Comprehensive Survey on Graph Neural Networks|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|32|2021
-TG82|Zonghan Wu|University of Technology Sydney|zonghan.wu@student.uts.edu.au|TS|Tac gia chinh
-TG83|Shirui Pan|Monash University|shirui.pan@monash.edu|TS|Tac gia lien he
-TG84|Philip S. Yu|University of Illinois at Chicago|psyu@uic.edu|TS|Dong tac gia
-----------------------------------------------------------------------
-BB039|The Graph Neural Network Model|TC14|IEEE Transactions on Neural Networks and Learning Systems|ISI-Q1|IEEE|1|20|2009
-TG85|Franco Scarselli|University of Siena|franco@dii.unisi.it|TS|Tac gia chinh
-TG86|Marco Gori|University of Siena|marco@dii.unisi.it|TS|Tac gia lien he
-TG87|Ah Chung Tsoi|Monash University|ahchung.tsoi@monash.edu|TS|Dong tac gia
-----------------------------------------------------------------------
-BB040|A Survey on Deep Learning in Medical Image Analysis|TC15|Medical Image Analysis|ISI-Q1|Elsevier|1|42|2017
-TG88|Geert Litjens|Radboud University Medical Center|geert.litjens@radboudumc.nl|TS|Tac gia chinh
-TG89|Thijs Kooi|Radboud University Medical Center|thijs.kooi@radboudumc.nl|TS|Tac gia lien he
-TG90|Bram van Ginneken|Radboud University Medical Center|bram.vanginneken@radboudumc.nl|TS|Dong tac gia
-----------------------------------------------------------------------
-BB041|UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation|TC16|IEEE Transactions on Medical Imaging|ISI-Q1|IEEE|6|39|2020
-TG91|Zongwei Zhou|Arizona State University|zongweiz@asu.edu|TS|Tac gia chinh
-TG92|Md Mahfuzur Rahman Siddiquee|Arizona State University|msiddiq3@asu.edu|TS|Tac gia lien he
-TG93|Jianming Liang|Arizona State University|jianming.liang@asu.edu|TS|Dong tac gia
-----------------------------------------------------------------------
+#TACGIA
+Ma tac gia: TG41
+Ho ten: Jurgen Schmidhuber
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: IDSIA
+Email: juergen@idsia.ch
+---
+Ma tac gia: TG74
+Ho ten: Colin Raffel
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Brain
+Email: craffel@google.com
+---
+Ma tac gia: TG75
+Ho ten: Noam Shazeer
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Brain
+Email: noam@google.com
+---
+Ma tac gia: TG76
+Ho ten: Adam Roberts
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Brain
+Email: adarob@google.com
+---
+Ma tac gia: TG77
+Ho ten: Maziar Raissi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Brown University
+Email: maziar_raissi@brown.edu
+---
+Ma tac gia: TG78
+Ho ten: Paris Perdikaris
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Pennsylvania
+Email: pgp@seas.upenn.edu
+---
+Ma tac gia: TG79
+Ho ten: George Em Karniadakis
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Brown University
+Email: george_karniadakis@brown.edu
+---
+Ma tac gia: TG80
+Ho ten: Sinno Jialin Pan
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: sinnopan@ust.hk
+---
+Ma tac gia: TG81
+Ho ten: Qiang Yang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: qyang@cse.ust.hk
+---
+Ma tac gia: TG82
+Ho ten: Zonghan Wu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Technology Sydney
+Email: zonghan.wu@student.uts.edu.au
+---
+Ma tac gia: TG83
+Ho ten: Shirui Pan
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Monash University
+Email: shirui.pan@monash.edu
+---
+Ma tac gia: TG84
+Ho ten: Philip S. Yu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Illinois at Chicago
+Email: psyu@uic.edu
+---
+Ma tac gia: TG85
+Ho ten: Franco Scarselli
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Siena
+Email: franco@dii.unisi.it
+---
+Ma tac gia: TG86
+Ho ten: Marco Gori
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Siena
+Email: marco@dii.unisi.it
+---
+Ma tac gia: TG87
+Ho ten: Ah Chung Tsoi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Monash University
+Email: ahchung.tsoi@monash.edu
+---
+Ma tac gia: TG88
+Ho ten: Geert Litjens
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Radboud University Medical Center
+Email: geert.litjens@radboudumc.nl
+---
+Ma tac gia: TG89
+Ho ten: Thijs Kooi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Radboud University Medical Center
+Email: thijs.kooi@radboudumc.nl
+---
+Ma tac gia: TG90
+Ho ten: Bram van Ginneken
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Radboud University Medical Center
+Email: bram.vanginneken@radboudumc.nl
+---
+Ma tac gia: TG91
+Ho ten: Zongwei Zhou
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Arizona State University
+Email: zongweiz@asu.edu
+---
+Ma tac gia: TG92
+Ho ten: Md Mahfuzur Rahman Siddiquee
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Arizona State University
+Email: msiddiq3@asu.edu
+---
+Ma tac gia: TG93
+Ho ten: Jianming Liang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Arizona State University
+Email: jianming.liang@asu.edu
+---
+====
+
+#TAPCHI
+Ma tap chi: TC04
+Phan loai: QUOCTE
+Ten tap chi: Journal of Machine Learning Research
+Nha xuat ban: JMLR
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 6.0
+---
+Ma tap chi: TC11
+Phan loai: QUOCTE
+Ten tap chi: Journal of Computational Physics
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC12
+Phan loai: QUOCTE
+Ten tap chi: Neural Networks
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC13
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Knowledge and Data Engineering
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC14
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Neural Networks and Learning Systems
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC15
+Phan loai: QUOCTE
+Ten tap chi: Medical Image Analysis
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC16
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Medical Imaging
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB034
+Ten bai bao: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+Ma tap chi: TC04
+So xuat ban: 140
+Tap xuat ban: 21
+Nam xuat ban: 2020
+Tac gia: TG74 (Tac gia chinh), TG75 (Tac gia lien he), TG76 (Dong tac gia)
+---
+Ma bai bao: BB035
+Ten bai bao: Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations
+Ma tap chi: TC11
+So xuat ban: 1
+Tap xuat ban: 378
+Nam xuat ban: 2019
+Tac gia: TG77 (Tac gia chinh), TG78 (Tac gia lien he), TG79 (Dong tac gia)
+---
+Ma bai bao: BB036
+Ten bai bao: Deep Learning in Neural Networks: An Overview
+Ma tap chi: TC12
+So xuat ban: 1
+Tap xuat ban: 61
+Nam xuat ban: 2015
+Tac gia: TG41 (Tac gia chinh)
+---
+Ma bai bao: BB037
+Ten bai bao: A Survey on Transfer Learning
+Ma tap chi: TC13
+So xuat ban: 10
+Tap xuat ban: 22
+Nam xuat ban: 2010
+Tac gia: TG80 (Tac gia chinh), TG81 (Tac gia lien he)
+---
+Ma bai bao: BB038
+Ten bai bao: A Comprehensive Survey on Graph Neural Networks
+Ma tap chi: TC14
+So xuat ban: 1
+Tap xuat ban: 32
+Nam xuat ban: 2021
+Tac gia: TG82 (Tac gia chinh), TG83 (Tac gia lien he), TG84 (Dong tac gia)
+---
+Ma bai bao: BB039
+Ten bai bao: The Graph Neural Network Model
+Ma tap chi: TC14
+So xuat ban: 1
+Tap xuat ban: 20
+Nam xuat ban: 2009
+Tac gia: TG85 (Tac gia chinh), TG86 (Tac gia lien he), TG87 (Dong tac gia)
+---
+Ma bai bao: BB040
+Ten bai bao: A Survey on Deep Learning in Medical Image Analysis
+Ma tap chi: TC15
+So xuat ban: 1
+Tap xuat ban: 42
+Nam xuat ban: 2017
+Tac gia: TG88 (Tac gia chinh), TG89 (Tac gia lien he), TG90 (Dong tac gia)
+---
+Ma bai bao: BB041
+Ten bai bao: UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation
+Ma tap chi: TC16
+So xuat ban: 6
+Tap xuat ban: 39
+Nam xuat ban: 2020
+Tac gia: TG91 (Tac gia chinh), TG92 (Tac gia lien he), TG93 (Dong tac gia)
+---
+====

@@ -1,40 +1,237 @@
-BB055|Time, Clocks, and the Ordering of Events in a Distributed System|TC03|Communications of the ACM|ISI-Q1|ACM|7|21|1978
-TG131|Leslie Lamport|Massachusetts Computer Associates|lamport@microsoft.com|TS|Tac gia chinh
-----------------------------------------------------------------------
-BB056|The Part-Time Parliament|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|16|1998
-TG131|Leslie Lamport|Digital Equipment Corporation|lamport@microsoft.com|TS|Tac gia chinh
-----------------------------------------------------------------------
-BB057|MapReduce: Simplified Data Processing on Large Clusters|TC03|Communications of the ACM|ISI-Q1|ACM|1|51|2008
-TG132|Jeffrey Dean|Google Inc|jeff@google.com|TS|Tac gia chinh
-TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com|TS|Tac gia lien he
-----------------------------------------------------------------------
-BB058|Bigtable: A Distributed Storage System for Structured Data|TC22|ACM Transactions on Computer Systems|ISI-Q1|ACM|2|26|2008
-TG134|Fay Chang|Google Inc|fay@google.com|TS|Tac gia chinh
-TG132|Jeffrey Dean|Google Inc|jeff@google.com|TS|Tac gia lien he
-TG133|Sanjay Ghemawat|Google Inc|sanjay@google.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB059|What Will 5G Be?|TC23|IEEE Journal on Selected Areas in Communications|ISI-Q1|IEEE|6|32|2014
-TG135|Jeffrey G. Andrews|University of Texas at Austin|jandrews@ece.utexas.edu|TS|Tac gia chinh
-TG136|Stefano Buzzi|University of Cassino|buzzi@unicas.it|TS|Tac gia lien he
-TG137|Vincent Lau|Hong Kong University of Science and Technology|eeknlau@ust.hk|TS|Dong tac gia
-----------------------------------------------------------------------
-BB060|Representation Learning: A Review and New Perspectives|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|8|35|2013
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia chinh
-TG138|Aaron Courville|Universite de Montreal|aaron.courville@umontreal.ca|TS|Tac gia lien he
-TG71|Pascal Vincent|Universite de Montreal|vincentp@iro.umontreal.ca|TS|Dong tac gia
-----------------------------------------------------------------------
-BB001|Deep learning|TC01|Nature|ISI-Q1|Nature Portfolio|7553|521|2015
-TG01|Yann LeCun|New York University|yann@cs.nyu.edu|GS.TS|Tac gia chinh
-TG02|Yoshua Bengio|Universite de Montreal|yoshua.bengio@umontreal.ca|GS.TS|Tac gia lien he
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB002|Mastering the game of Go with deep neural networks and tree search|TC01|Nature|ISI-Q1|Nature Portfolio|7587|529|2016
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
-TG05|Aja Huang|Google DeepMind|ajahuang@google.com|TS|Tac gia lien he
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB003|Mastering the game of Go without human knowledge|TC01|Nature|ISI-Q1|Nature Portfolio|7676|550|2017
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
-TG07|Julian Schrittwieser|Google DeepMind|julians@google.com|TS|Tac gia lien he
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
+#TACGIA
+Ma tac gia: TG01
+Ho ten: Yann LeCun
+Hoc vi: GS.TS
+Linh vuc: Deep Learning
+Don vi: New York University
+Email: yann@cs.nyu.edu
+SDT: 0912345601
+Dia chi: New York, USA
+---
+Ma tac gia: TG02
+Ho ten: Yoshua Bengio
+Hoc vi: GS.TS
+Linh vuc: Machine Learning
+Don vi: Universite de Montreal
+SDT: 0987654321
+Dia chi: Montreal, Canada
+---
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG04
+Ho ten: David Silver
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: davidsilver@google.com
+SDT: 0911223304
+---
+Ma tac gia: TG05
+Ho ten: Aja Huang
+Hoc vi: TS
+Linh vuc: Search & Games
+Don vi: Google DeepMind
+SDT: 0911223305
+---
+Ma tac gia: TG06
+Ho ten: Demis Hassabis
+Hoc vi: GS.TS
+Linh vuc: Artificial Intelligence
+Don vi: Google DeepMind
+Email: demis@google.com
+Dia chi: London, UK
+---
+Ma tac gia: TG07
+Ho ten: Julian Schrittwieser
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: julians@google.com
+---
+Ma tac gia: TG71
+Ho ten: Pascal Vincent
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: vincentp@iro.umontreal.ca
+---
+Ma tac gia: TG131
+Ho ten: Leslie Lamport
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Massachusetts Computer Associates
+Email: lamport@microsoft.com
+---
+Ma tac gia: TG132
+Ho ten: Jeffrey Dean
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: jeff@google.com
+---
+Ma tac gia: TG133
+Ho ten: Sanjay Ghemawat
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: sanjay@google.com
+---
+Ma tac gia: TG134
+Ho ten: Fay Chang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: fay@google.com
+---
+Ma tac gia: TG135
+Ho ten: Jeffrey G. Andrews
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Texas at Austin
+Email: jandrews@ece.utexas.edu
+---
+Ma tac gia: TG136
+Ho ten: Stefano Buzzi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cassino
+Email: buzzi@unicas.it
+---
+Ma tac gia: TG137
+Ho ten: Vincent Lau
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: eeknlau@ust.hk
+---
+Ma tac gia: TG138
+Ho ten: Aaron Courville
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: aaron.courville@umontreal.ca
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC02
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Pattern Analysis and Machine Intelligence
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 20.8
+---
+Ma tap chi: TC03
+Phan loai: QUOCTE
+Ten tap chi: Communications of the ACM
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 11.1
+---
+Ma tap chi: TC22
+Phan loai: QUOCTE
+Ten tap chi: ACM Transactions on Computer Systems
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC23
+Phan loai: QUOCTE
+Ten tap chi: IEEE Journal on Selected Areas in Communications
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB055
+Ten bai bao: Time, Clocks, and the Ordering of Events in a Distributed System
+Ma tap chi: TC03
+So xuat ban: 7
+Tap xuat ban: 21
+Nam xuat ban: 1978
+Tac gia: TG131 (Tac gia chinh)
+---
+Ma bai bao: BB056
+Ten bai bao: The Part-Time Parliament
+Ma tap chi: TC22
+So xuat ban: 2
+Tap xuat ban: 16
+Nam xuat ban: 1998
+Tac gia: TG131 (Tac gia chinh)
+---
+Ma bai bao: BB057
+Ten bai bao: MapReduce: Simplified Data Processing on Large Clusters
+Ma tap chi: TC03
+So xuat ban: 1
+Tap xuat ban: 51
+Nam xuat ban: 2008
+Tac gia: TG132 (Tac gia chinh), TG133 (Tac gia lien he)
+---
+Ma bai bao: BB058
+Ten bai bao: Bigtable: A Distributed Storage System for Structured Data
+Ma tap chi: TC22
+So xuat ban: 2
+Tap xuat ban: 26
+Nam xuat ban: 2008
+Tac gia: TG134 (Tac gia chinh), TG132 (Tac gia lien he), TG133 (Dong tac gia)
+---
+Ma bai bao: BB059
+Ten bai bao: What Will 5G Be?
+Ma tap chi: TC23
+So xuat ban: 6
+Tap xuat ban: 32
+Nam xuat ban: 2014
+Tac gia: TG135 (Tac gia chinh), TG136 (Tac gia lien he), TG137 (Dong tac gia)
+---
+Ma bai bao: BB060
+Ten bai bao: Representation Learning: A Review and New Perspectives
+Ma tap chi: TC02
+So xuat ban: 8
+Tap xuat ban: 35
+Nam xuat ban: 2013
+Tac gia: TG02 (Tac gia chinh), TG138 (Tac gia lien he), TG71 (Dong tac gia)
+---
+Ma bai bao: BB001
+Ten bai bao: Deep learning
+Ma tap chi: TC01
+So xuat ban: 7553
+Tap xuat ban: 521
+Nam xuat ban: 2015
+Tac gia: TG01 (Tac gia chinh), TG02 (Tac gia lien he), TG03 (Dong tac gia)
+---
+Ma bai bao: BB002
+Ten bai bao: Mastering the game of Go with deep neural networks and tree search
+Ma tap chi: TC01
+So xuat ban: 7587
+Tap xuat ban: 529
+Nam xuat ban: 2016
+Tac gia: TG04 (Tac gia chinh), TG05 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB003
+Ten bai bao: Mastering the game of Go without human knowledge
+Ma tap chi: TC01
+So xuat ban: 7676
+Tap xuat ban: 550
+Nam xuat ban: 2017
+Tac gia: TG04 (Tac gia chinh), TG07 (Tac gia lien he), TG06 (Dong tac gia)
+---
+====

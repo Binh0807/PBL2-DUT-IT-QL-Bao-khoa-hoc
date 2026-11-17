@@ -95,20 +95,6 @@ String String::toLower() const
     return res;
 }
 
-static bool laKhoangTrang(char c)
-{
-    return c == ' ' || c == '\t' || c == '\r' || c == '\n';
-}
-
-String String::trim() const
-{
-    int start = 0;
-    while (start < length && laKhoangTrang(data[start])) start++;
-    int end = length;
-    while (end > start && laKhoangTrang(data[end - 1])) end--;
-    return substr(start, end - start);
-}
-
 bool String::equalsIgnoreCase(const String& other) const
 {
     return toLower() == other.toLower();
@@ -220,4 +206,14 @@ ostream& operator<<(ostream& out, const String& s)
 {
     out << s.data;
     return out;
+}
+
+
+String String::trim() const
+{
+    int a = 0;
+    int b = length;
+    while (a < b && (data[a] == ' ' || data[a] == '\t' || data[a] == '\r' || data[a] == '\n')) a++;
+    while (b > a && (data[b - 1] == ' ' || data[b - 1] == '\t' || data[b - 1] == '\r' || data[b - 1] == '\n')) b--;
+    return substr(a, b - a);
 }

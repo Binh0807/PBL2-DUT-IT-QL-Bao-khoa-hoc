@@ -1,0 +1,55 @@
+================================================================================
+                    BAO CAO THONG KE DANH MUC TAP CHI
+================================================================================
+Tong so tap chi trong he thong: 10
+
+1. [TC01] Nature (QUOCTE)
+   Nha xuat ban : Nature Portfolio
+   Thong tin    : Chi muc: ISI | Q1 | IF: 64.8
+   So bai bao   : 4 | Danh sach Ma BB: BB001, BB002, BB003, BB004
+--------------------------------------------------------------------------------
+2. [TC02] IEEE Transactions on Pattern Analysis and Machine Intelligence (QUOCTE)
+   Nha xuat ban : IEEE
+   Thong tin    : Chi muc: ISI | Q1 | IF: 20.8
+   So bai bao   : 6 | Danh sach Ma BB: BB005, BB006, BB007, BB008, BB009, BB010
+--------------------------------------------------------------------------------
+3. [TC03] Communications of the ACM (QUOCTE)
+   Nha xuat ban : ACM
+   Thong tin    : Chi muc: ISI | Q1 | IF: 11.1
+   So bai bao   : 2 | Danh sach Ma BB: BB011, BB012
+--------------------------------------------------------------------------------
+4. [TC04] Journal of Machine Learning Research (QUOCTE)
+   Nha xuat ban : JMLR
+   Thong tin    : Chi muc: ISI | Q1 | IF: 6.0
+   So bai bao   : 4 | Danh sach Ma BB: BB013, BB014, BB015, BB016
+--------------------------------------------------------------------------------
+5. [TC05] Neural Computation (QUOCTE)
+   Nha xuat ban : MIT Press
+   Thong tin    : Chi muc: ISI | Q2 | IF: 2.7
+   So bai bao   : 1 | Danh sach Ma BB: BB017
+--------------------------------------------------------------------------------
+6. [TC06] Machine Learning (QUOCTE)
+   Nha xuat ban : Springer
+   Thong tin    : Chi muc: SCIE | Q2 | IF: 5.7
+   So bai bao   : 2 | Danh sach Ma BB: BB018, BB019
+--------------------------------------------------------------------------------
+7. [TC07] Proceedings of the IEEE (QUOCTE)
+   Nha xuat ban : IEEE
+   Thong tin    : Chi muc: ISI | Q1 | IF: 23.2
+   So bai bao   : 1 | Danh sach Ma BB: BB020
+--------------------------------------------------------------------------------
+8. [TC24] Tap chi Khoa hoc va Cong nghe Viet Nam (TRONGNUOC)
+   Nha xuat ban : Bo KH&CN
+   Thong tin    : ISSN: 1859-4794 | HDGS: 1.0
+   So bai bao   : 1 | Danh sach Ma BB: BB061
+--------------------------------------------------------------------------------
+9. [TC25] Tap chi Tin hoc va Dieu khien hoc (TRONGNUOC)
+   Nha xuat ban : Vien Han lam KH&CN VN
+   Thong tin    : ISSN: 1813-9663 | HDGS: 1.0
+   So bai bao   : 1 | Danh sach Ma BB: BB062
+--------------------------------------------------------------------------------
+10. [TC26] Tap chi Khoa hoc Dai hoc Da Nang (TRONGNUOC)
+   Nha xuat ban : Dai hoc Da Nang
+   Thong tin    : ISSN: 1859-1531 | HDGS: 0.75
+   So bai bao   : 1 | Danh sach Ma BB: BB063
+--------------------------------------------------------------------------------

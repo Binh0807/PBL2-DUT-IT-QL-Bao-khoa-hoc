@@ -4,8 +4,8 @@
 class DinhDang
 {
     public:
-        static const int RONG_KHUNG = 69;
-        static const int RONG_COT = 33;
+        static const int RONG_KHUNG = 77;
+        static const int RONG_COT = 37;
 
         static String canTrai(const String& s, int w);
         static String canPhai(int giaTri, int w);
