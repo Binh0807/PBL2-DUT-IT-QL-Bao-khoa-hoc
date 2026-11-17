@@ -50,6 +50,9 @@ class TacGia : public Nguoi
         void setLinhVuc(String linhVuc);
 
         void nhapThongTinVoiMa(const String& maTacGia);
+        String danhSachTruongThieu() const;
+        bool coThieuThongTin() const;
+        void canhBaoThieuThongTin() const;
 
         void Nhapthongtin() override;
         void Xuatthongtin() const override;

@@ -36,6 +36,8 @@ class String
         String operator+(const char* s) const;
 
         String toLower() const;
+        String toUpper() const;
+        bool laToanSo() const;
         bool equalsIgnoreCase(const String& other) const;
         bool containsIgnoreCase(const String& key) const;
         bool hasChar(char c) const;

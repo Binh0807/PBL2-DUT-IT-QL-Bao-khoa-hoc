@@ -10,11 +10,6 @@ int TapChi::size = 0;
 
 static const int DO_RONG[6] = { 3, 5, 9, 33, 18, 30 };
 
-static void kiemTraKhongRong(const String& giaTri, const char* tenTruong)
-{
-    if (giaTri.empty()) throw LoiNgoaiLe(String(tenTruong) + " khong duoc de trong");
-}
-
 TapChi::TapChi() : ThucThe(), TenTapChi(""), NXB(""), next(nullptr) {}
 
 TapChi::TapChi(String maTapChi, String tenTapChi, String nxb) : ThucThe(), next(nullptr)
@@ -45,21 +40,26 @@ TapChi* TapChi::getNext() const { return next; }
 
 void TapChi::setMaTapChi(String maTapChi)
 {
-    kiemTraKhongRong(maTapChi, "Ma tap chi");
+    if (maTapChi.empty()) throw LoiNgoaiLe("Ma tap chi khong duoc de trong");
     if (maTapChi.hasChar(' ')) throw LoiNgoaiLe("Ma tap chi khong duoc chua khoang trang");
     MaDinhDanh = maTapChi;
 }
 
-void TapChi::setTenTapChi(String tenTapChi)
+void TapChi::setTenTapChi(String tenTapChi) { TenTapChi = tenTapChi; }
+void TapChi::setNXB(String nxb) { NXB = nxb; }
+
+bool TapChi::coThieuThongTin() const
 {
-    kiemTraKhongRong(tenTapChi, "Ten tap chi");
-    TenTapChi = tenTapChi;
+    return !danhSachTruongThieu().empty();
 }
 
-void TapChi::setNXB(String nxb)
+void TapChi::canhBaoThieuThongTin() const
 {
-    kiemTraKhongRong(nxb, "Nha xuat ban");
-    NXB = nxb;
+    String thieu = danhSachTruongThieu();
+    if (!thieu.empty()) {
+        DinhDang::inCanhBao(String("Tap chi '") + MaDinhDanh + "' con thieu thong tin: " +
+                            thieu + ". Ban co the bo sung day du khi can!");
+    }
 }
 
 void TapChi::nhapThongTinChung(const String& maSanCo)
@@ -68,57 +68,64 @@ void TapChi::nhapThongTinChung(const String& maSanCo)
         setMaTapChi(maSanCo);
     } else {
         while (true) {
-            String ma = NhapLieu::docDong("Nhap ma tap chi (VD: TC01, nhap 0 de thoat): ", false, true).trim();
+            String ma = NhapLieu::docMa("Nhap ma tap chi (chi nhap so hoac ma, VD: 01 -> TC01, nhap 0 de thoat): ", "TC", true);
             setMaTapChi(ma);
-            if (!timID(ma)) break;
-            cout << "Canh bao: Ma tap chi '" << ma << "' da ton tai trong danh sach!\n"
-                 << "-> Ban muon: 1. Ghi de tap chi cu   2. Nhap lai ma tap chi   0. Thoat\n";
+            TapChi* cu = timID(ma);
+            if (!cu) break;
+            DinhDang::inCanhBao(String("Ma tap chi '") + ma + "' da ton tai trong danh sach:");
+            cu->Xuatthongtin();
+            cout << "-> Ban muon: 1. Ghi de tap chi cu   2. Nhap lai ma tap chi   0. Thoat\n";
             int chon = NhapLieu::docSo("   Chon (0..2): ", 0, 2);
             if (chon == 0) throw LoiNgoaiLe::taoHuy();
             if (chon == 1) {
-                cout << "-> Se ghi de len tap chi '" << ma << "' sau khi nhap xong va xac nhan.\n";
+                DinhDang::inThongTin(String("-> Se ghi de len tap chi '") + ma + "' sau khi nhap xong.");
                 break;
             }
         }
     }
-    setTenTapChi(NhapLieu::docDong("Nhap ten tap chi (nhap 0 de thoat): ", false, true).trim());
-    setNXB(NhapLieu::docDong("Nhap nha xuat ban (nhap 0 de thoat): ", false, true).trim());
+    setTenTapChi(NhapLieu::docDong("Nhap ten tap chi (Enter de bo qua, nhap 0 de thoat): ", true, true).trim());
+    setNXB(NhapLieu::docDong("Nhap nha xuat ban (Enter de bo qua, nhap 0 de thoat): ", true, true).trim());
 }
 
 void TapChi::suaThongTinChung()
 {
     int c = NhapLieu::docSo("Chon (1: Ten tap chi, 2: Nha xuat ban, 0: Huy): ", 0, 2);
     if (c == 1) {
-        String v = NhapLieu::docDong("Ten tap chi moi (nhap 0 de huy): ", false, true).trim();
+        cout << DinhDang::MAU_CYAN << "Ten tap chi hien tai: " << DinhDang::MAU_RESET
+             << (TenTapChi.empty() ? String("(chua cap nhat)") : TenTapChi) << "\n";
+        String v = NhapLieu::docDong("Ten tap chi moi (Enter de xoa, nhap 0 de huy): ", true, true).trim();
         if (NhapLieu::xacNhan("Xac nhan doi ten tap chi?")) setTenTapChi(v);
     } else if (c == 2) {
-        String v = NhapLieu::docDong("Nha xuat ban moi (nhap 0 de huy): ", false, true).trim();
+        cout << DinhDang::MAU_CYAN << "Nha xuat ban hien tai: " << DinhDang::MAU_RESET
+             << (NXB.empty() ? String("(chua cap nhat)") : NXB) << "\n";
+        String v = NhapLieu::docDong("Nha xuat ban moi (Enter de xoa, nhap 0 de huy): ", true, true).trim();
         if (NhapLieu::xacNhan("Xac nhan doi nha xuat ban?")) setNXB(v);
     }
 }
 
 void TapChi::xuatChiTietKemBaiBao() const
 {
-    cout << "======================================================================\n";
+    cout << DinhDang::MAU_CYAN << "======================================================================\n" << DinhDang::MAU_RESET;
     Xuatthongtin();
     int soBB = BaiBaoKH::demBaiBaoCuaTapChi(MaDinhDanh);
-    cout << "--- CAC BAI BAO DA DANG TREN TAP CHI (" << soBB << " bai bao) ---\n";
+    cout << DinhDang::MAU_VANG << "--- CAC BAI BAO DA DANG TREN TAP CHI (" << soBB << " bai bao) ---" << DinhDang::MAU_RESET << "\n";
     if (soBB == 0) {
         cout << "  (Chua co bai bao nao tren tap chi nay trong he thong)\n";
     } else {
         BaiBaoKH::inDanhSachBaiBaoCuaTapChi(MaDinhDanh);
     }
-    cout << "======================================================================\n";
+    cout << DinhDang::MAU_CYAN << "======================================================================\n" << DinhDang::MAU_RESET;
 }
 
 void TapChi::xuatDong(int stt) const
 {
-    cout << "| " << DinhDang::canTrai(String::fromInt(stt), DO_RONG[0])
-         << " | " << DinhDang::canTrai(MaDinhDanh, DO_RONG[1])
-         << " | " << DinhDang::canTrai(getPhanLoai(), DO_RONG[2])
-         << " | " << DinhDang::canTrai(TenTapChi, DO_RONG[3])
-         << " | " << DinhDang::canTrai(NXB, DO_RONG[4])
-         << " | " << DinhDang::canTrai(getThongTinXepHang(), DO_RONG[5]) << " |\n";
+    cout << DinhDang::MAU_CYAN << "| " << DinhDang::MAU_RESET << DinhDang::canTrai(String::fromInt(stt), DO_RONG[0])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_XANH_LA << DinhDang::canTrai(MaDinhDanh, DO_RONG[1])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_VANG << DinhDang::canTrai(getPhanLoai(), DO_RONG[2])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(TenTapChi.empty() ? String("-") : TenTapChi, DO_RONG[3])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(NXB.empty() ? String("-") : NXB, DO_RONG[4])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(getThongTinXepHang(), DO_RONG[5])
+         << DinhDang::MAU_CYAN << " |" << DinhDang::MAU_RESET << "\n";
 }
 
 TapChi* TapChi::taoTapChiTuBanPhim(const String& maSanCo)
@@ -126,22 +133,24 @@ TapChi* TapChi::taoTapChiTuBanPhim(const String& maSanCo)
     String ma = maSanCo;
     if (ma.empty()) {
         while (true) {
-            ma = NhapLieu::docDong("Nhap ma tap chi (VD: TC01, nhap 0 de thoat): ", false, true).trim();
+            ma = NhapLieu::docMa("Nhap ma tap chi (chi nhap so hoac ma, VD: 01 -> TC01, nhap 0 de thoat): ", "TC", true);
             if (ma.hasChar(' ')) {
                 NhapLieu::hoiNhapLaiHayThoat("Ma tap chi khong duoc chua khoang trang");
                 continue;
             }
-            if (!timID(ma)) break;
-            cout << "Canh bao: Ma tap chi '" << ma << "' da ton tai!\n"
-                 << "-> Ban muon: 1. Ghi de tap chi cu   2. Nhap lai ma   0. Thoat\n";
+            TapChi* cu = timID(ma);
+            if (!cu) break;
+            DinhDang::inCanhBao(String("Ma tap chi '") + ma + "' da ton tai trong he thong:");
+            cu->Xuatthongtin();
+            cout << "-> Ban muon: 1. Ghi de tap chi cu   2. Nhap lai ma   0. Thoat\n";
             int chon = NhapLieu::docSo("   Chon (0..2): ", 0, 2);
             if (chon == 0) throw LoiNgoaiLe::taoHuy();
             if (chon == 1) break;
         }
     }
-    cout << "-> Chon loai hinh tap chi:\n"
+    cout << DinhDang::MAU_CYAN << "-> Chon loai hinh tap chi:\n" << DinhDang::MAU_RESET
          << "   1. Tap chi Quoc te (ISI / SCIE / Scopus, Quartile, Impact Factor)\n"
-         << "   2. Tap chi Trong nuoc (ISSN, Diem HDGSNN, Nganh xet duyet)\n";
+         << "   2. Tap chi Trong nuoc (Nganh xet duyet)\n";
     int loai = NhapLieu::docSo("   Chon (0 de thoat, 1..2): ", 0, 2);
     if (loai == 0) throw LoiNgoaiLe::taoHuy();
 
@@ -150,6 +159,7 @@ TapChi* TapChi::taoTapChiTuBanPhim(const String& maSanCo)
         try {
             tc->nhapThongTinChung(ma);
             tc->nhapDacThu();
+            tc->canhBaoThieuThongTin();
             return tc;
         } catch (...) {
             delete tc;
@@ -160,6 +170,7 @@ TapChi* TapChi::taoTapChiTuBanPhim(const String& maSanCo)
         try {
             tc->nhapThongTinChung(ma);
             tc->nhapDacThu();
+            tc->canhBaoThieuThongTin();
             return tc;
         } catch (...) {
             delete tc;
@@ -258,6 +269,12 @@ void TapChi::ghiDeHoacThem(const TapChi& tc)
 void TapChi::goBo(TapChi* target)
 {
     if (!target) throw LoiNgoaiLe("Khong tim thay tap chi can xoa");
+    int soBB = BaiBaoKH::demBaiBaoCuaTapChi(target->MaDinhDanh);
+    if (soBB > 0) {
+        throw LoiNgoaiLe(String("Khong the xoa tap chi '") + target->MaDinhDanh +
+                         "' vi dang co " + String::fromInt(soBB) + " bai bao tham chieu: " +
+                         BaiBaoKH::danhSachMaBaiBaoCuaTapChi(target->MaDinhDanh));
+    }
     if (target == head) {
         head = head->next;
         if (!head) tail = nullptr;
@@ -326,42 +343,27 @@ void TapChi::editID(const String& maTapChi)
 
 void TapChi::inTomTatMa()
 {
-    if (!head) {
-        cout << "(Danh sach TapChi hien dang rong)\n";
-        return;
-    }
-    cout << "Danh sach ma Tap chi hien co (" << size << "): ";
-    int dem = 0;
-    for (TapChi* p = head; p; p = p->next) {
-        if (dem > 0) cout << ", ";
-        cout << p->getMaTapChi();
-        dem++;
-        if (dem >= 12 && p->next) {
-            cout << ", ...";
-            break;
-        }
-    }
-    cout << "\n";
+    print();
 }
 
 void TapChi::printHeader()
 {
     String line = DinhDang::duongKe(DO_RONG, 6);
-    cout << line
-         << "| " << DinhDang::canTrai("STT", DO_RONG[0])
-         << " | " << DinhDang::canTrai("Ma TC", DO_RONG[1])
-         << " | " << DinhDang::canTrai("Phan loai", DO_RONG[2])
-         << " | " << DinhDang::canTrai("Ten tap chi", DO_RONG[3])
-         << " | " << DinhDang::canTrai("Nha xuat ban", DO_RONG[4])
-         << " | " << DinhDang::canTrai("Thong tin dac thu (QT / TN)", DO_RONG[5]) << " |\n"
-         << line;
+    cout << DinhDang::MAU_CYAN << line
+         << "| " << DinhDang::MAU_VANG << DinhDang::canTrai("STT", DO_RONG[0]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Ma TC", DO_RONG[1]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Phan loai", DO_RONG[2]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Ten tap chi", DO_RONG[3]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Nha xuat ban", DO_RONG[4]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Thong tin dac thu (QT / TN)", DO_RONG[5]) << DinhDang::MAU_CYAN << " |\n"
+         << line << DinhDang::MAU_RESET;
 }
 
-void TapChi::printFooter() { cout << DinhDang::duongKe(DO_RONG, 6); }
+void TapChi::printFooter() { cout << DinhDang::MAU_CYAN << DinhDang::duongKe(DO_RONG, 6) << DinhDang::MAU_RESET; }
 
 void TapChi::print()
 {
-    if (!head) { cout << "Danh sach tap chi rong!\n"; return; }
+    if (!head) { DinhDang::inCanhBao("Danh sach tap chi hien dang rong!"); return; }
     printHeader();
     int stt = 0;
     for (TapChi* p = head; p; p = p->next) p->xuatDong(++stt);

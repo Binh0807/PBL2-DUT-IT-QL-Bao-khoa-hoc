@@ -1,0 +1,17 @@
+#TAPCHI
+Ma tap chi: TC09
+Phan loai: QUOCTE
+Ten tap chi: Journal of Machine Learning Research
+Nha xuat ban: Microtome Publishing
+Chi muc: SCOPUS
+Quartile: Q1
+Impact Factor: 6.2
+---
+Ma tap chi: TC28
+Phan loai: TRONGNUOC
+Ten tap chi: Tap chi Nghien cuu Khoa hoc va Cong nghe Quan su
+Nha xuat ban: Vien KH-CN Quan su
+ISSN: 1859-1043
+Diem HDGS: 1.0
+Nganh: Dien tu - Cong nghe thong tin
+====

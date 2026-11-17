@@ -420,24 +420,18 @@ Ma tap chi: TC24
 Phan loai: TRONGNUOC
 Ten tap chi: Tap chi Khoa hoc va Cong nghe Viet Nam
 Nha xuat ban: Bo KH&CN
-ISSN: 1859-4794
-Diem HDGS: 1.0
 Nganh: Cong nghe thong tin
 ---
 Ma tap chi: TC25
 Phan loai: TRONGNUOC
 Ten tap chi: Tap chi Tin hoc va Dieu khien hoc
 Nha xuat ban: Vien Han lam KH&CN VN
-ISSN: 1813-9663
-Diem HDGS: 1.0
 Nganh: Khoa hoc may tinh
 ---
 Ma tap chi: TC26
 Phan loai: TRONGNUOC
 Ten tap chi: Tap chi Khoa hoc Dai hoc Da Nang
 Nha xuat ban: Dai hoc Da Nang
-ISSN: 1859-1531
-Diem HDGS: 0.75
 Nganh: Ky thuat may tinh
 ---
 ====

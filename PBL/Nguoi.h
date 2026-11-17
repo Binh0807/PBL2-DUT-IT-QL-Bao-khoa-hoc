@@ -56,7 +56,8 @@ class Nguoi : public ThucThe
         void setDiaChi(String diaChi);
         void setNextNguoi(Nguoi* n);
 
-        // Nem ngoai le neu khong con kenh lien he nao
+        // Kiem tra kenh lien he (cho phep de trong theo quy tac chi bat buoc MaDinhDanh)
+        bool coLienHe() const;
         void kiemTraLienHe() const;
 
         void Nhapthongtin() override;

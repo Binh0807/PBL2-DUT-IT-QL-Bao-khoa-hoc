@@ -44,25 +44,42 @@ String TacGia::getLinhVuc() const { return LinhVuc; }
 String TacGia::getLienHeTomTat() const { return getLienHe(); }
 TacGia* TacGia::getNext() const { return static_cast<TacGia*>(getNextNguoi()); }
 
-void TacGia::setHocVi(String hocVi)
+void TacGia::setHocVi(String hocVi) { HocVi = hocVi; }
+void TacGia::setLinhVuc(String linhVuc) { LinhVuc = linhVuc; }
+
+String TacGia::danhSachTruongThieu() const
 {
-    if (hocVi.empty()) throw LoiNgoaiLe("Hoc vi cua tac gia khong duoc de trong");
-    HocVi = hocVi;
+    String thieu = "";
+    if (HoTen.empty()) thieu = thieu + (thieu.empty() ? "" : ", ") + "Ho ten";
+    if (HocVi.empty()) thieu = thieu + (thieu.empty() ? "" : ", ") + "Hoc vi";
+    if (LinhVuc.empty()) thieu = thieu + (thieu.empty() ? "" : ", ") + "Linh vuc";
+    if (!coDonVi()) thieu = thieu + (thieu.empty() ? "" : ", ") + "Don vi";
+    if (!coLienHe()) thieu = thieu + (thieu.empty() ? "" : ", ") + "Lien he (Email/SDT/Dia chi)";
+    return thieu;
 }
 
-void TacGia::setLinhVuc(String linhVuc)
+bool TacGia::coThieuThongTin() const
 {
-    if (linhVuc.empty()) throw LoiNgoaiLe("Linh vuc nghien cuu khong duoc de trong");
-    LinhVuc = linhVuc;
+    return !danhSachTruongThieu().empty();
+}
+
+void TacGia::canhBaoThieuThongTin() const
+{
+    String thieu = danhSachTruongThieu();
+    if (!thieu.empty()) {
+        DinhDang::inCanhBao(String("Tac gia '") + MaDinhDanh + "' con thieu thong tin: " +
+                            thieu + ". Ban co the bo sung day du khi can!");
+    }
 }
 
 void TacGia::nhapChiTiet()
 {
-    setTen(NhapLieu::docDong("Nhap ho ten tac gia (nhap 0 de thoat): ", false, true).trim());
-    setHocVi(NhapLieu::docDong("Nhap hoc vi (VD: GS.TS, PGS.TS, TS, ThS, CN - nhap 0 de thoat): ", false, true).trim());
-    setLinhVuc(NhapLieu::docDong("Nhap linh vuc nghien cuu (nhap 0 de thoat): ", false, true).trim());
+    setTen(NhapLieu::docDong("Nhap ho ten tac gia (Enter de bo qua, nhap 0 de thoat): ", true, true).trim());
+    setHocVi(NhapLieu::docDong("Nhap hoc vi (VD: GS.TS, TS - Enter de bo qua, nhap 0 de thoat): ", true, true).trim());
+    setLinhVuc(NhapLieu::docDong("Nhap linh vuc nghien cuu (Enter de bo qua, nhap 0 de thoat): ", true, true).trim());
     setDonVi(NhapLieu::docDong("Nhap don vi cong tac (Enter de bo qua, nhap 0 de thoat): ", true, true).trim());
     nhapLienHe();
+    canhBaoThieuThongTin();
 }
 
 void TacGia::nhapThongTinVoiMa(const String& maTacGia)
@@ -74,15 +91,17 @@ void TacGia::nhapThongTinVoiMa(const String& maTacGia)
 void TacGia::Nhapthongtin()
 {
     while (true) {
-        String ma = NhapLieu::docDong("Nhap ma tac gia (VD: TG01, nhap 0 de thoat): ", false, true).trim();
+        String ma = NhapLieu::docMa("Nhap ma tac gia (chi nhap so hoac ma, VD: 01 -> TG01, nhap 0 de thoat): ", "TG", true);
         setMa(ma);
-        if (!timID(ma)) break;
-        cout << "Canh bao: Ma tac gia '" << ma << "' da ton tai trong danh sach!\n"
-             << "-> Ban muon: 1. Ghi de tac gia cu   2. Nhap lai ma tac gia   0. Thoat\n";
+        TacGia* cu = timID(ma);
+        if (!cu) break;
+        DinhDang::inCanhBao(String("Ma tac gia '") + ma + "' da ton tai trong he thong:");
+        cu->Xuatthongtin();
+        cout << "-> Ban muon: 1. Ghi de tac gia cu   2. Nhap lai ma tac gia   0. Thoat\n";
         int chon = NhapLieu::docSo("   Chon (0..2): ", 0, 2);
         if (chon == 0) throw LoiNgoaiLe::taoHuy();
         if (chon == 1) {
-            cout << "-> Se ghi de len tac gia '" << ma << "' sau khi nhap xong va xac nhan.\n";
+            DinhDang::inThongTin(String("-> Se ghi de len tac gia '") + ma + "' sau khi nhap xong.");
             break;
         }
     }
@@ -91,10 +110,10 @@ void TacGia::Nhapthongtin()
 
 void TacGia::Xuatthongtin() const
 {
-    cout << "Ma tac gia   : " << MaDinhDanh << "\n"
-         << "Ho ten       : " << HoTen << "\n"
-         << "Hoc vi       : " << HocVi << "\n"
-         << "Linh vuc     : " << LinhVuc << "\n"
+    cout << "Ma tac gia   : " << DinhDang::MAU_CYAN << MaDinhDanh << DinhDang::MAU_RESET << "\n"
+         << "Ho ten       : " << (HoTen.empty() ? String("(chua cap nhat)") : HoTen) << "\n"
+         << "Hoc vi       : " << (HocVi.empty() ? String("(chua cap nhat)") : HocVi) << "\n"
+         << "Linh vuc     : " << (LinhVuc.empty() ? String("(chua cap nhat)") : LinhVuc) << "\n"
          << "Don vi       : " << (coDonVi() ? DonVi : String("(chua cap nhat)")) << "\n"
          << "Email        : " << (coEmail() ? Email : String("(chua cap nhat)")) << "\n"
          << "So dien thoai: " << (coSDT() ? SoDienThoai : String("(chua cap nhat)")) << "\n"
@@ -103,22 +122,25 @@ void TacGia::Xuatthongtin() const
 
 void TacGia::xuatChiTietKemBaiBao() const
 {
-    cout << "======================================================================\n";
+    cout << DinhDang::MAU_CYAN << "======================================================================\n" << DinhDang::MAU_RESET;
     Xuatthongtin();
     int soBB = BaiBaoKH::demBaiBaoCuaTacGia(MaDinhDanh);
-    cout << "--- CAC BAI BAO DA GOP MAT (" << soBB << " bai bao) ---\n";
+    cout << DinhDang::MAU_VANG << "--- CAC BAI BAO DA GOP MAT (" << soBB << " bai bao) ---" << DinhDang::MAU_RESET << "\n";
     if (soBB == 0) {
         cout << "  (Chua tham gia bai bao nao trong he thong)\n";
     } else {
         BaiBaoKH::inDanhSachBaiBaoCuaTacGia(MaDinhDanh);
     }
-    cout << "======================================================================\n";
+    cout << DinhDang::MAU_CYAN << "======================================================================\n" << DinhDang::MAU_RESET;
 }
 
 void TacGia::Suathongtin()
 {
     int c = -1;
     do {
+        DinhDang::inThongTin("\n--- THONG TIN TAC GIA HIEN TAI ---");
+        Xuatthongtin();
+        canhBaoThieuThongTin();
         DinhDang::inTieuDeMenu(String("SUA THONG TIN TAC GIA: ") + getMa());
         DinhDang::inDong2Cot(" 1. Sua ho ten", " 5. Sua email");
         DinhDang::inDong2Cot(" 2. Sua hoc vi", " 6. Sua so dien thoai");
@@ -129,17 +151,28 @@ void TacGia::Suathongtin()
         if (c == 0) break;
         try {
             if (c == 2) {
-                String v = NhapLieu::docDong("Hoc vi moi (nhap 0 de huy): ", false, true).trim();
-                if (NhapLieu::xacNhan("Xac nhan doi hoc vi?")) setHocVi(v);
+                cout << DinhDang::MAU_CYAN << "Hoc vi hien tai: " << DinhDang::MAU_RESET
+                     << (HocVi.empty() ? String("(chua cap nhat)") : HocVi) << "\n";
+                String v = NhapLieu::docDong("Hoc vi moi (Enter de xoa, nhap 0 de huy): ", true, true).trim();
+                if (NhapLieu::xacNhan("Xac nhan doi hoc vi?")) {
+                    setHocVi(v);
+                    canhBaoThieuThongTin();
+                }
             } else if (c == 3) {
-                String v = NhapLieu::docDong("Linh vuc moi (nhap 0 de huy): ", false, true).trim();
-                if (NhapLieu::xacNhan("Xac nhan doi linh vuc?")) setLinhVuc(v);
+                cout << DinhDang::MAU_CYAN << "Linh vuc hien tai: " << DinhDang::MAU_RESET
+                     << (LinhVuc.empty() ? String("(chua cap nhat)") : LinhVuc) << "\n";
+                String v = NhapLieu::docDong("Linh vuc moi (Enter de xoa, nhap 0 de huy): ", true, true).trim();
+                if (NhapLieu::xacNhan("Xac nhan doi linh vuc?")) {
+                    setLinhVuc(v);
+                    canhBaoThieuThongTin();
+                }
             } else {
                 int loai = (c == 1) ? 1 : (c == 4) ? 2 : (c == 5) ? 3 : (c == 6) ? 4 : 5;
                 suaTruongNguoi(loai);
+                canhBaoThieuThongTin();
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     } while (c != 0);
@@ -150,14 +183,15 @@ void TacGia::xuatDong(int stt) const
     int soBB = BaiBaoKH::demBaiBaoCuaTacGia(MaDinhDanh);
     String dsMaBB = BaiBaoKH::danhSachMaBaiBaoCuaTacGia(MaDinhDanh);
     if (dsMaBB.empty()) dsMaBB = "-";
-    cout << "| " << DinhDang::canTrai(String::fromInt(stt), DO_RONG[0])
-         << " | " << DinhDang::canTrai(getMa(), DO_RONG[1])
-         << " | " << DinhDang::canTrai(getTen(), DO_RONG[2])
-         << " | " << DinhDang::canTrai(HocVi, DO_RONG[3])
-         << " | " << DinhDang::canTrai(coDonVi() ? DonVi : String("-"), DO_RONG[4])
-         << " | " << DinhDang::canTrai(getLienHe(), DO_RONG[5])
-         << " | " << DinhDang::canPhai(soBB, DO_RONG[6])
-         << " | " << DinhDang::canTrai(dsMaBB, DO_RONG[7]) << " |\n";
+    cout << DinhDang::MAU_CYAN << "| " << DinhDang::MAU_RESET << DinhDang::canTrai(String::fromInt(stt), DO_RONG[0])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_XANH_LA << DinhDang::canTrai(getMa(), DO_RONG[1])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(HoTen.empty() ? String("-") : HoTen, DO_RONG[2])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(HocVi.empty() ? String("-") : HocVi, DO_RONG[3])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(coDonVi() ? DonVi : String("-"), DO_RONG[4])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(getLienHe(), DO_RONG[5])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canPhai(soBB, DO_RONG[6])
+         << DinhDang::MAU_CYAN << " | " << DinhDang::MAU_RESET << DinhDang::canTrai(dsMaBB, DO_RONG[7])
+         << DinhDang::MAU_CYAN << " |" << DinhDang::MAU_RESET << "\n";
 }
 
 String TacGia::toDong() const
@@ -244,6 +278,17 @@ void TacGia::ghiDeHoacThem(const TacGia& tg)
 void TacGia::goBo(TacGia* target)
 {
     if (!target) throw LoiNgoaiLe("Khong tim thay tac gia can xoa");
+    String maBBLoi;
+    if (BaiBaoKH::coBaiBaoChiCoTacGia(target->getMaTacGia(), maBBLoi)) {
+        throw LoiNgoaiLe(String("Khong the xoa tac gia '") + target->getMaTacGia() +
+                         "' vi bai bao '" + maBBLoi + "' chi co duy nhat tac gia nay");
+    }
+    int soBB = BaiBaoKH::demBaiBaoCuaTacGia(target->getMaTacGia());
+    if (soBB > 0) {
+        throw LoiNgoaiLe(String("Khong the xoa tac gia '") + target->getMaTacGia() +
+                         "' vi dang duoc tham chieu boi " + String::fromInt(soBB) +
+                         " bai bao (" + BaiBaoKH::danhSachMaBaiBaoCuaTacGia(target->getMaTacGia()) + ")");
+    }
     if (target == head) {
         head = head->getNext();
         if (!head) tail = nullptr;
@@ -310,44 +355,29 @@ TacGia* TacGia::getTail() { return tail; }
 
 void TacGia::inTomTatMa()
 {
-    if (!head) {
-        cout << "(Danh sach TacGia hien dang rong)\n";
-        return;
-    }
-    cout << "Danh sach ma Tac gia hien co (" << size << "): ";
-    int dem = 0;
-    for (TacGia* p = head; p; p = p->getNext()) {
-        if (dem > 0) cout << ", ";
-        cout << p->getMa();
-        dem++;
-        if (dem >= 12 && p->getNext()) {
-            cout << ", ...";
-            break;
-        }
-    }
-    cout << "\n";
+    print();
 }
 
 void TacGia::printHeader()
 {
     String line = DinhDang::duongKe(DO_RONG, 8);
-    cout << line
-         << "| " << DinhDang::canTrai("STT", DO_RONG[0])
-         << " | " << DinhDang::canTrai("Ma TG", DO_RONG[1])
-         << " | " << DinhDang::canTrai("Ho ten", DO_RONG[2])
-         << " | " << DinhDang::canTrai("Hoc vi", DO_RONG[3])
-         << " | " << DinhDang::canTrai("Don vi", DO_RONG[4])
-         << " | " << DinhDang::canTrai("Lien he (Email/SDT/DC)", DO_RONG[5])
-         << " | " << DinhDang::canTrai("SoBB", DO_RONG[6])
-         << " | " << DinhDang::canTrai("Cac Ma BB gop mat", DO_RONG[7]) << " |\n"
-         << line;
+    cout << DinhDang::MAU_CYAN << line
+         << "| " << DinhDang::MAU_VANG << DinhDang::canTrai("STT", DO_RONG[0]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Ma TG", DO_RONG[1]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Ho ten", DO_RONG[2]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Hoc vi", DO_RONG[3]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Don vi", DO_RONG[4]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Lien he (Email/SDT/DC)", DO_RONG[5]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("SoBB", DO_RONG[6]) << DinhDang::MAU_CYAN
+         << " | " << DinhDang::MAU_VANG << DinhDang::canTrai("Cac Ma BB gop mat", DO_RONG[7]) << DinhDang::MAU_CYAN << " |\n"
+         << line << DinhDang::MAU_RESET;
 }
 
-void TacGia::printFooter() { cout << DinhDang::duongKe(DO_RONG, 8); }
+void TacGia::printFooter() { cout << DinhDang::MAU_CYAN << DinhDang::duongKe(DO_RONG, 8) << DinhDang::MAU_RESET; }
 
 void TacGia::print()
 {
-    if (!head) { cout << "Danh sach tac gia hien dang rong!\n"; return; }
+    if (!head) { DinhDang::inCanhBao("Danh sach tac gia hien dang rong!"); return; }
     printHeader();
     int stt = 0;
     for (TacGia* p = head; p; p = p->getNext()) p->xuatDong(++stt);

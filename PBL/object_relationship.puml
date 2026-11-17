@@ -1,0 +1,110 @@
+@startuml
+title So do Quan he giua cac Doi tuong (Object & Key-Reference Diagram - PBL2)
+skinparam linetype ortho
+
+package "Khoa & Lien ket Khong so huu (ID Reference)" {
+  object "bb001 : BaiBaoTapChi" as BB001 {
+    MaDinhDanh = "BB001"
+    TenBaiBao = "Deep learning"
+    maTapChi = "TC01"
+    soxuatban = 7553
+    tapxuatban = 521
+    namxuatban = 2015
+    dsMaTacGia = ["TG01", "TG02", "TG03"]
+    dsVaiTro = ["Tac gia chinh", "Tac gia lien he", "Dong tac gia"]
+  }
+
+  object "bb025 : BaiBaoHoiNghi" as BB025 {
+    MaDinhDanh = "BB025"
+    TenBaiBao = "Attention Is All You Need"
+    TenHoiNghi = "NeurIPS 2017"
+    DiaDiem = "Long Beach, California, USA"
+    HangCore = "CORE A*"
+    namxuatban = 2017
+    dsMaTacGia = ["TG04", "TG06"]
+    dsVaiTro = ["Tac gia chinh", "Dong tac gia"]
+  }
+
+  object "bb061 : BaiBaoTapChi" as BB061 {
+    MaDinhDanh = "BB061"
+    TenBaiBao = "Nhan dang chu Viet..."
+    maTapChi = "TC24"
+    soxuatban = 4
+    tapxuatban = 65
+    namxuatban = 2023
+    dsMaTacGia = ["TG139", "TG140"]
+    dsVaiTro = ["Tac gia chinh", "Tac gia lien he"]
+  }
+}
+
+package "Danh muc Tap chi doc lap (TapChi* List)" {
+  object "tc01 : TapChiQuocTe" as TC01 {
+    MaDinhDanh = "TC01"
+    TenTapChi = "Nature"
+    NXB = "Nature Portfolio"
+    ChiMuc = "ISI"
+    Quartile = "Q1"
+    ImpactFactor = "64.8"
+  }
+
+  object "tc24 : TapChiTrongNuoc" as TC24 {
+    MaDinhDanh = "TC24"
+    TenTapChi = "Tap chi KH&CN Viet Nam"
+    NXB = "Bo KH&CN"
+    Nganh = "Cong nghe thong tin"
+  }
+}
+
+package "Danh muc Tac gia doc lap (TacGia List)" {
+  object "tg01 : TacGia" as TG01 {
+    MaDinhDanh = "TG01"
+    HoTen = "Yann LeCun"
+    HocVi = "GS.TS"
+    Email = "yann@cs.nyu.edu"
+    SoDienThoai = "0912345601"
+  }
+
+  object "tg02 : TacGia" as TG02 {
+    MaDinhDanh = "TG02"
+    HoTen = "Yoshua Bengio"
+    HocVi = "GS.TS"
+    Email = ""
+    SoDienThoai = "0987654321"
+  }
+
+  object "tg04 : TacGia" as TG04 {
+    MaDinhDanh = "TG04"
+    HoTen = "David Silver"
+    HocVi = "TS"
+    Email = "davidsilver@google.com"
+  }
+
+  object "tg139 : TacGia" as TG139 {
+    MaDinhDanh = "TG139"
+    HoTen = "Nguyen Van An"
+    HocVi = "PGS.TS"
+    Email = "nvan@dut.udn.vn"
+  }
+}
+
+BB001 --> TC01 : maTapChi = "TC01"\n(N..1 TapChi::timID)
+BB061 --> TC24 : maTapChi = "TC24"\n(N..1 TapChi::timID)
+
+BB001 --> TG01 : dsMaTacGia[0] = "TG01"\n(Vai tro: Tac gia chinh)
+BB001 --> TG02 : dsMaTacGia[1] = "TG02"\n(Vai tro: Tac gia lien he)
+BB025 --> TG04 : dsMaTacGia[0] = "TG04"\n(Vai tro: Tac gia chinh)
+BB061 --> TG139 : dsMaTacGia[0] = "TG139"\n(Vai tro: Tac gia chinh)
+
+note bottom of BB025
+  BaiBaoHoiNghi khong lien ket TapChi.
+  Chi lien ket TacGia qua dsMaTacGia[].
+end note
+
+note right of TC01
+  Defense in Depth:
+  TapChi::goBo() chan xoa TC01
+  neu demBaiBaoCuaTapChi("TC01") > 0.
+  TacGia::goBo() chan xoa TG01
+  neu con BaiBaoKH tham chieu.
+end note
+@enduml

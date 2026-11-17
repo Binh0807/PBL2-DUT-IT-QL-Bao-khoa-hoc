@@ -25,6 +25,7 @@ class BaiBaoHoiNghi : public BaiBaoKH
         String getDiaDiem() const override;
         String getHangCore() const override;
         String getNoiCongBoTomTat() const override;
+        String danhSachTruongThieu() const override;
         BaiBaoKH* clone() const override;
 
         void setTenHoiNghi(const String& tenHN);

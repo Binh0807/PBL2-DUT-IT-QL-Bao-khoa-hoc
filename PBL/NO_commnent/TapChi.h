@@ -56,6 +56,9 @@ class TapChi : public ThucThe
         virtual String getLoaiTapChi() const = 0;
         virtual String getThongTinXepHang() const = 0;
         virtual String getThongTinDacThu() const { return getThongTinXepHang(); }
+        virtual String danhSachTruongThieu() const = 0;
+        bool coThieuThongTin() const;
+        void canhBaoThieuThongTin() const;
         virtual TapChi* clone() const = 0;
 
         void xuatChiTietKemBaiBao() const;

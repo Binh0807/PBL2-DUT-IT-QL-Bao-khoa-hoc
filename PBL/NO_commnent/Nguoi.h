@@ -50,6 +50,7 @@ class Nguoi : public ThucThe
         void setDiaChi(String diaChi);
         void setNextNguoi(Nguoi* n);
 
+        bool coLienHe() const;
         void kiemTraLienHe() const;
 
         void Nhapthongtin() override;

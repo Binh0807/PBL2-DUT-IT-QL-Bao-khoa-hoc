@@ -36,10 +36,10 @@ static void hienMenu()
     DinhDang::inDong2Cot(" 2. Them Bai bao vao dau DS",           "12. Quan ly Tap chi (DS/Them/Sua)");
     DinhDang::inDong2Cot(" 3. Them Bai bao vao cuoi DS",          "13. Truy xuat nhanh theo Ma");
     DinhDang::inDong2Cot(" 4. Chen Bai bao tai vi tri k",         "-------------------------------------");
-    DinhDang::inDong2Cot(" 5. Chen Bai bao co thu tu",            "[ THONG KE & DA FILE (records/) ]");
+    DinhDang::inDong2Cot(" 5. Chen Bai bao co thu tu",            "[ THONG KE & FILE ]");
     DinhDang::inDong2Cot(" 6. Tim kiem Bai bao",                 "14. Thong ke & Xuat bao cao");
-    DinhDang::inDong2Cot(" 7. Loc Bai bao & Xuat file",           "15. Nap/Xuat he thong 3 file");
-    DinhDang::inDong2Cot(" 8. Sap xep danh sach Bai bao",         "16. Nap/Xuat 1 file kich ban");
+    DinhDang::inDong2Cot(" 7. Loc Bai bao & Xuat file",          "15. Nhap/Xuat file rieng & 3 file");
+    DinhDang::inDong2Cot(" 8. Sap xep danh sach Bai bao",         "16. Nap/Xuat 1 file tong hop");
     DinhDang::inDong2Cot(" 9. Sua thong tin Bai bao",             "-------------------------------------");
     DinhDang::inDong2Cot("10. Xoa Bai bao",                       " 0. Thoat chuong trinh");
     DinhDang::inChanMenu();
@@ -57,10 +57,10 @@ static void chucNangThem(bool dau)
         int tcTruoc = TapChi::getSize();
         BaiBaoKH* bb = nullptr;
         try {
-            cout << "\n--- " << (dau ? "THEM BAI BAO VAO DAU DANH SACH" : "THEM BAI BAO VAO CUOI DANH SACH") << " ---\n";
+            DinhDang::inThongTin(String("\n--- ") + (dau ? "THEM BAI BAO VAO DAU DANH SACH" : "THEM BAI BAO VAO CUOI DANH SACH") + " ---");
             bb = BaiBaoKH::taoBaiBaoTuBanPhim();
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
-            cout << "\nThong tin bai bao vua nhap:\n";
+            DinhDang::inThongTin("\nThong tin bai bao vua nhap:");
             xemChiTiet(*bb);
 
             BaiBaoKH* tonTai = BaiBaoKH::timID(bb->getMaBaiBao());
@@ -68,18 +68,18 @@ static void chucNangThem(bool dau)
                 if (NhapLieu::xacNhan(String("Xac nhan GHI DE len bai bao '") + bb->getMaBaiBao() + "'?")) {
                     BaiBaoKH::ghiDeHoacThem(*bb);
                     dbThayDoi = true;
-                    cout << "Da ghi de bai bao '" << bb->getMaBaiBao() << "'.\n";
+                    DinhDang::inThanhCong(String("Da ghi de bai bao '") + bb->getMaBaiBao() + "'.");
                 } else {
-                    cout << "Da huy thao tac ghi de.\n";
+                    DinhDang::inCanhBao("Da huy thao tac ghi de.");
                 }
             } else {
                 if (NhapLieu::xacNhan(String("Xac nhan them bai bao '") + bb->getMaBaiBao() + "'?")) {
                     if (dau) BaiBaoKH::addfirst(*bb);
                     else BaiBaoKH::addlast(*bb);
                     dbThayDoi = true;
-                    cout << "Da them bai bao '" << bb->getMaBaiBao() << "'.\n";
+                    DinhDang::inThanhCong(String("Da them bai bao '") + bb->getMaBaiBao() + "'.");
                 } else {
-                    cout << "Da huy thao tac them.\n";
+                    DinhDang::inCanhBao("Da huy thao tac them.");
                 }
             }
             delete bb;
@@ -89,10 +89,10 @@ static void chucNangThem(bool dau)
             bb = nullptr;
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
             if (e.laHuy()) {
-                cout << "-> " << e.what() << ".\n";
+                DinhDang::inCanhBao(String("-> ") + e.what() + ".");
                 return;
             }
-            cout << "Loi: " << e.what() << "\n";
+            DinhDang::inLoi(e.what());
         }
         if (cin.eof()) return;
     } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc them bai bao khac khong?"));
@@ -105,7 +105,7 @@ static void chucNangChenViTri()
         int tcTruoc = TapChi::getSize();
         BaiBaoKH* bb = nullptr;
         try {
-            cout << "\n--- CHEN BAI BAO TAI VI TRI BAT KY ---\n";
+            DinhDang::inThongTin("\n--- CHEN BAI BAO TAI VI TRI BAT KY ---");
             int maxVt = BaiBaoKH::getSize() + 1;
             int k = NhapLieu::docSo(String("Nhap vi tri can chen (1..") + String::fromInt(maxVt) + ", nhap 0 de thoat): ",
                                     0, maxVt);
@@ -113,7 +113,7 @@ static void chucNangChenViTri()
 
             bb = BaiBaoKH::taoBaiBaoTuBanPhim();
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
-            cout << "\nThong tin bai bao vua nhap:\n";
+            DinhDang::inThongTin("\nThong tin bai bao vua nhap:");
             xemChiTiet(*bb);
 
             BaiBaoKH* tonTai = BaiBaoKH::timID(bb->getMaBaiBao());
@@ -121,18 +121,18 @@ static void chucNangChenViTri()
                 if (NhapLieu::xacNhan(String("Xac nhan GHI DE len bai bao '") + bb->getMaBaiBao() + "'?")) {
                     BaiBaoKH::ghiDeHoacThem(*bb);
                     dbThayDoi = true;
-                    cout << "Da ghi de bai bao '" << bb->getMaBaiBao() << "'.\n";
+                    DinhDang::inThanhCong(String("Da ghi de bai bao '") + bb->getMaBaiBao() + "'.");
                 } else {
-                    cout << "Da huy thao tac ghi de.\n";
+                    DinhDang::inCanhBao("Da huy thao tac ghi de.");
                 }
             } else {
                 if (NhapLieu::xacNhan(String("Xac nhan chen bai bao '") + bb->getMaBaiBao() +
                                       "' tai vi tri " + String::fromInt(k) + "?")) {
                     BaiBaoKH::add(k, *bb);
                     dbThayDoi = true;
-                    cout << "Da chen bai bao '" << bb->getMaBaiBao() << "' tai vi tri " << k << ".\n";
+                    DinhDang::inThanhCong(String("Da chen bai bao '") + bb->getMaBaiBao() + "' tai vi tri " + String::fromInt(k) + ".");
                 } else {
-                    cout << "Da huy thao tac chen.\n";
+                    DinhDang::inCanhBao("Da huy thao tac chen.");
                 }
             }
             delete bb;
@@ -142,10 +142,10 @@ static void chucNangChenViTri()
             bb = nullptr;
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
             if (e.laHuy()) {
-                cout << "-> " << e.what() << ".\n";
+                DinhDang::inCanhBao(String("-> ") + e.what() + ".");
                 return;
             }
-            cout << "Loi: " << e.what() << "\n";
+            DinhDang::inLoi(e.what());
         }
         if (cin.eof()) return;
     } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc chen bai bao khac khong?"));
@@ -177,7 +177,7 @@ static void chucNangChenCoThuTu()
 
             bb = BaiBaoKH::taoBaiBaoTuBanPhim();
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
-            cout << "\nThong tin bai bao vua nhap:\n";
+            DinhDang::inThongTin("\nThong tin bai bao vua nhap:");
             xemChiTiet(*bb);
 
             BaiBaoKH* tonTai = BaiBaoKH::timID(bb->getMaBaiBao());
@@ -185,17 +185,17 @@ static void chucNangChenCoThuTu()
                 if (NhapLieu::xacNhan(String("Xac nhan GHI DE len bai bao '") + bb->getMaBaiBao() + "'?")) {
                     BaiBaoKH::ghiDeHoacThem(*bb);
                     dbThayDoi = true;
-                    cout << "Da ghi de bai bao '" << bb->getMaBaiBao() << "'.\n";
+                    DinhDang::inThanhCong(String("Da ghi de bai bao '") + bb->getMaBaiBao() + "'.");
                 } else {
-                    cout << "Da huy thao tac ghi de.\n";
+                    DinhDang::inCanhBao("Da huy thao tac ghi de.");
                 }
             } else {
                 if (NhapLieu::xacNhan(String("Xac nhan chen bai bao '") + bb->getMaBaiBao() + "' theo thu tu?")) {
                     Sort::addSorted(*bb, tc, tang);
                     dbThayDoi = true;
-                    cout << "Da chen bai bao '" << bb->getMaBaiBao() << "' theo thu tu.\n";
+                    DinhDang::inThanhCong(String("Da chen bai bao '") + bb->getMaBaiBao() + "' theo thu tu.");
                 } else {
-                    cout << "Da huy thao tac chen.\n";
+                    DinhDang::inCanhBao("Da huy thao tac chen.");
                 }
             }
             delete bb;
@@ -205,13 +205,13 @@ static void chucNangChenCoThuTu()
             bb = nullptr;
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
             if (e.laHuy()) {
-                cout << "-> " << e.what() << ".\n";
+                DinhDang::inCanhBao(String("-> ") + e.what() + ".");
                 return;
             }
-            cout << "Loi: " << e.what() << "\n";
+            DinhDang::inLoi(e.what());
         }
         if (cin.eof()) return;
-    } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc chen bai bao khac theo thu tu khong?"));
+    } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc chen bai bao khac khong?"));
 }
 
 static void chucNangTimKiem()
@@ -232,34 +232,40 @@ static void chucNangTimKiem()
             int soKq = 0;
             if (c == 13) {
                 soKq = Search::searchYear(NhapLieu::docSo("Nhap nam xuat ban (1900..2100): ", 1900, 2100));
+            } else if (c == 1) {
+                BaiBaoKH::print();
+                String key = NhapLieu::docMa("Nhap ma bai bao (so hoac ma, VD: 001 -> BB001, 0 de quay lai): ", "BB", true);
+                BaiBaoKH* p = Search::searchID(key);
+                if (p) { xemChiTiet(*p); soKq = 1; }
+            } else if (c == 3) {
+                TacGia::print();
+                String key = NhapLieu::docMa("Nhap ma tac gia (so hoac ma, VD: 01 -> TG01, 0 de quay lai): ", "TG", true);
+                soKq = Search::searchAuthorID(key);
+            } else if (c == 9) {
+                TapChi::print();
+                String key = NhapLieu::docMa("Nhap ma tap chi (so hoac ma, VD: 01 -> TC01, 0 de quay lai): ", "TC", true);
+                soKq = Search::searchJournalID(key);
             } else {
                 String key = NhapLieu::docDong("Nhap tu khoa (nhap 0 de quay lai): ", false, true).trim();
                 switch (c) {
-                    case 1: {
-                        BaiBaoKH* p = Search::searchID(key);
-                        if (p) { xemChiTiet(*p); soKq = 1; }
-                        break;
-                    }
                     case 2: soKq = Search::searchName(key); break;
-                    case 3: soKq = Search::searchAuthorID(key); break;
                     case 4: soKq = Search::searchAuthorName(key); break;
                     case 5: soKq = Search::searchAuthorUnit(key); break;
                     case 6: soKq = Search::searchAuthorDegree(key); break;
                     case 7: soKq = Search::searchAuthorField(key); break;
                     case 8: soKq = Search::searchAuthorRole(key); break;
-                    case 9: soKq = Search::searchJournalID(key); break;
                     case 10: soKq = Search::searchJournalName(key); break;
                     case 11: soKq = Search::searchJournalType(key); break;
                     default: soKq = Search::searchPublisher(key); break;
                 }
             }
-            if (soKq == 0) cout << "Khong tim thay mau tin phu hop.\n";
+            if (soKq == 0) DinhDang::inCanhBao("Khong tim thay mau tin phu hop.");
             else {
-                cout << "Tim thay " << soKq << " mau tin.\n";
+                DinhDang::inThanhCong(String("Tim thay ") + String::fromInt(soKq) + " mau tin.");
                 if (c != 1) Search::hoiTruyXuatNhanh();
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }
@@ -276,16 +282,16 @@ static void napDanhSachConTro(BaiBaoKH** ds, int& soLuong)
 static void xuatKetQuaLocRaFile(BaiBaoKH* const* dsLoc, int soLoc)
 {
     while (true) {
-        String tenNhap = NhapLieu::docDong("Nhap ten file moi (luu tai records/, khong can .txt, 0 de huy): ", false, true);
-        String tenFile = File::chuanHoaTenFile(tenNhap);
+        String tenNhap = NhapLieu::docDong("Nhap ten file moi (0 de huy): ", false, true);
+        String tenFile = File::chuanHoaTenFileXuat(tenNhap);
         if (!NhapLieu::xacNhan(String("Xac nhan xuat ") + String::fromInt(soLoc) +
                                " bai bao da loc ra '" + tenFile + "'?")) {
-            cout << "Da huy xuat file.\n";
+            DinhDang::inCanhBao("Da huy xuat file.");
             return;
         }
         try {
             int n = File::xuatDanhSach(tenFile, dsLoc, soLoc);
-            cout << "Da xuat " << n << " bai bao da loc ra file '" << tenFile << "'.\n";
+            DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + tenFile + "', " + String::fromInt(n) + " bai bao).");
             return;
         } catch (const LoiNgoaiLe& e) {
             if (e.laHuy()) return;
@@ -297,7 +303,7 @@ static void xuatKetQuaLocRaFile(BaiBaoKH* const* dsLoc, int soLoc)
 static void chucNangLoc()
 {
     if (BaiBaoKH::isEmpty()) {
-        cout << "Danh sach bai bao hien dang rong!\n";
+        DinhDang::inCanhBao("Danh sach bai bao hien dang rong!");
         return;
     }
     int tong = BaiBaoKH::getSize();
@@ -330,13 +336,22 @@ static void chucNangLoc()
             } else if (tc == 9) {
                 tuSo = NhapLieu::docSo("Nhap nam bat dau (1900..2100): ", 1900, 2100);
                 denSo = NhapLieu::docSo(String("Nhap nam ket thuc (") + String::fromInt(tuSo) + "..2100): ", tuSo, 2100);
+            } else if (tc == 1) {
+                BaiBaoKH::print();
+                tuKhoa = NhapLieu::docMa("Nhap ma bai bao can loc (VD: 001 -> BB001, 0 de huy): ", "BB", true);
+            } else if (tc == 3) {
+                TapChi::print();
+                tuKhoa = NhapLieu::docMa("Nhap ma tap chi can loc (VD: 01 -> TC01, 0 de huy): ", "TC", true);
+            } else if (tc == 10) {
+                TacGia::print();
+                tuKhoa = NhapLieu::docMa("Nhap ma tac gia can loc (VD: 01 -> TG01, 0 de huy): ", "TG", true);
             } else {
                 tuKhoa = NhapLieu::docDong("Nhap gia tri / tu khoa can loc (nhap 0 de huy): ", false, true).trim();
             }
 
             soLoc = Search::locBaiBao(dsLoc, soLoc, tc, tuKhoa, tuSo, denSo);
             if (soLoc == 0) {
-                cout << "Khong co bai bao nao thoa man dieu kien loc!\n";
+                DinhDang::inCanhBao("Khong co bai bao nao thoa man dieu kien loc!");
                 cout << "-> 1. Dat lai bo loc va loc tiep   0. Quay lai menu chinh\n";
                 int chon = NhapLieu::docSo("Chon (0..1): ", 0, 1);
                 if (chon == 0) break;
@@ -344,14 +359,14 @@ static void chucNangLoc()
                 continue;
             }
 
-            cout << "=> Loc duoc " << soLoc << " bai bao hop le.\n";
-            cout << "----------------------------------------------------------------------\n"
-                 << " 1. Xuat du lieu da loc ra file moi (trong thu muc records/)\n"
+            DinhDang::inThanhCong(String("=> Loc duoc ") + String::fromInt(soLoc) + " bai bao hop le.");
+            cout << DinhDang::MAU_CYAN << "----------------------------------------------------------------------\n" << DinhDang::MAU_RESET
+                 << " 1. Xuat du lieu da loc ra file moi\n"
                  << " 2. Truy xuat chi tiet Ma BB / Ma TC / Ma TG tu ket qua\n"
                  << " 3. Loc tiep tren danh sach ket qua nay (ket hop them dieu kien)\n"
                  << " 4. Dat lai bo loc (loc lai tren toan bo " << BaiBaoKH::getSize() << " bai bao)\n"
                  << " 0. Quay lai menu chinh\n"
-                 << "----------------------------------------------------------------------\n";
+                 << DinhDang::MAU_CYAN << "----------------------------------------------------------------------\n" << DinhDang::MAU_RESET;
             int hanhDong = NhapLieu::docSo("Chon thao tac tiep theo (0..4): ", 0, 4);
             if (hanhDong == 0) break;
             if (hanhDong == 1) {
@@ -364,7 +379,7 @@ static void chucNangLoc()
                 napDanhSachConTro(dsLoc, soLoc);
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) break;
         }
     }
@@ -383,11 +398,11 @@ static void chucNangSapXep()
             bool tang = (chieu == 1);
             Sort::sort(tc, tang);
             dbThayDoi = true;
-            cout << "Da sap xep danh sach.\n";
+            DinhDang::inThanhCong("Da sap xep danh sach.");
             BaiBaoKH::print();
             Search::hoiTruyXuatNhanh();
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }
@@ -396,36 +411,35 @@ static void chucNangSapXep()
 static void chucNangSuaBaiBao()
 {
     if (BaiBaoKH::isEmpty()) {
-        cout << "Danh sach bai bao hien dang rong!\n";
+        DinhDang::inCanhBao("Danh sach bai bao hien dang rong!");
         return;
     }
     do {
         int tgTruoc = TacGia::getSize();
         int tcTruoc = TapChi::getSize();
         try {
+            BaiBaoKH::print();
             BaiBaoKH* p = nullptr;
             while (true) {
-                String ma = NhapLieu::docDong("Nhap ma bai bao can sua (nhap 0 de thoat): ", false, true).trim();
+                String ma = NhapLieu::docMa("Nhap ma bai bao can sua (so hoac ma, VD: 001 -> BB001, 0 de thoat): ", "BB", true);
                 p = Search::searchID(ma);
                 if (p) break;
                 NhapLieu::hoiNhapLaiHayThoat(String("Khong tim thay bai bao co ma '") + ma + "'");
             }
             String truocKhiSua = p->toDong();
-            cout << "\nThong tin hien tai cua bai bao:\n";
-            xemChiTiet(*p);
             p->Suathongtin();
             if (p->toDong() != truocKhiSua || TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) {
                 dbThayDoi = true;
             }
-            cout << "\nThong tin bai bao sau khi sua:\n";
+            DinhDang::inThongTin("\nThong tin bai bao sau khi sua:");
             xemChiTiet(*p);
         } catch (const LoiNgoaiLe& e) {
             if (TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
             if (e.laHuy()) {
-                cout << "-> " << e.what() << ".\n";
+                DinhDang::inCanhBao(String("-> ") + e.what() + ".");
                 return;
             }
-            cout << "Loi: " << e.what() << "\n";
+            DinhDang::inLoi(e.what());
         }
         if (cin.eof()) return;
     } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc sua bai bao khac khong?"));
@@ -435,7 +449,7 @@ static void chucNangXoaBaiBao()
 {
     do {
         if (BaiBaoKH::isEmpty()) {
-            cout << "Danh sach bai bao hien dang rong, khong co gi de xoa!\n";
+            DinhDang::inCanhBao("Danh sach bai bao hien dang rong, khong co gi de xoa!");
             return;
         }
         DinhDang::inTieuDeMenu("XOA BAI BAO");
@@ -449,83 +463,86 @@ static void chucNangXoaBaiBao()
             switch (c) {
                 case 1: {
                     BaiBaoKH* p = BaiBaoKH::getHead();
-                    cout << "Bai bao dau danh sach:\n";
+                    DinhDang::inThongTin("Bai bao dau danh sach se bi xoa:");
                     xemChiTiet(*p);
                     if (NhapLieu::xacNhan(String("Xac nhan xoa bai bao dau '") + p->getMaBaiBao() + "'?")) {
                         BaiBaoKH::removefirst();
                         dbThayDoi = true;
-                        cout << "Da xoa. So bai bao con lai: " << BaiBaoKH::getSize() << "\n";
+                        DinhDang::inThanhCong(String("Da xoa. So bai bao con lai: ") + String::fromInt(BaiBaoKH::getSize()));
                     } else {
-                        cout << "Da huy thao tac xoa.\n";
+                        DinhDang::inCanhBao("Da huy thao tac xoa.");
                     }
                     break;
                 }
                 case 2: {
                     BaiBaoKH* p = BaiBaoKH::getTail();
-                    cout << "Bai bao cuoi danh sach:\n";
+                    DinhDang::inThongTin("Bai bao cuoi danh sach se bi xoa:");
                     xemChiTiet(*p);
                     if (NhapLieu::xacNhan(String("Xac nhan xoa bai bao cuoi '") + p->getMaBaiBao() + "'?")) {
                         BaiBaoKH::removelast();
                         dbThayDoi = true;
-                        cout << "Da xoa. So bai bao con lai: " << BaiBaoKH::getSize() << "\n";
+                        DinhDang::inThanhCong(String("Da xoa. So bai bao con lai: ") + String::fromInt(BaiBaoKH::getSize()));
                     } else {
-                        cout << "Da huy thao tac xoa.\n";
+                        DinhDang::inCanhBao("Da huy thao tac xoa.");
                     }
                     break;
                 }
                 case 3: {
+                    BaiBaoKH::print();
                     int k = NhapLieu::docSo(String("Nhap vi tri can xoa (1..") + String::fromInt(BaiBaoKH::getSize()) +
                                             ", nhap 0 de huy): ", 0, BaiBaoKH::getSize());
                     if (k == 0) break;
                     BaiBaoKH* cur = BaiBaoKH::getHead();
                     for (int i = 1; i < k; i++) cur = cur->getNext();
-                    cout << "Bai bao tai vi tri " << k << ":\n";
+                    DinhDang::inThongTin(String("Bai bao tai vi tri ") + String::fromInt(k) + " se bi xoa:");
                     xemChiTiet(*cur);
                     if (NhapLieu::xacNhan(String("Xac nhan xoa bai bao '") + cur->getMaBaiBao() +
                                           "' tai vi tri " + String::fromInt(k) + "?")) {
                         BaiBaoKH::remove(k);
                         dbThayDoi = true;
-                        cout << "Da xoa. So bai bao con lai: " << BaiBaoKH::getSize() << "\n";
+                        DinhDang::inThanhCong(String("Da xoa. So bai bao con lai: ") + String::fromInt(BaiBaoKH::getSize()));
                     } else {
-                        cout << "Da huy thao tac xoa.\n";
+                        DinhDang::inCanhBao("Da huy thao tac xoa.");
                     }
                     break;
                 }
                 case 4: {
+                    BaiBaoKH::print();
                     while (true) {
-                        String ma = NhapLieu::docDong("Nhap ma bai bao can xoa (nhap 0 de huy): ", false, true).trim();
+                        String ma = NhapLieu::docMa("Nhap ma bai bao can xoa (VD: 001 -> BB001, 0 de huy): ", "BB", true);
                         BaiBaoKH* p = Search::searchID(ma);
                         if (!p) {
                             NhapLieu::hoiNhapLaiHayThoat(String("Khong tim thay bai bao co ma '") + ma + "'");
                             continue;
                         }
-                        cout << "Bai bao tim thay:\n";
+                        DinhDang::inThongTin("Thong tin bai bao tim thay:");
                         xemChiTiet(*p);
                         if (NhapLieu::xacNhan(String("Xac nhan xoa bai bao '") + p->getMaBaiBao() + "'?")) {
                             BaiBaoKH::removeID(ma);
                             dbThayDoi = true;
-                            cout << "Da xoa. So bai bao con lai: " << BaiBaoKH::getSize() << "\n";
+                            DinhDang::inThanhCong(String("Da xoa. So bai bao con lai: ") + String::fromInt(BaiBaoKH::getSize()));
                         } else {
-                            cout << "Da huy thao tac xoa.\n";
+                            DinhDang::inCanhBao("Da huy thao tac xoa.");
                         }
                         break;
                     }
                     break;
                 }
                 default: {
+                    BaiBaoKH::print();
                     if (NhapLieu::xacNhan(String("Xac nhan XOA TOAN BO ") +
                                           String::fromInt(BaiBaoKH::getSize()) + " bai bao?")) {
                         BaiBaoKH::clear();
                         dbThayDoi = true;
-                        cout << "Da xoa toan bo danh sach bai bao.\n";
+                        DinhDang::inThanhCong("Da xoa toan bo danh sach bai bao.");
                     } else {
-                        cout << "Da huy thao tac xoa toan bo.\n";
+                        DinhDang::inCanhBao("Da huy thao tac xoa toan bo.");
                     }
                     break;
                 }
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
         if (BaiBaoKH::isEmpty()) break;
@@ -536,12 +553,13 @@ static void chucNangQuanLyTacGia()
 {
     while (true) {
         DinhDang::inTieuDeMenu(String("QUAN LY TAC GIA (Hien co: ") + String::fromInt(TacGia::getSize()) + " tac gia)");
-        DinhDang::inDong2Cot(" 1. In DS Tac gia & Truy xuat Ma", " 4. Sua thong tin Tac gia theo Ma");
-        DinhDang::inDong2Cot(" 2. Tra cuu Tac gia chi tiet",     " 5. Xoa Tac gia theo Ma");
-        DinhDang::inDong2Cot(" 3. Them / Ghi de Tac gia moi",    " 0. Quay lai menu chinh");
+        DinhDang::inDong2Cot(" 1. In DS Tac gia & Truy xuat Ma", " 5. Xoa Tac gia theo Ma");
+        DinhDang::inDong2Cot(" 2. Tra cuu Tac gia chi tiet",     " 6. Xuat danh sach Tac gia");
+        DinhDang::inDong2Cot(" 3. Them / Ghi de Tac gia moi",    " 7. Nhap Tac gia tu file rieng");
+        DinhDang::inDong2Cot(" 4. Sua thong tin Tac gia theo Ma", " 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
         try {
-            int c = NhapLieu::docSo("Chon chuc nang (0..5): ", 0, 5);
+            int c = NhapLieu::docSo("Chon chuc nang (0..7): ", 0, 7);
             if (c == 0) return;
             if (c == 1) {
                 Search::xuatTatCaTacGia();
@@ -556,17 +574,19 @@ static void chucNangQuanLyTacGia()
                     DinhDang::inChanMenu();
                     int tc = NhapLieu::docSo("Chon tieu chi (0..6): ", 0, 6);
                     if (tc == 0) break;
-                    String key = NhapLieu::docDong("Nhap tu khoa (nhap 0 de quay lai): ", false, true).trim();
+                    String key = (tc == 1)
+                        ? NhapLieu::docMa("Nhap ma tac gia (VD: 01 -> TG01, 0 de quay lai): ", "TG", true)
+                        : NhapLieu::docDong("Nhap tu khoa (nhap 0 de quay lai): ", false, true).trim();
                     int kq = Search::traCuuTacGia(tc, key);
-                    if (kq == 0) cout << "Khong tim thay tac gia phu hop.\n";
-                    else cout << "Tim thay " << kq << " tac gia phu hop.\n";
+                    if (kq == 0) DinhDang::inCanhBao("Khong tim thay tac gia phu hop.");
+                    else DinhDang::inThanhCong(String("Tim thay ") + String::fromInt(kq) + " tac gia phu hop.");
                 }
             } else if (c == 3) {
                 do {
                     try {
                         TacGia tg;
                         tg.Nhapthongtin();
-                        cout << "\nThong tin tac gia vua nhap:\n";
+                        DinhDang::inThongTin("\nThong tin tac gia vua nhap:");
                         xemChiTiet(tg);
                         bool tonTai = (TacGia::timID(tg.getMaTacGia()) != nullptr);
                         String hoi = tonTai ? (String("Xac nhan GHI DE tac gia '") + tg.getMaTacGia() + "'?")
@@ -574,56 +594,57 @@ static void chucNangQuanLyTacGia()
                         if (NhapLieu::xacNhan(hoi)) {
                             TacGia::ghiDeHoacThem(tg);
                             dbThayDoi = true;
-                            cout << "Da luu tac gia '" << tg.getMaTacGia() << "'.\n";
+                            DinhDang::inThanhCong(String("Da luu tac gia '") + tg.getMaTacGia() + "'.");
                         } else {
-                            cout << "Da huy thao tac.\n";
+                            DinhDang::inCanhBao("Da huy thao tac.");
                         }
                     } catch (const LoiNgoaiLe& e) {
                         if (e.laHuy()) break;
-                        cout << "Loi: " << e.what() << "\n";
+                        DinhDang::inLoi(e.what());
                     }
                     if (cin.eof()) return;
                 } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc them tac gia khac khong?"));
             } else if (c == 4) {
-                if (TacGia::isEmpty()) { cout << "Danh sach tac gia rong!\n"; continue; }
+                if (TacGia::isEmpty()) { DinhDang::inCanhBao("Danh sach tac gia rong!"); continue; }
                 do {
                     try {
+                        TacGia::print();
                         TacGia* tg = nullptr;
                         while (true) {
-                            String ma = NhapLieu::docDong("Nhap ma tac gia can sua (nhap 0 de huy): ", false, true).trim();
+                            String ma = NhapLieu::docMa("Nhap ma tac gia can sua (VD: 01 -> TG01, 0 de huy): ", "TG", true);
                             tg = TacGia::timID(ma);
                             if (tg) break;
                             NhapLieu::hoiNhapLaiHayThoat(String("Khong tim thay tac gia co ma '") + ma + "'");
                         }
                         String truoc = tg->toDong();
-                        tg->xuatChiTietKemBaiBao();
                         tg->Suathongtin();
                         if (tg->toDong() != truoc) dbThayDoi = true;
                         tg->xuatChiTietKemBaiBao();
                     } catch (const LoiNgoaiLe& e) {
                         if (e.laHuy()) break;
-                        cout << "Loi: " << e.what() << "\n";
+                        DinhDang::inLoi(e.what());
                     }
                     if (cin.eof()) return;
                 } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc sua tac gia khac khong?"));
             } else if (c == 5) {
-                if (TacGia::isEmpty()) { cout << "Danh sach tac gia rong!\n"; continue; }
+                if (TacGia::isEmpty()) { DinhDang::inCanhBao("Danh sach tac gia rong!"); continue; }
                 do {
                     try {
+                        TacGia::print();
                         TacGia* tg = nullptr;
                         while (true) {
-                            String ma = NhapLieu::docDong("Nhap ma tac gia can xoa (nhap 0 de huy): ", false, true).trim();
+                            String ma = NhapLieu::docMa("Nhap ma tac gia can xoa (VD: 01 -> TG01, 0 de huy): ", "TG", true);
                             tg = TacGia::timID(ma);
                             if (tg) break;
                             NhapLieu::hoiNhapLaiHayThoat(String("Khong tim thay tac gia co ma '") + ma + "'");
                         }
+                        tg->xuatChiTietKemBaiBao();
                         String maBBLoi;
                         if (BaiBaoKH::coBaiBaoChiCoTacGia(tg->getMaTacGia(), maBBLoi)) {
-                            cout << "Loi: Khong the xoa tac gia '" << tg->getMaTacGia()
-                                 << "' vi bai bao '" << maBBLoi << "' chi co duy nhat tac gia nay!\n";
+                            DinhDang::inLoi(String("Khong the xoa tac gia '") + tg->getMaTacGia() +
+                                            "' vi bai bao '" + maBBLoi + "' chi co duy nhat tac gia nay!");
                             break;
                         }
-                        tg->xuatChiTietKemBaiBao();
                         int soBB = BaiBaoKH::demBaiBaoCuaTacGia(tg->getMaTacGia());
                         String hoi = soBB > 0
                             ? (String("Tac gia nay dang gop mat trong ") + String::fromInt(soBB) + " bai bao. Xac nhan xoa va go khoi cac bai bao?")
@@ -633,19 +654,30 @@ static void chucNangQuanLyTacGia()
                             BaiBaoKH::goBoTacGiaKhoiTatCaBaiBao(maXoa);
                             TacGia::removeID(maXoa);
                             dbThayDoi = true;
-                            cout << "Da xoa tac gia '" << maXoa << "'.\n";
+                            DinhDang::inThanhCong(String("Da xoa tac gia '") + maXoa + "'.");
                         } else {
-                            cout << "Da huy thao tac xoa.\n";
+                            DinhDang::inCanhBao("Da huy thao tac xoa.");
                         }
                     } catch (const LoiNgoaiLe& e) {
                         if (e.laHuy()) break;
-                        cout << "Loi: " << e.what() << "\n";
+                        DinhDang::inLoi(e.what());
                     }
                     if (cin.eof() || TacGia::isEmpty()) break;
                 } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc xoa tac gia khac khong?"));
+            } else if (c == 6) {
+                String ten = NhapLieu::docDong("Nhap ten file xuat DS Tac gia (Enter = tacgia, 0 de huy): ", true, true);
+                if (ten.empty()) ten = "tacgia";
+                String duongDan = File::chuanHoaTenFileXuat(ten);
+                int n = File::xuatTacGia(duongDan);
+                DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + duongDan + "', " + String::fromInt(n) + " tac gia).");
+            } else if (c == 7) {
+                String ten = NhapLieu::docDong("Nhap ten file Tac gia rieng (trong records/, 0 de huy): ", false, true);
+                int n = File::docFileTacGia(ten, false, false, true);
+                if (n > 0) dbThayDoi = true;
+                DinhDang::inThanhCong(String("Hoan tat nap file Tac gia rieng (so tac gia them/cap nhat: ") + String::fromInt(n) + ").");
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }
@@ -655,12 +687,13 @@ static void chucNangQuanLyTapChi()
 {
     while (true) {
         DinhDang::inTieuDeMenu(String("QUAN LY TAP CHI (Hien co: ") + String::fromInt(TapChi::getSize()) + " tap chi)");
-        DinhDang::inDong2Cot(" 1. In DS Tap chi & Truy xuat Ma", " 4. Sua thong tin Tap chi theo Ma");
-        DinhDang::inDong2Cot(" 2. Tra cuu Tap chi chi tiet",     " 5. Xoa Tap chi theo Ma");
-        DinhDang::inDong2Cot(" 3. Them / Ghi de Tap chi moi",    " 0. Quay lai menu chinh");
+        DinhDang::inDong2Cot(" 1. In DS Tap chi & Truy xuat Ma", " 5. Xoa Tap chi theo Ma");
+        DinhDang::inDong2Cot(" 2. Tra cuu Tap chi chi tiet",     " 6. Xuat danh sach Tap chi");
+        DinhDang::inDong2Cot(" 3. Them / Ghi de Tap chi moi",    " 7. Nhap Tap chi tu file rieng");
+        DinhDang::inDong2Cot(" 4. Sua thong tin Tap chi theo Ma", " 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
         try {
-            int c = NhapLieu::docSo("Chon chuc nang (0..5): ", 0, 5);
+            int c = NhapLieu::docSo("Chon chuc nang (0..7): ", 0, 7);
             if (c == 0) return;
             if (c == 1) {
                 Search::xuatTatCaTapChi();
@@ -669,22 +702,24 @@ static void chucNangQuanLyTapChi()
                 while (true) {
                     DinhDang::inTieuDeMenu("TRA CUU TAP CHI THEO TIEU CHI");
                     DinhDang::inDong2Cot(" 1. Theo Ma tap chi",             " 4. Theo Nha xuat ban");
-                    DinhDang::inDong2Cot(" 2. Theo Ten tap chi",            " 5. Theo Chi tiet (Chi muc/ISSN/Q)");
+                    DinhDang::inDong2Cot(" 2. Theo Ten tap chi",            " 5. Theo Chi tiet (Chi muc/Q/Nganh)");
                     DinhDang::inDong2Cot(" 3. Theo Phan loai (QT/TN)",      " 0. Quay lai");
                     DinhDang::inChanMenu();
                     int tc = NhapLieu::docSo("Chon tieu chi (0..5): ", 0, 5);
                     if (tc == 0) break;
-                    String key = NhapLieu::docDong("Nhap tu khoa (nhap 0 de quay lai): ", false, true).trim();
+                    String key = (tc == 1)
+                        ? NhapLieu::docMa("Nhap ma tap chi (VD: 01 -> TC01, 0 de quay lai): ", "TC", true)
+                        : NhapLieu::docDong("Nhap tu khoa (nhap 0 de quay lai): ", false, true).trim();
                     int kq = Search::traCuuTapChi(tc, key);
-                    if (kq == 0) cout << "Khong tim thay tap chi phu hop.\n";
-                    else cout << "Tim thay " << kq << " tap chi phu hop.\n";
+                    if (kq == 0) DinhDang::inCanhBao("Khong tim thay tap chi phu hop.");
+                    else DinhDang::inThanhCong(String("Tim thay ") + String::fromInt(kq) + " tap chi phu hop.");
                 }
             } else if (c == 3) {
                 do {
                     TapChi* tc = nullptr;
                     try {
                         tc = TapChi::taoTapChiTuBanPhim();
-                        cout << "\nThong tin tap chi vua nhap:\n";
+                        DinhDang::inThongTin("\nThong tin tap chi vua nhap:");
                         xemChiTiet(*tc);
                         bool tonTai = (TapChi::timID(tc->getMaTapChi()) != nullptr);
                         String hoi = tonTai ? (String("Xac nhan GHI DE tap chi '") + tc->getMaTapChi() + "'?")
@@ -692,77 +727,89 @@ static void chucNangQuanLyTapChi()
                         if (NhapLieu::xacNhan(hoi)) {
                             TapChi::ghiDeHoacThem(*tc);
                             dbThayDoi = true;
-                            cout << "Da luu tap chi '" << tc->getMaTapChi() << "'.\n";
+                            DinhDang::inThanhCong(String("Da luu tap chi '") + tc->getMaTapChi() + "'.");
                         } else {
-                            cout << "Da huy thao tac.\n";
+                            DinhDang::inCanhBao("Da huy thao tac.");
                         }
                     } catch (const LoiNgoaiLe& e) {
                         delete tc;
                         tc = nullptr;
                         if (e.laHuy()) break;
-                        cout << "Loi: " << e.what() << "\n";
+                        DinhDang::inLoi(e.what());
                     }
                     delete tc;
                     if (cin.eof()) return;
                 } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc them tap chi khac khong?"));
             } else if (c == 4) {
-                if (TapChi::isEmpty()) { cout << "Danh sach tap chi rong!\n"; continue; }
+                if (TapChi::isEmpty()) { DinhDang::inCanhBao("Danh sach tap chi rong!"); continue; }
                 do {
                     try {
+                        TapChi::print();
                         TapChi* tc = nullptr;
                         while (true) {
-                            String ma = NhapLieu::docDong("Nhap ma tap chi can sua (nhap 0 de huy): ", false, true).trim();
+                            String ma = NhapLieu::docMa("Nhap ma tap chi can sua (VD: 01 -> TC01, 0 de huy): ", "TC", true);
                             tc = TapChi::timID(ma);
                             if (tc) break;
                             NhapLieu::hoiNhapLaiHayThoat(String("Khong tim thay tap chi co ma '") + ma + "'");
                         }
                         String truoc = tc->toDong();
-                        tc->xuatChiTietKemBaiBao();
                         tc->Suathongtin();
                         if (tc->toDong() != truoc) dbThayDoi = true;
                         tc->xuatChiTietKemBaiBao();
                     } catch (const LoiNgoaiLe& e) {
                         if (e.laHuy()) break;
-                        cout << "Loi: " << e.what() << "\n";
+                        DinhDang::inLoi(e.what());
                     }
                     if (cin.eof()) return;
                 } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc sua tap chi khac khong?"));
             } else if (c == 5) {
-                if (TapChi::isEmpty()) { cout << "Danh sach tap chi rong!\n"; continue; }
+                if (TapChi::isEmpty()) { DinhDang::inCanhBao("Danh sach tap chi rong!"); continue; }
                 do {
                     try {
+                        TapChi::print();
                         TapChi* tc = nullptr;
                         while (true) {
-                            String ma = NhapLieu::docDong("Nhap ma tap chi can xoa (nhap 0 de huy): ", false, true).trim();
+                            String ma = NhapLieu::docMa("Nhap ma tap chi can xoa (VD: 01 -> TC01, 0 de huy): ", "TC", true);
                             tc = TapChi::timID(ma);
                             if (tc) break;
                             NhapLieu::hoiNhapLaiHayThoat(String("Khong tim thay tap chi co ma '") + ma + "'");
                         }
+                        tc->xuatChiTietKemBaiBao();
                         int soBB = BaiBaoKH::demBaiBaoCuaTapChi(tc->getMaTapChi());
                         if (soBB > 0) {
-                            cout << "Loi: Khong the xoa tap chi '" << tc->getMaTapChi()
-                                 << "' vi dang co " << soBB << " bai bao tham chieu: "
-                                 << BaiBaoKH::danhSachMaBaiBaoCuaTapChi(tc->getMaTapChi()) << "!\n";
+                            DinhDang::inLoi(String("Khong the xoa tap chi '") + tc->getMaTapChi() +
+                                            "' vi dang co " + String::fromInt(soBB) + " bai bao tham chieu: " +
+                                            BaiBaoKH::danhSachMaBaiBaoCuaTapChi(tc->getMaTapChi()) + "!");
                             break;
                         }
-                        tc->xuatChiTietKemBaiBao();
                         if (NhapLieu::xacNhan(String("Xac nhan xoa tap chi '") + tc->getMaTapChi() + "'?")) {
                             String maXoa = tc->getMaTapChi();
                             TapChi::removeID(maXoa);
                             dbThayDoi = true;
-                            cout << "Da xoa tap chi '" << maXoa << "'.\n";
+                            DinhDang::inThanhCong(String("Da xoa tap chi '") + maXoa + "'.");
                         } else {
-                            cout << "Da huy thao tac xoa.\n";
+                            DinhDang::inCanhBao("Da huy thao tac xoa.");
                         }
                     } catch (const LoiNgoaiLe& e) {
                         if (e.laHuy()) break;
-                        cout << "Loi: " << e.what() << "\n";
+                        DinhDang::inLoi(e.what());
                     }
                     if (cin.eof() || TapChi::isEmpty()) break;
                 } while (NhapLieu::hoiTiepTuc("Ban co muon tiep tuc xoa tap chi khac khong?"));
+            } else if (c == 6) {
+                String ten = NhapLieu::docDong("Nhap ten file xuat DS Tap chi (Enter = tapchi, 0 de huy): ", true, true);
+                if (ten.empty()) ten = "tapchi";
+                String duongDan = File::chuanHoaTenFileXuat(ten);
+                int n = File::xuatTapChi(duongDan);
+                DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + duongDan + "', " + String::fromInt(n) + " tap chi).");
+            } else if (c == 7) {
+                String ten = NhapLieu::docDong("Nhap ten file Tap chi rieng (trong records/, 0 de huy): ", false, true);
+                int n = File::docFileTapChi(ten, false, false, true);
+                if (n > 0) dbThayDoi = true;
+                DinhDang::inThanhCong(String("Hoan tat nap file Tap chi rieng (so tap chi them/cap nhat: ") + String::fromInt(n) + ").");
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }
@@ -774,7 +821,7 @@ static void chucNangThongKe()
         DinhDang::inTieuDeMenu("THONG KE & XUAT BAO CAO THONG KE");
         DinhDang::inDong2Cot(" 1. Theo nam xuat ban",          " 4. Theo tac gia (so BB gop mat)");
         DinhDang::inDong2Cot(" 2. Theo loai tap chi (QT/TN)",  " 5. Xem tat ca thong ke tren man hinh");
-        DinhDang::inDong2Cot(" 3. Theo nha xuat ban",          " 6. Xuat 3 file thong ke (records/)");
+        DinhDang::inDong2Cot(" 3. Theo nha xuat ban",          " 6. Xuat 3 file thong ke");
         DinhDang::inNganCach2Cot();
         DinhDang::inDong1Cot(" 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
@@ -787,37 +834,76 @@ static void chucNangThongKe()
             if (c == 4 || c == 5) ThongKe::ThongkeTacGia();
             if (c == 6) {
                 File::xuatTatCaBaoCao();
-                cout << "Da xuat 3 file thong ke vao thu muc records/:\n"
-                     << "  - records/tacgia_statistics.txt\n"
-                     << "  - records/tapchi_statistics.txt\n"
-                     << "  - records/baibao_statistics.txt\n";
+                DinhDang::inThanhCong("Da xuat du lieu tai thu muc /records:");
+                cout << "  - records/out_tacgia_statistics.txt\n"
+                     << "  - records/out_tapchi_statistics.txt\n"
+                     << "  - records/out_baibao_statistics.txt\n";
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
+    }
+}
+
+static void chucNangXuatDanhSachDoiTuong()
+{
+    DinhDang::inTieuDeMenu("XUAT DANH SACH CAC DOI TUONG");
+    DinhDang::inDong2Cot(" 1. Xuat DS Tac gia (.txt)",  " 3. Xuat DS Bai bao (.txt)");
+    DinhDang::inDong2Cot(" 2. Xuat DS Tap chi (.txt)",  " 4. Xuat ca 3 danh sach");
+    DinhDang::inNganCach2Cot();
+    DinhDang::inDong1Cot(" 0. Quay lai");
+    DinhDang::inChanMenu();
+    int c = NhapLieu::docSo("Chon (0..4): ", 0, 4);
+    if (c == 0) return;
+    if (c == 1) {
+        String ten = NhapLieu::docDong("Ten file xuat Tac gia (Enter = tacgia, 0 de huy): ", true, true);
+        if (ten.empty()) ten = "tacgia";
+        String dd = File::chuanHoaTenFileXuat(ten);
+        int n = File::xuatTacGia(dd);
+        DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + dd + "', " + String::fromInt(n) + " tac gia).");
+    } else if (c == 2) {
+        String ten = NhapLieu::docDong("Ten file xuat Tap chi (Enter = tapchi, 0 de huy): ", true, true);
+        if (ten.empty()) ten = "tapchi";
+        String dd = File::chuanHoaTenFileXuat(ten);
+        int n = File::xuatTapChi(dd);
+        DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + dd + "', " + String::fromInt(n) + " tap chi).");
+    } else if (c == 3) {
+        String ten = NhapLieu::docDong("Ten file xuat Bai bao (Enter = baibao, 0 de huy): ", true, true);
+        if (ten.empty()) ten = "baibao";
+        String dd = File::chuanHoaTenFileXuat(ten);
+        int n = File::xuatBaiBao(dd);
+        DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + dd + "', " + String::fromInt(n) + " bai bao).");
+    } else if (c == 4) {
+        int n = File::xuatHeThong("tacgia.txt", "tapchi.txt", "baibao.txt");
+        DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (out_tacgia.txt, out_tapchi.txt, out_baibao.txt: ") +
+                              String::fromInt(TacGia::getSize()) + " TG, " +
+                              String::fromInt(TapChi::getSize()) + " TC, " + String::fromInt(n) +
+                              " BB).");
     }
 }
 
 static void chucNangHeThong3File()
 {
     while (true) {
-        DinhDang::inTieuDeMenu("QUAN LY HE THONG 3 FILE DOC LAP (records/)");
-        DinhDang::inDong2Cot(" 1. Nap 3 file mac dinh (TG/TC/BB)", " 3. Luu ra 3 file mac dinh");
-        DinhDang::inDong2Cot(" 2. Nap 3 file tuy chon (records/)", " 4. Luu ra 3 file tuy chon");
+        DinhDang::inTieuDeMenu("NHAP FILE RIENG & HE THONG 3 FILE");
+        DinhDang::inDong2Cot(" 1. Nap lai 3 file mac dinh",         " 5. Nhap file Tac gia rieng (bo sung)");
+        DinhDang::inDong2Cot(" 2. Nap lai 3 file tuy chon",         " 6. Nhap file Tap chi rieng (bo sung)");
+        DinhDang::inDong2Cot(" 3. Xuat 3 file mac dinh",           " 7. Nhap file Bai bao rieng (bo sung)");
+        DinhDang::inDong2Cot(" 4. Xuat 3 file tuy chon",           " 8. Xuat danh sach doi tuong");
         DinhDang::inNganCach2Cot();
         DinhDang::inDong1Cot(" 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
         try {
-            int c = NhapLieu::docSo("Chon (0..4): ", 0, 4);
+            int c = NhapLieu::docSo("Chon (0..8): ", 0, 8);
             if (c == 0) return;
             if (c == 1 || c == 2) {
                 String fTG = (c == 1) ? String(FILE_TACGIA_MD)
-                                      : File::chuanHoaTenFile(NhapLieu::docDong("Ten file Tac gia (trong records/, khong can .txt, 0 de huy): ", false, true));
+                                      : File::chuanHoaTenFileDoc(NhapLieu::docDong("Ten file Tac gia (trong records/, 0 de huy): ", false, true));
                 String fTC = (c == 1) ? String(FILE_TAPCHI_MD)
-                                      : File::chuanHoaTenFile(NhapLieu::docDong("Ten file Tap chi (trong records/, khong can .txt, 0 de huy): ", false, true));
+                                      : File::chuanHoaTenFileDoc(NhapLieu::docDong("Ten file Tap chi (trong records/, 0 de huy): ", false, true));
                 String fBB = (c == 1) ? String(FILE_BAIBAO_MD)
-                                      : File::chuanHoaTenFile(NhapLieu::docDong("Ten file Bai bao (trong records/, khong can .txt, 0 de huy): ", false, true));
+                                      : File::chuanHoaTenFileDoc(NhapLieu::docDong("Ten file Bai bao (trong records/, 0 de huy): ", false, true));
                 if (NhapLieu::xacNhan(String("Xac nhan nap du lieu tu bo 3 file: ") + fTG + ", " + fTC + ", " + fBB + "?")) {
                     int n = File::docHeThong(fTG, fTC, fBB);
                     fileTGHienTai = fTG;
@@ -825,29 +911,43 @@ static void chucNangHeThong3File()
                     fileBBHienTai = fBB;
                     cheDo3File = true;
                     dbThayDoi = false;
-                    cout << "Da nap thanh cong " << TacGia::getSize() << " tac gia, "
-                         << TapChi::getSize() << " tap chi, " << n << " bai bao.\n";
+                    DinhDang::inThanhCong(String("Da nap thanh cong ") + String::fromInt(TacGia::getSize()) + " tac gia, " +
+                                          String::fromInt(TapChi::getSize()) + " tap chi, " + String::fromInt(n) + " bai bao.");
                 }
-            } else {
-                String fTG = (c == 3) ? String(FILE_TACGIA_MD)
-                                      : File::chuanHoaTenFile(NhapLieu::docDong("Ten file xuat Tac gia (khong can .txt, 0 de huy): ", false, true));
-                String fTC = (c == 3) ? String(FILE_TAPCHI_MD)
-                                      : File::chuanHoaTenFile(NhapLieu::docDong("Ten file xuat Tap chi (khong can .txt, 0 de huy): ", false, true));
-                String fBB = (c == 3) ? String(FILE_BAIBAO_MD)
-                                      : File::chuanHoaTenFile(NhapLieu::docDong("Ten file xuat Bai bao (khong can .txt, 0 de huy): ", false, true));
-                if (NhapLieu::xacNhan(String("Xac nhan ghi he thong ra: ") + fTG + ", " + fTC + ", " + fBB + "?")) {
+            } else if (c == 3 || c == 4) {
+                String fTG = (c == 3) ? File::chuanHoaTenFileXuat("tacgia.txt")
+                                      : File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file xuat Tac gia (0 de huy): ", false, true));
+                String fTC = (c == 3) ? File::chuanHoaTenFileXuat("tapchi.txt")
+                                      : File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file xuat Tap chi (0 de huy): ", false, true));
+                String fBB = (c == 3) ? File::chuanHoaTenFileXuat("baibao.txt")
+                                      : File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file xuat Bai bao (0 de huy): ", false, true));
+                if (NhapLieu::xacNhan(String("Xac nhan xuat he thong ra: ") + fTG + ", " + fTC + ", " + fBB + "?")) {
                     int n = File::xuatHeThong(fTG, fTC, fBB);
-                    fileTGHienTai = fTG;
-                    fileTCHienTai = fTC;
-                    fileBBHienTai = fBB;
-                    cheDo3File = true;
                     dbThayDoi = false;
-                    cout << "Da luu " << TacGia::getSize() << " tac gia, "
-                         << TapChi::getSize() << " tap chi, " << n << " bai bao.\n";
+                    DinhDang::inThanhCong(String("Da luu du lieu tai thu muc /records (") + String::fromInt(TacGia::getSize()) + " tac gia, " +
+                                          String::fromInt(TapChi::getSize()) + " tap chi, " + String::fromInt(n) + " bai bao).");
                 }
+            } else if (c == 5) {
+                String ten = NhapLieu::docDong("Nhap ten file Tac gia rieng (trong records/, 0 de huy): ", false, true);
+                int n = File::docFileTacGia(ten, false, false, true);
+                if (n > 0) dbThayDoi = true;
+                DinhDang::inThanhCong(String("Hoan tat nap file Tac gia rieng (so tac gia them/cap nhat: ") + String::fromInt(n) + ").");
+            } else if (c == 6) {
+                String ten = NhapLieu::docDong("Nhap ten file Tap chi rieng (trong records/, 0 de huy): ", false, true);
+                int n = File::docFileTapChi(ten, false, false, true);
+                if (n > 0) dbThayDoi = true;
+                DinhDang::inThanhCong(String("Hoan tat nap file Tap chi rieng (so tap chi them/cap nhat: ") + String::fromInt(n) + ").");
+            } else if (c == 7) {
+                String ten = NhapLieu::docDong("Nhap ten file Bai bao rieng (trong records/, 0 de huy): ", false, true);
+                int tgTruoc = TacGia::getSize(), tcTruoc = TapChi::getSize();
+                int n = File::docFileBaiBao(ten, false, false, true);
+                if (n > 0 || TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) dbThayDoi = true;
+                DinhDang::inThanhCong(String("Hoan tat nap file Bai bao rieng (so bai bao them/cap nhat: ") + String::fromInt(n) + ").");
+            } else if (c == 8) {
+                chucNangXuatDanhSachDoiTuong();
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }
@@ -856,40 +956,45 @@ static void chucNangHeThong3File()
 static void chucNangFileKichBan()
 {
     while (true) {
-        DinhDang::inTieuDeMenu("NAP / XUAT 1 FILE KICH BAN HOAC TONG HOP (records/)");
-        DinhDang::inDong2Cot(" 1. Export toan bo ra 1 file (.txt)", " 3. Nap them (gop vao DB) tu 1 file");
+        DinhDang::inTieuDeMenu("NAP / XUAT 1 FILE TONG HOP");
+        DinhDang::inDong2Cot(" 1. Xuat toan bo he thong ra file", " 3. Nap them (gop vao DB) tu 1 file");
         DinhDang::inDong2Cot(" 2. Nap lai (thay the DB) tu 1 file", " 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
         try {
             int c = NhapLieu::docSo("Chon (0..3): ", 0, 3);
             if (c == 0) return;
-            String tenNhap = NhapLieu::docDong("Nhap ten file trong thu muc records/ (khong can .txt, 0 de huy): ", false, true);
-            String tenFile = File::chuanHoaTenFile(tenNhap);
             if (c == 1) {
+                String tenNhap = NhapLieu::docDong("Nhap ten file xuat (khong can .txt, 0 de huy): ", false, true);
+                String tenFile = File::chuanHoaTenFileXuat(tenNhap);
                 if (NhapLieu::xacNhan(String("Xac nhan xuat toan bo he thong ra '") + tenFile + "'?")) {
                     int n = File::xuatFile(tenFile);
-                    if (!cheDo3File && tenFile.equalsIgnoreCase(fileTongHopHienTai)) dbThayDoi = false;
-                    cout << "Da xuat " << TacGia::getSize() << " TG, " << TapChi::getSize()
-                         << " TC, " << n << " BB ra file '" << tenFile << "'.\n";
+                    dbThayDoi = false;
+                    DinhDang::inThanhCong(String("Da xuat du lieu tai thu muc /records (file '") + tenFile + "', " +
+                                          String::fromInt(TacGia::getSize()) + " TG, " +
+                                          String::fromInt(TapChi::getSize()) + " TC, " +
+                                          String::fromInt(n) + " BB).");
                 }
             } else {
+                String tenNhap = NhapLieu::docDong("Nhap ten file trong thu muc records/ (khong can .txt, 0 de huy): ", false, true);
+                String tenFile = File::chuanHoaTenFileDoc(tenNhap);
                 bool thayThe = (c == 2);
                 String cauHoi = thayThe ? (String("Xac nhan XOA DB hien tai va nap lai tu '") + tenFile + "'?")
                                         : (String("Xac nhan nap them du lieu tu '") + tenFile + "'?");
                 if (NhapLieu::xacNhan(cauHoi)) {
-                    int n = thayThe ? File::docFile(tenFile) : File::themTuFile(tenFile, true);
+                    int tgTruoc = TacGia::getSize(), tcTruoc = TapChi::getSize();
+                    int n = thayThe ? File::docFile(tenFile) : File::themTuFile(tenFile, false, true);
                     if (thayThe) {
                         fileTongHopHienTai = tenFile;
                         cheDo3File = false;
                         dbThayDoi = false;
-                    } else if (n > 0) {
+                    } else if (n > 0 || TacGia::getSize() != tgTruoc || TapChi::getSize() != tcTruoc) {
                         dbThayDoi = true;
                     }
-                    cout << "Da nap " << n << " bai bao tu file '" << tenFile << "'.\n";
+                    DinhDang::inThanhCong(String("Da nap ") + String::fromInt(n) + " bai bao tu file '" + tenFile + "'.");
                 }
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }
@@ -899,60 +1004,57 @@ static bool xuLyLuuTruocKhiThoat()
 {
     if (!dbThayDoi || cin.eof()) return true;
     while (true) {
-        DinhDang::inTieuDeMenu("DU LIEU DA THAY DOI! BAN MUON LUU TRUOC KHI THOAT?");
-        String muc1 = cheDo3File ? String(" 1. Ghi de bo 3 file (TG/TC/BB)")
-                                 : (String(" 1. Ghi de (") + fileTongHopHienTai + ")");
+        DinhDang::inTieuDeMenu("DU LIEU DA THAY DOI! BAN CO MUON LUU LAI TRUOC KHI THOAT?");
+        String muc1 = cheDo3File ? String(" 1. Xuat 3 file mac dinh")
+                                 : (String(" 1. Xuat 1 file mac dinh"));
         DinhDang::inDong2Cot(muc1,                             " 3. Huy bo (thoat khong luu)");
-        DinhDang::inDong2Cot(" 2. Luu ra file moi (records/)", " 0. Quay lai menu chinh");
+        DinhDang::inDong2Cot(" 2. Xuat ra ten file moi",       " 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
         try {
             int chon = NhapLieu::docSo("Chon (0..3): ", 0, 3);
             if (chon == 0) return false;
             if (chon == 3) {
-                cout << "Da huy bo cac thay doi chua luu.\n";
+                DinhDang::inCanhBao("Da huy bo cac thay doi chua luu.");
                 return true;
             }
             if (chon == 1) {
                 if (cheDo3File) {
-                    int n = File::xuatHeThong(fileTGHienTai, fileTCHienTai, fileBBHienTai);
+                    int n = File::xuatHeThong("tacgia.txt", "tapchi.txt", "baibao.txt");
                     dbThayDoi = false;
-                    cout << "Da ghi de " << TacGia::getSize() << " TG, " << TapChi::getSize()
-                         << " TC, " << n << " BB vao bo 3 file.\n";
+                    DinhDang::inThanhCong(String("Da luu du lieu tai thu muc /records (out_tacgia.txt, out_tapchi.txt, out_baibao.txt: ") +
+                                          String::fromInt(TacGia::getSize()) + " TG, " +
+                                          String::fromInt(TapChi::getSize()) + " TC, " + String::fromInt(n) +
+                                          " BB).");
                 } else {
-                    int n = File::xuatFile(fileTongHopHienTai);
+                    String tenOut = File::chuanHoaTenFileXuat(fileTongHopHienTai);
+                    int n = File::xuatFile(tenOut);
                     dbThayDoi = false;
-                    cout << "Da ghi de " << n << " bai bao vao file '" << fileTongHopHienTai << "'.\n";
+                    DinhDang::inThanhCong(String("Da luu du lieu tai thu muc /records (file '") + tenOut + "', " + String::fromInt(n) + " bai bao).");
                 }
                 return true;
             }
             if (chon == 2) {
-                cout << "-> Chon kieu luu moi: 1. Bo 3 file doc lap (TG/TC/BB)   2. 1 file tong hop\n";
+                cout << "-> Chon kieu xuat moi: 1. Bo 3 file doc lap (TG/TC/BB)   2. 1 file tong hop\n";
                 int kieu = NhapLieu::docSo("   Chon (0 de huy, 1..2): ", 0, 2);
                 if (kieu == 0) continue;
                 if (kieu == 1) {
-                    String fTG = File::chuanHoaTenFile(NhapLieu::docDong("Ten file Tac gia moi (0 de huy): ", false, true));
-                    String fTC = File::chuanHoaTenFile(NhapLieu::docDong("Ten file Tap chi moi (0 de huy): ", false, true));
-                    String fBB = File::chuanHoaTenFile(NhapLieu::docDong("Ten file Bai bao moi (0 de huy): ", false, true));
+                    String fTG = File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file Tac gia moi (0 de huy): ", false, true));
+                    String fTC = File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file Tap chi moi (0 de huy): ", false, true));
+                    String fBB = File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file Bai bao moi (0 de huy): ", false, true));
                     int n = File::xuatHeThong(fTG, fTC, fBB);
-                    fileTGHienTai = fTG;
-                    fileTCHienTai = fTC;
-                    fileBBHienTai = fBB;
-                    cheDo3File = true;
                     dbThayDoi = false;
-                    cout << "Da luu " << n << " bai bao ra bo 3 file moi.\n";
+                    DinhDang::inThanhCong(String("Da luu du lieu tai thu muc /records (bo 3 file, ") + String::fromInt(n) + " bai bao).");
                     return true;
                 } else {
-                    String tenMoi = File::chuanHoaTenFile(NhapLieu::docDong("Ten file moi (0 de huy): ", false, true));
+                    String tenMoi = File::chuanHoaTenFileXuat(NhapLieu::docDong("Ten file moi (0 de huy): ", false, true));
                     int n = File::xuatFile(tenMoi);
-                    fileTongHopHienTai = tenMoi;
-                    cheDo3File = false;
                     dbThayDoi = false;
-                    cout << "Da luu " << n << " bai bao ra file moi '" << tenMoi << "'.\n";
+                    DinhDang::inThanhCong(String("Da luu du lieu tai thu muc /records (file '") + tenMoi + "', " + String::fromInt(n) + " bai bao).");
                     return true;
                 }
             }
         } catch (const LoiNgoaiLe& e) {
-            if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (!e.laHuy()) DinhDang::inLoi(e.what());
             if (cin.eof()) return true;
         }
     }
@@ -964,19 +1066,19 @@ int main()
         int n = File::docHeThong(FILE_TACGIA_MD, FILE_TAPCHI_MD, FILE_BAIBAO_MD);
         cheDo3File = true;
         dbThayDoi = false;
-        cout << "Da nap he thong tu 3 file (records/tacgia.txt, tapchi.txt, baibao.txt): "
-             << TacGia::getSize() << " tac gia, "
-             << TapChi::getSize() << " tap chi, "
-             << n << " bai bao.\n";
+        DinhDang::inThanhCong(String("Da nap he thong tu 3 file (records/tacgia.txt, tapchi.txt, baibao.txt): ") +
+                              String::fromInt(TacGia::getSize()) + " tac gia, " +
+                              String::fromInt(TapChi::getSize()) + " tap chi, " +
+                              String::fromInt(n) + " bai bao.");
     } catch (const LoiNgoaiLe&) {
         try {
-            fileTongHopHienTai = File::chuanHoaTenFile(FILE_KICHBAN_MD);
+            fileTongHopHienTai = File::chuanHoaTenFileDoc(FILE_KICHBAN_MD);
             int n = File::docFile(fileTongHopHienTai);
             cheDo3File = false;
             dbThayDoi = false;
-            cout << "Da nap " << n << " bai bao tu file '" << fileTongHopHienTai << "'.\n";
+            DinhDang::inThanhCong(String("Da nap ") + String::fromInt(n) + " bai bao tu file '" + fileTongHopHienTai + "'.");
         } catch (const LoiNgoaiLe& e) {
-            cout << "Canh bao: " << e.what() << ". Danh sach bat dau rong.\n";
+            DinhDang::inCanhBao(String(e.what()) + ". Danh sach bat dau rong.");
         }
     }
 
@@ -1002,8 +1104,9 @@ int main()
                 case 11: chucNangQuanLyTacGia(); break;
                 case 12: chucNangQuanLyTapChi(); break;
                 case 13:
-                    TapChi::inTomTatMa();
-                    TacGia::inTomTatMa();
+                    BaiBaoKH::print();
+                    TapChi::print();
+                    TacGia::print();
                     Search::hoiTruyXuatNhanh();
                     break;
                 case 14: chucNangThongKe(); break;
@@ -1015,8 +1118,8 @@ int main()
                 default: break;
             }
         } catch (const LoiNgoaiLe& e) {
-            if (e.laHuy()) cout << "-> " << e.what() << ".\n";
-            else cout << "Loi: " << e.what() << "\n";
+            if (e.laHuy()) DinhDang::inCanhBao(String("-> ") + e.what() + ".");
+            else DinhDang::inLoi(e.what());
             if (cin.eof()) break;
             chon = -1;
         }
@@ -1025,6 +1128,6 @@ int main()
     BaiBaoKH::clear();
     TapChi::clear();
     TacGia::clear();
-    cout << "Tam biet!\n";
+    DinhDang::inThanhCong("Tam biet!");
     return 0;
 }

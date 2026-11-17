@@ -29,6 +29,7 @@ class TapChiQuocTe : public TapChi
         String getPhanLoai() const override;
         String getLoaiTapChi() const override;
         String getThongTinXepHang() const override;
+        String danhSachTruongThieu() const override;
         TapChi* clone() const override;
 
         void nhapDacThu();

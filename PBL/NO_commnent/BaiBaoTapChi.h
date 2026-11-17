@@ -25,6 +25,7 @@ class BaiBaoTapChi : public BaiBaoKH
         int getTapxuatban() const override;
         const TapChi* getTapChi() const override;
         String getNoiCongBoTomTat() const override;
+        String danhSachTruongThieu() const override;
         BaiBaoKH* clone() const override;
 
         void setMaTapChi(const String& maTC);

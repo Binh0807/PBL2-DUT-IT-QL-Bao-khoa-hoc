@@ -113,18 +113,42 @@ int Search::searchYear(int namXuatBan)
 
 bool Search::truyXuatTheoMaBatKy(const String& ma)
 {
-    if (ma.empty()) return false;
-    BaiBaoKH* bb = BaiBaoKH::timID(ma);
+    String maChuan = ma.trim().toUpper();
+    if (maChuan.empty()) return false;
+
+    if (maChuan.laToanSo()) {
+        BaiBaoKH* bbSo = BaiBaoKH::timID(String("BB") + maChuan);
+        TacGia* tgSo = TacGia::timID(String("TG") + maChuan);
+        TapChi* tcSo = TapChi::timID(String("TC") + maChuan);
+        int soKhop = (bbSo ? 1 : 0) + (tgSo ? 1 : 0) + (tcSo ? 1 : 0);
+        if (soKhop == 1) {
+            if (bbSo) { bbSo->Xuatthongtin(); return true; }
+            if (tgSo) { tgSo->xuatChiTietKemBaiBao(); return true; }
+            if (tcSo) { tcSo->xuatChiTietKemBaiBao(); return true; }
+        } else if (soKhop > 1) {
+            DinhDang::inThongTin(String("So '") + maChuan + "' khop voi nhieu loai ma:");
+            if (bbSo) cout << "   1. Bai bao : " << bbSo->getMaBaiBao() << " - " << bbSo->getTenBaiBao() << "\n";
+            if (tcSo) cout << "   2. Tap chi : " << tcSo->getMaTapChi() << " - " << tcSo->getTenTapChi() << "\n";
+            if (tgSo) cout << "   3. Tac gia : " << tgSo->getMaTacGia() << " - " << tgSo->getHoTen() << "\n";
+            int chon = NhapLieu::docSo("Chon loai muon xem (1..3, 0 de huy): ", 0, 3);
+            if (chon == 1 && bbSo) { bbSo->Xuatthongtin(); return true; }
+            if (chon == 2 && tcSo) { tcSo->xuatChiTietKemBaiBao(); return true; }
+            if (chon == 3 && tgSo) { tgSo->xuatChiTietKemBaiBao(); return true; }
+            if (chon == 0) return true;
+        }
+    }
+
+    BaiBaoKH* bb = BaiBaoKH::timID(maChuan);
     if (bb) {
         bb->Xuatthongtin();
         return true;
     }
-    TacGia* tg = TacGia::timID(ma);
+    TacGia* tg = TacGia::timID(maChuan);
     if (tg) {
         tg->xuatChiTietKemBaiBao();
         return true;
     }
-    TapChi* tc = TapChi::timID(ma);
+    TapChi* tc = TapChi::timID(maChuan);
     if (tc) {
         tc->xuatChiTietKemBaiBao();
         return true;
@@ -137,15 +161,17 @@ void Search::hoiTruyXuatNhanh()
     while (true) {
         try {
             String ma = NhapLieu::docDong(
-                "[TRUY XUAT TU MA] Nhap Ma BB / Ma TC / Ma TG de xem chi tiet (Enter hoac 0 de quay lai): ",
+                String(DinhDang::MAU_CYAN) +
+                "[TRUY XUAT TU MA] Nhap Ma BB / Ma TC / Ma TG (hoac chi nhap so, Enter/0 de quay lai): " +
+                DinhDang::MAU_RESET,
                 true, true).trim();
             if (ma.empty()) return;
             if (!truyXuatTheoMaBatKy(ma)) {
-                cout << "Khong tim thay bai bao, tap chi hoac tac gia nao co ma '" << ma << "'.\n";
+                DinhDang::inLoi(String("Khong tim thay bai bao, tap chi hoac tac gia nao co ma '") + ma.toUpper() + "'.");
             }
         } catch (const LoiNgoaiLe& e) {
             if (e.laHuy()) return;
-            cout << "Loi: " << e.what() << "\n";
+            DinhDang::inLoi(e.what());
             if (cin.eof()) return;
         }
     }

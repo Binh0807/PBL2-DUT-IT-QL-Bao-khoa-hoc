@@ -12,15 +12,18 @@ namespace {
     String layTruongTapChi(const BaiBaoKH* p, bool layPhanLoai)
     {
         if (p->getLoaiBaiBao().equalsIgnoreCase("HOINGHI")) {
-            if (layPhanLoai) return String("HOINGHI (") + p->getHangCore() + ")";
-            return p->getTenHoiNghi();
+            if (layPhanLoai) {
+                String hc = p->getHangCore().empty() ? String("Chua ro") : p->getHangCore();
+                return String("HOINGHI (") + hc + ")";
+            }
+            return p->getTenHoiNghi().empty() ? String("(chua ro)") : p->getTenHoiNghi();
         }
         const TapChi* tc = p->getTapChi();
         if (!tc) return String("(chua ro)");
         if (layPhanLoai) {
             return tc->getPhanLoai() + " (" + tc->getLoaiTapChi() + ")";
         }
-        return tc->getNXB();
+        return tc->getNXB().empty() ? String("(chua ro)") : tc->getNXB();
     }
 }
 
@@ -28,13 +31,14 @@ void ThongKe::inDongThongKe(const String& nhom, int soLuong, int tong)
 {
     int nguyen = tong > 0 ? (soLuong * 100) / tong : 0;
     int le = tong > 0 ? ((soLuong * 1000) / tong) % 10 : 0;
-    cout << DinhDang::canTrai(nhom, 40) << DinhDang::canPhai(soLuong, 5)
-         << "  (" << nguyen << "." << le << "%)\n";
+    cout << DinhDang::canTrai(nhom, 40)
+         << DinhDang::MAU_XANH_LA << DinhDang::canPhai(soLuong, 5) << DinhDang::MAU_RESET
+         << "  (" << DinhDang::MAU_VANG << nguyen << "." << le << "%" << DinhDang::MAU_RESET << ")\n";
 }
 
 void ThongKe::ThongkeNam()
 {
-    cout << "\n=== THONG KE THEO NAM XUAT BAN ===\n";
+    cout << "\n" << DinhDang::MAU_CYAN << "=== THONG KE THEO NAM XUAT BAN ===" << DinhDang::MAU_RESET << "\n";
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
         bool daDem = false;
         for (BaiBaoKH* q = BaiBaoKH::head; q != p; q = q->next)
@@ -43,14 +47,15 @@ void ThongKe::ThongkeNam()
         int dem = 0;
         for (BaiBaoKH* q = p; q; q = q->next)
             if (q->namxuatban == p->namxuatban) dem++;
-        inDongThongKe(String::fromInt(p->namxuatban), dem, BaiBaoKH::size);
+        String nhan = (p->namxuatban > 0) ? String::fromInt(p->namxuatban) : String("(Chua ro nam)");
+        inDongThongKe(nhan, dem, BaiBaoKH::size);
     }
-    cout << "Tong: " << BaiBaoKH::size << " bai bao\n";
+    cout << DinhDang::MAU_VANG << "Tong: " << BaiBaoKH::size << " bai bao" << DinhDang::MAU_RESET << "\n";
 }
 
 void ThongKe::ThongkeLoai()
 {
-    cout << "\n=== THONG KE THEO LOAI BAI BAO / TAP CHI ===\n";
+    cout << "\n" << DinhDang::MAU_CYAN << "=== THONG KE THEO LOAI BAI BAO / TAP CHI ===" << DinhDang::MAU_RESET << "\n";
     int demQT = 0, demTN = 0, demHN = 0;
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
         if (p->getLoaiBaiBao().equalsIgnoreCase("HOINGHI")) {
@@ -65,7 +70,7 @@ void ThongKe::ThongkeLoai()
     if (demTN > 0) inDongThongKe("TAP CHI TRONGNUOC", demTN, BaiBaoKH::size);
     if (demHN > 0) inDongThongKe("BAI BAO HOI NGHI (HOINGHI)", demHN, BaiBaoKH::size);
 
-    cout << "--- Chi tiet theo phan hang ---\n";
+    cout << DinhDang::MAU_XAM << "--- Chi tiet theo phan hang ---" << DinhDang::MAU_RESET << "\n";
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
         String loaiP = layTruongTapChi(p, true);
         bool daDem = false;
@@ -77,12 +82,12 @@ void ThongKe::ThongkeLoai()
             if (layTruongTapChi(q, true) == loaiP) dem++;
         inDongThongKe(String("  + ") + loaiP, dem, BaiBaoKH::size);
     }
-    cout << "Tong: " << BaiBaoKH::size << " bai bao\n";
+    cout << DinhDang::MAU_VANG << "Tong: " << BaiBaoKH::size << " bai bao" << DinhDang::MAU_RESET << "\n";
 }
 
 void ThongKe::ThongkeNXB()
 {
-    cout << "\n=== THONG KE THEO NHA XUAT BAN / HOI NGHI ===\n";
+    cout << "\n" << DinhDang::MAU_CYAN << "=== THONG KE THEO NHA XUAT BAN / HOI NGHI ===" << DinhDang::MAU_RESET << "\n";
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
         String nxbP = layTruongTapChi(p, false);
         bool daDem = false;
@@ -94,12 +99,12 @@ void ThongKe::ThongkeNXB()
             if (layTruongTapChi(q, false) == nxbP) dem++;
         inDongThongKe(nxbP, dem, BaiBaoKH::size);
     }
-    cout << "Tong: " << BaiBaoKH::size << " bai bao\n";
+    cout << DinhDang::MAU_VANG << "Tong: " << BaiBaoKH::size << " bai bao" << DinhDang::MAU_RESET << "\n";
 }
 
 void ThongKe::ThongkeTacGia()
 {
-    cout << "\n=== THONG KE SO BAI BAO THEO TAC GIA ===\n";
+    cout << "\n" << DinhDang::MAU_CYAN << "=== THONG KE SO BAI BAO THEO TAC GIA ===" << DinhDang::MAU_RESET << "\n";
     int soTacGiaCoBB = 0;
     for (TacGia* tg = TacGia::getHead(); tg; tg = tg->getNext()) {
         int dem = BaiBaoKH::demBaiBaoCuaTacGia(tg->getMaTacGia());
@@ -109,6 +114,6 @@ void ThongKe::ThongkeTacGia()
                       BaiBaoKH::danhSachMaBaiBaoCuaTacGia(tg->getMaTacGia()) + "]";
         inDongThongKe(nhan, dem, BaiBaoKH::size);
     }
-    cout << "Tong: " << soTacGiaCoBB << "/" << TacGia::getSize() << " tac gia co bai bao, "
-         << BaiBaoKH::size << " bai bao\n";
+    cout << DinhDang::MAU_VANG << "Tong: " << soTacGiaCoBB << "/" << TacGia::getSize() << " tac gia co bai bao, "
+         << BaiBaoKH::size << " bai bao" << DinhDang::MAU_RESET << "\n";
 }

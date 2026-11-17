@@ -85,6 +85,9 @@ class BaiBaoKH : public ThucThe
         virtual String getDiaDiem() const { return ""; }
         virtual String getHangCore() const { return ""; }
         virtual String getNoiCongBoTomTat() const = 0;
+        virtual String danhSachTruongThieu() const = 0;
+        bool coThieuThongTin() const;
+        void canhBaoThieuThongTin() const;
         virtual BaiBaoKH* clone() const = 0;
 
         void xuatDong(int stt) const;

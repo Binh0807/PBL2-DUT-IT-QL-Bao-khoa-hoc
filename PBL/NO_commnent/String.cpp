@@ -95,6 +95,26 @@ String String::toLower() const
     return res;
 }
 
+String String::toUpper() const
+{
+    String res(*this);
+    for (int i = 0; i < res.length; i++) {
+        if (res.data[i] >= 'a' && res.data[i] <= 'z') {
+            res.data[i] = static_cast<char>(res.data[i] - 'a' + 'A');
+        }
+    }
+    return res;
+}
+
+bool String::laToanSo() const
+{
+    if (length == 0) return false;
+    for (int i = 0; i < length; i++) {
+        if (data[i] < '0' || data[i] > '9') return false;
+    }
+    return true;
+}
+
 bool String::equalsIgnoreCase(const String& other) const
 {
     return toLower() == other.toLower();
@@ -207,7 +227,6 @@ ostream& operator<<(ostream& out, const String& s)
     out << s.data;
     return out;
 }
-
 
 String String::trim() const
 {
