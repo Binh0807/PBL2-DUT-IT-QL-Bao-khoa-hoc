@@ -1,110 +1,99 @@
 @startuml
-title So do Quan he giua cac Doi tuong (Object & Key-Reference Diagram - PBL2)
+title So do Quan he Thuc the (Entity-Relationship Diagram - PBL2)
 skinparam linetype ortho
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam handwritten false
 
-package "Khoa & Lien ket Khong so huu (ID Reference)" {
-  object "bb001 : BaiBaoTapChi" as BB001 {
-    MaDinhDanh = "BB001"
-    TenBaiBao = "Deep learning"
-    maTapChi = "TC01"
-    soxuatban = 7553
-    tapxuatban = 521
-    namxuatban = 2015
-    dsMaTacGia = ["TG01", "TG02", "TG03"]
-    dsVaiTro = ["Tac gia chinh", "Tac gia lien he", "Dong tac gia"]
-  }
-
-  object "bb025 : BaiBaoHoiNghi" as BB025 {
-    MaDinhDanh = "BB025"
-    TenBaiBao = "Attention Is All You Need"
-    TenHoiNghi = "NeurIPS 2017"
-    DiaDiem = "Long Beach, California, USA"
-    HangCore = "CORE A*"
-    namxuatban = 2017
-    dsMaTacGia = ["TG04", "TG06"]
-    dsVaiTro = ["Tac gia chinh", "Dong tac gia"]
-  }
-
-  object "bb061 : BaiBaoTapChi" as BB061 {
-    MaDinhDanh = "BB061"
-    TenBaiBao = "Nhan dang chu Viet..."
-    maTapChi = "TC24"
-    soxuatban = 4
-    tapxuatban = 65
-    namxuatban = 2023
-    dsMaTacGia = ["TG139", "TG140"]
-    dsVaiTro = ["Tac gia chinh", "Tac gia lien he"]
-  }
+skinparam entity {
+    BackgroundColor white
+    BorderColor #2C3E50
+    ArrowColor #2C3E50
 }
 
-package "Danh muc Tap chi doc lap (TapChi* List)" {
-  object "tc01 : TapChiQuocTe" as TC01 {
-    MaDinhDanh = "TC01"
-    TenTapChi = "Nature"
-    NXB = "Nature Portfolio"
-    ChiMuc = "ISI"
-    Quartile = "Q1"
-    ImpactFactor = "64.8"
-  }
-
-  object "tc24 : TapChiTrongNuoc" as TC24 {
-    MaDinhDanh = "TC24"
-    TenTapChi = "Tap chi KH&CN Viet Nam"
-    NXB = "Bo KH&CN"
-    Nganh = "Cong nghe thong tin"
-  }
+entity "TACGIA" as TACGIA {
+  * MaDinhDanh : string <<PK>>
+  --
+  * HoTen : string
+  HocVi : string
+  LinhVuc : string
+  DonVi : string
+  Email : string
+  SoDienThoai : string
+  DiaChi : string
+  .. Quy tac lien he ..
+  It nhat 1 kenh (Email / SDT / DiaChi)
 }
 
-package "Danh muc Tac gia doc lap (TacGia List)" {
-  object "tg01 : TacGia" as TG01 {
-    MaDinhDanh = "TG01"
-    HoTen = "Yann LeCun"
-    HocVi = "GS.TS"
-    Email = "yann@cs.nyu.edu"
-    SoDienThoai = "0912345601"
-  }
-
-  object "tg02 : TacGia" as TG02 {
-    MaDinhDanh = "TG02"
-    HoTen = "Yoshua Bengio"
-    HocVi = "GS.TS"
-    Email = ""
-    SoDienThoai = "0987654321"
-  }
-
-  object "tg04 : TacGia" as TG04 {
-    MaDinhDanh = "TG04"
-    HoTen = "David Silver"
-    HocVi = "TS"
-    Email = "davidsilver@google.com"
-  }
-
-  object "tg139 : TacGia" as TG139 {
-    MaDinhDanh = "TG139"
-    HoTen = "Nguyen Van An"
-    HocVi = "PGS.TS"
-    Email = "nvan@dut.udn.vn"
-  }
+entity "TAPCHI" as TAPCHI {
+  * MaDinhDanh : string <<PK>>
+  --
+  * PhanLoai : string  {QUOCTE | TRONGNUOC}
+  * TenTapChi : string
+  * NXB : string
+  -- Nhanh TapChiQuocTe --
+  ChiMuc : string       {ISI | Scopus}
+  Quartile : string     {Q1 | Q2 | Q3 | Q4}
+  ImpactFactor : string {IF}
+  -- Nhanh TapChiTrongNuoc --
+  Nganh : string        {Xet duyet GS/PGS}
 }
 
-BB001 --> TC01 : maTapChi = "TC01"\n(N..1 TapChi::timID)
-BB061 --> TC24 : maTapChi = "TC24"\n(N..1 TapChi::timID)
+entity "BAIBAOKH" as BAIBAOKH {
+  * MaDinhDanh : string <<PK>>
+  --
+  * LoaiBaiBao : string {TAPCHI | HOINGHI}
+  * TenBaiBao : string
+  * NamXuatBan : int
+  -- Nhanh BaiBaoTapChi --
+  maTapChi : string     <<FK>>
+  soxuatban : int
+  tapxuatban : int
+  -- Nhanh BaiBaoHoiNghi --
+  TenHoiNghi : string
+  DiaDiem : string
+  HangCore : string    {CORE A* | CORE A | ...}
+}
 
-BB001 --> TG01 : dsMaTacGia[0] = "TG01"\n(Vai tro: Tac gia chinh)
-BB001 --> TG02 : dsMaTacGia[1] = "TG02"\n(Vai tro: Tac gia lien he)
-BB025 --> TG04 : dsMaTacGia[0] = "TG04"\n(Vai tro: Tac gia chinh)
-BB061 --> TG139 : dsMaTacGia[0] = "TG139"\n(Vai tro: Tac gia chinh)
+entity "THAM_GIA_BAIBAO" as THAM_GIA {
+  * MaBaiBao : string <<FK, PK>>
+  * MaTacGia : string <<FK, PK>>
+  * ThuTu : int       <<PK>>
+  --
+  * VaiTro : string
+  .. Vai tro quy dinh ..
+  - Tac gia chinh (First Author)
+  - Tac gia lien he (Corresponding)
+  - Dong tac gia (Co-author)
+}
 
-note bottom of BB025
-  BaiBaoHoiNghi khong lien ket TapChi.
-  Chi lien ket TacGia qua dsMaTacGia[].
+' Moi quan he giua cac thuc the
+TAPCHI ||--o{ BAIBAOKH : "dang tai (maTapChi)\n[0..N]"
+BAIBAOKH ||--|{ THAM_GIA : "duoc viet boi\n[1..N]"
+TACGIA ||--o{ THAM_GIA : "dong gop\n[0..N]"
+
+note bottom of BAIBAOKH
+  <b>Rang buoc toan ven tham chieu:</b>
+  * <b>BaiBaoTapChi:</b> bat buoc maTapChi ton tai trong TAPCHI.
+  * <b>BaiBaoHoiNghi:</b> khong dung maTapChi.
+  * <b>soTacGia >= 1:</b> 1 bai bao bat buoc co it nhat 1 tac gia.
 end note
 
-note right of TC01
-  Defense in Depth:
-  TapChi::goBo() chan xoa TC01
-  neu demBaiBaoCuaTapChi("TC01") > 0.
-  TacGia::goBo() chan xoa TG01
-  neu con BaiBaoKH tham chieu.
+note bottom of THAM_GIA
+  <b>Cai dat thuc te trong C++:</b>
+  * Thuc the THAM_GIA_BAIBAO duoc to chuc ben trong BaiBaoKH
+    qua 2 mang dong song song khong so huu con tro:
+    - <b>String* dsMaTacGia</b> (mang ma tac gia FK)
+    - <b>String* dsVaiTro</b> (mang chuoi vai tro tuong ung)
 end note
+
+note right of TACGIA
+  <b>Rang buoc xoa (Defense in Depth):</b>
+  * <b>TacGia::goBo():</b> Chan xoa neu con
+    bai bao tham chieu hoac la tac gia
+    duy nhat cua 1 bai bao.
+  * <b>TapChi::goBo():</b> Chan xoa neu
+    con bai bao tham chieu maTapChi.
+end note
+
 @enduml
