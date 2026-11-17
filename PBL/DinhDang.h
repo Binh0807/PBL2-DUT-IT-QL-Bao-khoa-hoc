@@ -1,3 +1,6 @@
+#ifndef DINHDANG_H
+#define DINHDANG_H
+
 // Lop DinhDang: ho tro can le, ke bang va ve khung menu khi in
 class DinhDang
 {
@@ -16,3 +19,5 @@ class DinhDang
         static void inNganCach2Cot();
         static void inChanMenu();
 };
+
+#endif

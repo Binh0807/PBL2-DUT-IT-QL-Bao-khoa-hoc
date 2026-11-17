@@ -1,3 +1,6 @@
+#ifndef NHAPLIEU_H
+#define NHAPLIEU_H
+
 // Lop NhapLieu: nhap du lieu an toan tu ban phim.
 // Khi du lieu khong hop le, lap tuc thong bao va cho nguoi dung chon Nhap lai (1) hoac Thoat (0).
 class NhapLieu
@@ -9,3 +12,5 @@ class NhapLieu
         static bool xacNhan(const String& cauHoi);
         static bool hoiTiepTuc(const String& cauHoi);
 };
+
+#endif

@@ -1,3 +1,6 @@
+#ifndef FILE_H
+#define FILE_H
+
 // Lop File: doc/ghi danh sach BaiBaoKH tu/ra file van ban (.txt) trong thu muc records/
 class File
 {
@@ -14,3 +17,5 @@ class File
 
         static void xuatThemBaiBao(const String& tenFile, const BaiBaoKH& bb);
 };
+
+#endif

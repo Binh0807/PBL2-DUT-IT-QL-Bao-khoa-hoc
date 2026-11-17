@@ -1,3 +1,6 @@
+#ifndef DINHDANG_H
+#define DINHDANG_H
+
 class DinhDang
 {
     public:
@@ -15,3 +18,5 @@ class DinhDang
         static void inNganCach2Cot();
         static void inChanMenu();
 };
+
+#endif

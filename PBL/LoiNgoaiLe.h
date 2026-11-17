@@ -1,3 +1,6 @@
+#ifndef LOINGOAILE_H
+#define LOINGOAILE_H
+
 // Lop LoiNgoaiLe: ngoai le tu dinh nghia cua chuong trinh (ho tro danh dau thao tac huy/thoat)
 class LoiNgoaiLe
 {
@@ -10,3 +13,5 @@ class LoiNgoaiLe
         bool laHuy() const;
         static LoiNgoaiLe taoHuy();
 };
+
+#endif

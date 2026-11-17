@@ -1,3 +1,6 @@
+#ifndef SEARCH_H
+#define SEARCH_H
+
 class Search
 {
     private:
@@ -23,3 +26,5 @@ class Search
         static int locBaiBao(BaiBaoKH** dsLoc, int soLuongHienTai, int tieuChi,
                              const String& tuKhoa, int tuSo = 0, int denSo = 0);
 };
+
+#endif

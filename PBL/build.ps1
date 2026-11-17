@@ -13,6 +13,7 @@ $srcFiles = @(
     "NhapLieu.cpp",
     "DinhDang.cpp",
     "TapChi.cpp",
+    "Nguoi.cpp",
     "TacGia.cpp",
     "BaiBaoKH.cpp",
     "Search.cpp",

@@ -1,3 +1,6 @@
+#ifndef THUCTHE_H
+#define THUCTHE_H
+
 class ThucThe
 {
     public:
@@ -9,3 +12,5 @@ class ThucThe
         virtual void Suathongtin() = 0;
         virtual String toDong() const = 0;
 };
+
+#endif

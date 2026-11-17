@@ -1,3 +1,6 @@
+#ifndef BAIBAOKH_H
+#define BAIBAOKH_H
+
 class Search;
 class Sort;
 class ThongKe;
@@ -7,7 +10,7 @@ class File;
 enum TieuChi { THEO_MA = 1, THEO_TEN, THEO_MATACGIA, THEO_MATAPCHI, THEO_TENTAPCHI, THEO_NXB, THEO_NAM };
 
 // Lop BaiBaoKH: mot bai bao khoa hoc, dong thoi la nut cua danh sach lien ket don (head, tail, size, next).
-// Quan he: BaiBaoKH "co" mot TapChi (composition) va "co" nhieu TacGia (mang dong quan ly bang con tro TacGia*).
+// Quan he: BaiBaoKH luu MaTapChi tham chieu TapChi va mang dong dsMaTacGia tham chieu danh sach TacGia.
 class BaiBaoKH : public ThucThe
 {
     private:
@@ -16,9 +19,9 @@ class BaiBaoKH : public ThucThe
         int soxuatban;
         int tapxuatban;
         int namxuatban;
-        TapChi tapChi;
+        String MaTapChi;
 
-        TacGia* dsTacGia;
+        String* dsMaTacGia;
         int soTacGia;
 
         BaiBaoKH* next;
@@ -42,8 +45,8 @@ class BaiBaoKH : public ThucThe
         friend class File;
     public:
         BaiBaoKH();
-        BaiBaoKH(String maBaiBao, String tenBaiBao, const TapChi& tapChi,
-                 int soXB, int tapXB, int namXB, const TacGia* dsTG, int soLuongTacGia);
+        BaiBaoKH(String maBaiBao, String tenBaiBao, const String& maTapChi,
+                 int soXB, int tapXB, int namXB, const String* dsMaTG, int soLuongTacGia);
         BaiBaoKH(const BaiBaoKH& other);
         BaiBaoKH& operator=(const BaiBaoKH& other);
         ~BaiBaoKH() override;
@@ -53,11 +56,11 @@ class BaiBaoKH : public ThucThe
         int getSoxuatban() const;
         int getTapxuatban() const;
         int getNamxuatban() const;
-        const TapChi& getTapChi() const;
+        String getMaTapChi() const;
         int getSoTacGia() const;
-        const TacGia& getTacGia(int i) const;
+        const String& getMaTacGia(int i) const;
         bool coTacGia(const String& maTacGia) const;
-        String getDanhSachTenTacGia() const;
+        String getDanhSachMaTacGia() const;
         BaiBaoKH* getNext() const;
 
         void setMaBaiBao(String maBaiBao);
@@ -65,12 +68,12 @@ class BaiBaoKH : public ThucThe
         void setSoxuatban(int soXB);
         void setTapxuatban(int tapXB);
         void setNamxuatban(int namXB);
-        void setTapChi(const TapChi& tc);
+        void setMaTapChi(const String& maTapChi);
 
-        void addTacGia(const TacGia& tg);
-        void ghiDeTacGia(const TacGia& tg);
-        void removeTacGia(const String& maTacGia);
-        void suaTacGia(const String& maTacGia);
+        void addMaTacGia(const String& maTG);
+        void ghiDeMaTacGia(int i, const String& maTG);
+        void removeMaTacGia(const String& maTG);
+        void suaMaTacGia(const String& maTacGiaCu, const String& maTacGiaMoi);
 
         void Nhapthongtin() override;
         void Xuatthongtin() const override;
@@ -103,3 +106,5 @@ class BaiBaoKH : public ThucThe
         static void printHeader();
         static void printFooter();
 };
+
+#endif

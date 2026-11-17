@@ -1,3 +1,6 @@
+#ifndef LOINGOAILE_H
+#define LOINGOAILE_H
+
 class LoiNgoaiLe
 {
     private:
@@ -9,3 +12,5 @@ class LoiNgoaiLe
         bool laHuy() const;
         static LoiNgoaiLe taoHuy();
 };
+
+#endif

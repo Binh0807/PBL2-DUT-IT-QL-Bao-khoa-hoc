@@ -1,3 +1,6 @@
+#ifndef THONGKE_H
+#define THONGKE_H
+
 class ThongKe
 {
     private:
@@ -8,3 +11,5 @@ class ThongKe
         static void ThongkeNXB();
         static void ThongkeTacGia();
 };
+
+#endif

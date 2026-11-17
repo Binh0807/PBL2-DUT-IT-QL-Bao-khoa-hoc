@@ -1,3 +1,6 @@
+#ifndef STRING_H
+#define STRING_H
+
 #include <iostream>
 using namespace std;
 
@@ -45,3 +48,5 @@ class String
         friend istream& operator>>(istream& in, String& s);
         friend ostream& operator<<(ostream& out, const String& s);
 };
+
+#endif

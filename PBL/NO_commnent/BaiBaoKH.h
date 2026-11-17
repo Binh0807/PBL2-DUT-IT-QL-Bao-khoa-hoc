@@ -1,3 +1,6 @@
+#ifndef BAIBAOKH_H
+#define BAIBAOKH_H
+
 class Search;
 class Sort;
 class ThongKe;
@@ -99,3 +102,5 @@ class BaiBaoKH : public ThucThe
         static void printHeader();
         static void printFooter();
 };
+
+#endif

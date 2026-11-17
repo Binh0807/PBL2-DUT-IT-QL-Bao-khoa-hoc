@@ -1,3 +1,6 @@
+#ifndef TAPCHI_H
+#define TAPCHI_H
+
 class Search;
 class Sort;
 class ThongKe;
@@ -73,3 +76,5 @@ class TapChi : public ThucThe
         static void printHeader();
         static void printFooter();
 };
+
+#endif

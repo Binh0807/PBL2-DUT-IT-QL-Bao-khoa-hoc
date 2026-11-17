@@ -1,3 +1,6 @@
+#ifndef NGUOI_H
+#define NGUOI_H
+
 #include "String.h"
 #include "ThucThe.h"
 
@@ -32,3 +35,5 @@ class Nguoi : public ThucThe
         void Suathongtin() override;
         String toDong() const override;
 };
+
+#endif

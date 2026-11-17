@@ -42,7 +42,7 @@ String TacGia::getHocVi() const { return HocVi; }
 String TacGia::getVaiTro() const { return VaiTro; }
 bool TacGia::coDonVi() const { return !DonVi.empty(); }
 
-TacGia* TacGia::getNext() const { return (TacGia*)getNextNguoi(); }
+TacGia* TacGia::getNext() const { return static_cast<TacGia*>(getNextNguoi()); }
 
 void TacGia::setDonVi(String donVi) { DonVi = donVi; }
 

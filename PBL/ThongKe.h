@@ -1,3 +1,6 @@
+#ifndef THONGKE_H
+#define THONGKE_H
+
 // Lop ThongKe: nhom cac ham thong ke
 class ThongKe
 {
@@ -9,3 +12,5 @@ class ThongKe
         static void ThongkeNXB();
         static void ThongkeTacGia();
 };
+
+#endif

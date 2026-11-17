@@ -280,7 +280,7 @@ static void chucNangLoc()
         DinhDang::inDong2Cot(" 3. Ma tap chi",                "12. Don vi cong tac");
         DinhDang::inDong2Cot(" 4. Ten tap chi",               "13. Hoc vi tac gia");
         DinhDang::inDong2Cot(" 5. Loai tap chi",              "14. Vai tro tac gia");
-        DinhDang::inDong2Cot(" 6. Nha xuat ban",              "15. Email tac gia");
+        DinhDang::inDong2Cot(" 6. Nha xuat ban",              "15. Lien he (SDT/Email)");
         DinhDang::inDong2Cot(" 7. So xuat ban (khoang)",      "---------------------------------");
         DinhDang::inDong2Cot(" 8. Tap xuat ban (khoang)",     " 0. Quay lai menu chinh");
         DinhDang::inDong2Cot(" 9. Nam xuat ban (khoang)",     "");
@@ -341,7 +341,7 @@ static void chucNangTacGia()
         DinhDang::inTieuDeMenu("TRA CUU & XUAT THONG TIN TAC GIA");
         DinhDang::inDong2Cot(" 1. Xuat tat ca tac gia & so BB", " 5. Tra cuu theo Hoc vi");
         DinhDang::inDong2Cot(" 2. Tra cuu theo Ma tac gia",     " 6. Tra cuu theo Vai tro");
-        DinhDang::inDong2Cot(" 3. Tra cuu theo Ten tac gia",    " 7. Tra cuu theo Email");
+        DinhDang::inDong2Cot(" 3. Tra cuu theo Ten tac gia",    " 7. Tra cuu theo Lien he");
         DinhDang::inDong2Cot(" 4. Tra cuu theo Don vi cong tac"," 0. Quay lai menu chinh");
         DinhDang::inChanMenu();
         try {
@@ -545,7 +545,8 @@ static void chucNangExport()
         }
         try {
             int n = File::xuatFile(tenFile);
-            if (tenFile.equalsIgnoreCase(fileHienTai)) dbThayDoi = false;
+            fileHienTai = tenFile;
+            dbThayDoi = false;
             cout << "Da export " << n << " bai bao ra file '" << tenFile << "'.\n";
             return;
         } catch (const LoiNgoaiLe& e) {
@@ -666,6 +667,8 @@ int main()
     } while (chon != 0);
 
     BaiBaoKH::clear();
+    TapChi::clear();
+    TacGia::clear();
     cout << "Tam biet!\n";
     return 0;
 }

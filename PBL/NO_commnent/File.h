@@ -1,3 +1,6 @@
+#ifndef FILE_H
+#define FILE_H
+
 class File
 {
     public:
@@ -13,3 +16,5 @@ class File
 
         static void xuatThemBaiBao(const String& tenFile, const BaiBaoKH& bb);
 };
+
+#endif

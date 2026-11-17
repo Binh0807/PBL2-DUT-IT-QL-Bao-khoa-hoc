@@ -1,4 +1,7 @@
-// Lop ThucThe: lop truu tuong (abstract) la goc chung cua cac doi tuong du lieu (TapChi, TacGia, BaiBaoKH).
+#ifndef THUCTHE_H
+#define THUCTHE_H
+
+// Lop ThucThe: lop truu tuong (abstract) la goc chung cua cac doi tuong du lieu (TapChi, Nguoi, TacGia, BaiBaoKH).
 // Cac ham ao thuan tuy (= 0) bat buoc lop con cai dat -> da hinh: thao tac qua con tro/tham chieu ThucThe.
 class ThucThe
 {
@@ -12,3 +15,5 @@ class ThucThe
         // Chuyen doi tuong thanh chuoi ban ghi (cac truong ngan cach bang '|') de ghi ra file
         virtual String toDong() const = 0;
 };
+
+#endif

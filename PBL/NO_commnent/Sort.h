@@ -1,3 +1,6 @@
+#ifndef SORT_H
+#define SORT_H
+
 class Sort
 {
     private:
@@ -7,3 +10,5 @@ class Sort
         static void sort(int tieuchi, bool tang);
         static void addSorted(const BaiBaoKH& bb, int tieuchi, bool tang);
 };
+
+#endif

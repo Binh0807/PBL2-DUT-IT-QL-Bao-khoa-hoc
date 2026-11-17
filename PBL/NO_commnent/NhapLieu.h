@@ -1,3 +1,6 @@
+#ifndef NHAPLIEU_H
+#define NHAPLIEU_H
+
 class NhapLieu
 {
     public:
@@ -7,3 +10,5 @@ class NhapLieu
         static bool xacNhan(const String& cauHoi);
         static bool hoiTiepTuc(const String& cauHoi);
 };
+
+#endif

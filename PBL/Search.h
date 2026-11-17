@@ -1,3 +1,6 @@
+#ifndef SEARCH_H
+#define SEARCH_H
+
 // Lop Search: nhom cac ham tim kiem, loc bai bao khoa hoc va tra cuu tac gia
 class Search
 {
@@ -20,10 +23,12 @@ class Search
         // Xuat bang danh sach tat ca tac gia kem tat ca thong tin va so bai bao da gop mat
         static void xuatTatCaTacGia();
 
-        // Tra cuu chi tiet tac gia theo tieu chi (1: Ma, 2: Ten, 3: Don vi, 4: Hoc vi, 5: Vai tro, 6: Email)
+        // Tra cuu chi tiet tac gia theo tieu chi (1: Ma, 2: Ten, 3: Don vi, 4: Hoc vi, 5: Vai tro, 6: Lien he)
         static int traCuuTacGia(int tieuChi, const String& tuKhoa);
 
         // Loc danh sach bai bao theo truong cua bai bao / tap chi / tac gia va in ket qua
         static int locBaiBao(BaiBaoKH** dsLoc, int soLuongHienTai, int tieuChi,
                              const String& tuKhoa, int tuSo = 0, int denSo = 0);
 };
+
+#endif

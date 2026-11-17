@@ -13,10 +13,22 @@ int Sort::compare(const BaiBaoKH& a, const BaiBaoKH& b, int tieuchi)
     switch (tieuchi) {
         case THEO_MA:        return a.MaBaiBao.compare(b.MaBaiBao);
         case THEO_TEN:       return a.TenBaiBao.compare(b.TenBaiBao);
-        case THEO_MATACGIA:  return a.dsTacGia[0].getMaTacGia().compare(b.dsTacGia[0].getMaTacGia());
-        case THEO_MATAPCHI:  return a.tapChi.getMaTapChi().compare(b.tapChi.getMaTapChi());
-        case THEO_TENTAPCHI: return a.tapChi.getTenTapChi().compare(b.tapChi.getTenTapChi());
-        case THEO_NXB:       return a.tapChi.getNXB().compare(b.tapChi.getNXB());
+        case THEO_MATACGIA:  return a.dsMaTacGia[0].compare(b.dsMaTacGia[0]);
+        case THEO_MATAPCHI:  return a.MaTapChi.compare(b.MaTapChi);
+        case THEO_TENTAPCHI: {
+            TapChi* tca = TapChi::timID(a.MaTapChi);
+            TapChi* tcb = TapChi::timID(b.MaTapChi);
+            String sa = tca ? tca->getTenTapChi() : a.MaTapChi;
+            String sb = tcb ? tcb->getTenTapChi() : b.MaTapChi;
+            return sa.compare(sb);
+        }
+        case THEO_NXB: {
+            TapChi* tca = TapChi::timID(a.MaTapChi);
+            TapChi* tcb = TapChi::timID(b.MaTapChi);
+            String sa = tca ? tca->getNXB() : String("");
+            String sb = tcb ? tcb->getNXB() : String("");
+            return sa.compare(sb);
+        }
         case THEO_NAM:       return a.namxuatban - b.namxuatban;
     }
     throw LoiNgoaiLe("Tieu chi sap xep bai bao khong hop le");

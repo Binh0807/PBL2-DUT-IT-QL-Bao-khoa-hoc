@@ -1,3 +1,6 @@
+#ifndef SORT_H
+#define SORT_H
+
 // Lop Sort: nhom cac ham sap xep va chen co thu tu bai bao khoa hoc
 class Sort
 {
@@ -9,3 +12,5 @@ class Sort
         static void sort(int tieuchi, bool tang);
         static void addSorted(const BaiBaoKH& bb, int tieuchi, bool tang);
 };
+
+#endif

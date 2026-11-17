@@ -8,6 +8,15 @@
 #include "BaiBaoKH.h"
 #include "ThongKe.h"
 
+namespace {
+    String layTruongTapChi(const BaiBaoKH* p, bool layLoai)
+    {
+        TapChi* tc = TapChi::timID(p->getMaTapChi());
+        if (!tc) return String("(chua ro)");
+        return layLoai ? tc->getLoaiTapChi() : tc->getNXB();
+    }
+}
+
 void ThongKe::inDongThongKe(const String& nhom, int soLuong, int tong)
 {
     int nguyen = tong > 0 ? (soLuong * 100) / tong : 0;
@@ -36,14 +45,15 @@ void ThongKe::ThongkeLoai()
 {
     cout << "\n=== THONG KE THEO LOAI TAP CHI ===\n";
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
+        String loaiP = layTruongTapChi(p, true);
         bool daDem = false;
         for (BaiBaoKH* q = BaiBaoKH::head; q != p; q = q->next)
-            if (q->tapChi.getLoaiTapChi() == p->tapChi.getLoaiTapChi()) { daDem = true; break; }
+            if (layTruongTapChi(q, true) == loaiP) { daDem = true; break; }
         if (daDem) continue;
         int dem = 0;
         for (BaiBaoKH* q = p; q; q = q->next)
-            if (q->tapChi.getLoaiTapChi() == p->tapChi.getLoaiTapChi()) dem++;
-        inDongThongKe(p->tapChi.getLoaiTapChi(), dem, BaiBaoKH::size);
+            if (layTruongTapChi(q, true) == loaiP) dem++;
+        inDongThongKe(loaiP, dem, BaiBaoKH::size);
     }
     cout << "Tong: " << BaiBaoKH::size << " bai bao\n";
 }
@@ -52,14 +62,15 @@ void ThongKe::ThongkeNXB()
 {
     cout << "\n=== THONG KE THEO NHA XUAT BAN ===\n";
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
+        String nxbP = layTruongTapChi(p, false);
         bool daDem = false;
         for (BaiBaoKH* q = BaiBaoKH::head; q != p; q = q->next)
-            if (q->tapChi.getNXB() == p->tapChi.getNXB()) { daDem = true; break; }
+            if (layTruongTapChi(q, false) == nxbP) { daDem = true; break; }
         if (daDem) continue;
         int dem = 0;
         for (BaiBaoKH* q = p; q; q = q->next)
-            if (q->tapChi.getNXB() == p->tapChi.getNXB()) dem++;
-        inDongThongKe(p->tapChi.getNXB(), dem, BaiBaoKH::size);
+            if (layTruongTapChi(q, false) == nxbP) dem++;
+        inDongThongKe(nxbP, dem, BaiBaoKH::size);
     }
     cout << "Tong: " << BaiBaoKH::size << " bai bao\n";
 }
@@ -70,21 +81,26 @@ void ThongKe::ThongkeTacGia()
     int soTacGiaKhacNhau = 0;
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
         for (int i = 0; i < p->soTacGia; i++) {
-            const TacGia& tg = p->dsTacGia[i];
+            const String& maTG = p->dsMaTacGia[i];
             bool daDem = false;
             for (BaiBaoKH* q = BaiBaoKH::head; q != p && !daDem; q = q->next) {
-                if (q->coTacGia(tg.getMaTacGia())) daDem = true;
+                if (q->coTacGia(maTG)) daDem = true;
             }
             for (int j = 0; j < i && !daDem; j++) {
-                if (p->dsTacGia[j].getMaTacGia().equalsIgnoreCase(tg.getMaTacGia())) daDem = true;
+                if (p->dsMaTacGia[j].equalsIgnoreCase(maTG)) daDem = true;
             }
             if (daDem) continue;
             soTacGiaKhacNhau++;
             int dem = 0;
             for (BaiBaoKH* b = p; b; b = b->next) {
-                if (b->coTacGia(tg.getMaTacGia())) dem++;
+                if (b->coTacGia(maTG)) dem++;
             }
-            inDongThongKe(tg.getMaTacGia() + " - " + tg.getTenTacGia() + " (" + tg.getHocVi() + ")", dem, BaiBaoKH::size);
+            TacGia* tg = TacGia::timID(maTG);
+            if (tg) {
+                inDongThongKe(tg->getMa() + " - " + tg->getTen() + " (" + tg->getHocVi() + ")", dem, BaiBaoKH::size);
+            } else {
+                inDongThongKe(maTG, dem, BaiBaoKH::size);
+            }
         }
     }
     cout << "Tong: " << soTacGiaKhacNhau << " tac gia, " << BaiBaoKH::size << " bai bao\n";

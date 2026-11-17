@@ -1,3 +1,6 @@
+#ifndef TACGIA_H
+#define TACGIA_H
+
 #include "String.h"
 #include "Nguoi.h"
 
@@ -74,3 +77,5 @@ class TacGia : public Nguoi
         static void printHeader();
         static void printFooter();
 };
+
+#endif
