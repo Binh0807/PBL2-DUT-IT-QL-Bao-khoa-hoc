@@ -1,38 +1,28 @@
-class TacGia : public ThucThe
+#include "String.h"
+#include "Nguoi.h"  
+class TacGia : public Nguoi 
 {
     private:
-        String MaTacGia;
-        String TenTacGia;
         String DonVi;
-        String Email;
         String HocVi;
         String VaiTro;
-
-        void nhapEmailHopLe(const char* loiNhac);
     public:
         TacGia();
-        TacGia(String maTacGia, String tenTacGia, String donVi, String email,
-               String hocVi = "TS", String vaiTro = "Dong tac gia");
+        TacGia(String maTacGia, String tenTacGia, String lienHe, String donVi, String hocVi, String vaiTro);
 
-        String getMaTacGia() const;
-        String getTenTacGia() const;
         String getDonVi() const;
-        String getEmail() const;
         String getHocVi() const;
         String getVaiTro() const;
         bool coDonVi() const;
 
-        void setMaTacGia(String maTacGia);
-        void setTenTacGia(String tenTacGia);
         void setDonVi(String donVi);
-        void setEmail(String email);
         void setHocVi(String hocVi);
         void setVaiTro(String vaiTro);
 
         void nhapThongTinVoiMa(const String& maTacGia);
+
         void Nhapthongtin() override;
         void Xuatthongtin() const override;
         void Suathongtin() override;
-        String getID() const override;
         String toDong() const override;
 };
