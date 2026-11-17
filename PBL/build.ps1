@@ -5,7 +5,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$targetDir = if ($NoComment) { Join-Path $PSScriptRoot "NO_commnent" } else { $PSScriptRoot }
+$targetDir = if ($NoComment) { Join-Path $PSScriptRoot "Nhom10" } else { $PSScriptRoot }
 
 $srcFiles = @(
     "String.cpp",

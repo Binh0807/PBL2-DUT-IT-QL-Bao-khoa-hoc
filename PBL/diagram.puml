@@ -44,7 +44,10 @@ class LoiNgoaiLe {
 class NhapLieu {
   + {static} hoiNhapLaiHayThoat(thongBaoLoi : const String&) : void
   + {static} docSo(loiNhac : const String&, nhoNhat : int, lonNhat : int) : int
+  + {static} docSoTuyChon(loiNhac : const String&, nhoNhat : int, lonNhat : int, giaTriMacDinh : int) : int
+  + {static} docSoThucTuyChon(loiNhac : const String&, nhoNhat : double, giaTriMacDinh : double) : double
   + {static} docDong(loiNhac : const String&, choPhepRong : bool, choPhep0DeThoat : bool) : String
+  + {static} docMa(loiNhac : const String&, tienTo : const char*, choPhep0DeThoat : bool) : String
   + {static} xacNhan(cauHoi : const String&) : bool
   + {static} hoiTiepTuc(cauHoi : const String&) : bool
 }
@@ -61,6 +64,11 @@ class DinhDang {
   + {static} inDong2Cot(cotTrai : const String&, cotPhai : const String&) : void
   + {static} inNganCach2Cot() : void
   + {static} inChanMenu() : void
+  + {static} inLoi(msg : const String&) : void
+  + {static} inCanhBao(msg : const String&) : void
+  + {static} inThanhCong(msg : const String&) : void
+  + {static} inThongTin(msg : const String&) : void
+  + {static} chuanHoaMa(ma : const String&, tienTo : const char*) : String
 }
 
 class Nguoi {
@@ -120,6 +128,8 @@ abstract class TapChi {
   + {abstract} getPhanLoai() : String
   + {abstract} getLoaiTapChi() : String
   + {abstract} getThongTinXepHang() : String
+  + {abstract} danhSachTruongThieu() : String
+  + coThieuThongTin() : bool
   + {abstract} clone() : TapChi*
   + xuatChiTietKemBaiBao() : void
   + xuatDong(stt : int) : void
@@ -137,6 +147,7 @@ class TapChiQuocTe {
   + getPhanLoai() : String
   + getLoaiTapChi() : String
   + getThongTinXepHang() : String
+  + danhSachTruongThieu() : String
   + clone() : TapChi*
   + Nhapthongtin() : void
   + Xuatthongtin() : void
@@ -169,6 +180,8 @@ abstract class BaiBaoKH {
   # {static} size : int
   + {abstract} getLoaiBaiBao() : String
   + {abstract} getNoiCongBoTomTat() : String
+  + {abstract} danhSachTruongThieu() : String
+  + coThieuThongTin() : bool
   + {abstract} clone() : BaiBaoKH*
   + getTacGia(i : int) : const TacGia*
   + getTapChi() : const TapChi*
@@ -193,6 +206,7 @@ class BaiBaoTapChi {
   + getMaTapChi() : String
   + getTapChi() : const TapChi*
   + getNoiCongBoTomTat() : String
+  + danhSachTruongThieu() : String
   + clone() : BaiBaoKH*
   + Nhapthongtin() : void
   + Xuatthongtin() : void
@@ -209,6 +223,7 @@ class BaiBaoHoiNghi {
   + getDiaDiem() : String
   + getHangCore() : String
   + getNoiCongBoTomTat() : String
+  + danhSachTruongThieu() : String
   + clone() : BaiBaoKH*
   + Nhapthongtin() : void
   + Xuatthongtin() : void
@@ -271,12 +286,23 @@ class ThongKe {
 
 class File {
   + {static} chuanHoaTenFile(tenFile : const String&) : String
+  + {static} chuanHoaTenFileDoc(tenFile : const String&) : String
+  + {static} chuanHoaTenFileXuat(tenFile : const String&) : String
+  + {static} docTacGiaTuFile(tenFile : const String&, thayThe, boQuaTrung, hoiTuongTac : bool) : int
+  + {static} docTapChiTuFile(tenFile : const String&, thayThe, boQuaTrung, hoiTuongTac : bool) : int
+  + {static} docBaiBaoTuFile(tenFile : const String&, thayThe, boQuaTrung, hoiTuongTac : bool) : int
   + {static} docHeThong(fileTG, fileTC, fileBB : const String&) : int
+  + {static} xuatTacGia(tenFile : const String&) : int
+  + {static} xuatTapChi(tenFile : const String&) : int
+  + {static} xuatBaiBao(tenFile : const String&) : int
   + {static} xuatHeThong(fileTG, fileTC, fileBB : const String&) : int
   + {static} docFile(tenFile : const String&) : int
-  + {static} themTuFile(tenFile : const String&, boQuaTrung : bool) : int
+  + {static} themTuFile(tenFile : const String&, boQuaTrung, hoiTuongTac : bool) : int
   + {static} xuatFile(tenFile : const String&) : int
   + {static} xuatDanhSach(tenFile : const String&, ds : BaiBaoKH* const*, soLuong : int) : int
+  + {static} xuatBaoCaoTacGia(tenFile : const String&) : void
+  + {static} xuatBaoCaoTapChi(tenFile : const String&) : void
+  + {static} xuatBaoCaoBaiBao(tenFile : const String&) : void
   + {static} xuatTatCaBaoCao() : void
 }
 
