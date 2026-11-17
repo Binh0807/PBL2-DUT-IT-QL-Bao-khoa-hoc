@@ -1,11 +1,4 @@
-<<<<<<< HEAD
 BB027|Document Recognition|TC29|IEEE|ISI-Q25|IAEE|1|14|2026|3
 TG25|Yann|AT&T Labs Research|ya@cs.nyu.edu
 TG35|Leon|AT&T Labs Research|leo@research.att.com
 TG45|Yoshua|Universite de Montreal|yosh.be@umontreal.ca
-=======
-BB027|Document Recognition|TC29|IEEE|ISI-Q25|IAEE|1|14|2026|3
-TG25|Yann|AT&T Labs Research|ya@cs.nyu.edu
-TG35|Leon|AT&T Labs Research|leo@research.att.com
-TG45|Yoshua|Universite de Montreal|yosh.be@umontreal.ca
->>>>>>> c5af68452f97b9bb27cf27bef4316b740dde3170

@@ -1,0 +1,7 @@
+TC01|Nature|ISI-Q1|Nature Portfolio
+TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE
+TC03|Communications of the ACM|ISI-Q1|ACM
+TC04|Journal of Machine Learning Research|ISI-Q1|JMLR
+TC05|Neural Computation|ISI-Q1|MIT Press
+TC06|Machine Learning|ISI-Q1|Springer
+TC07|Proceedings of the IEEE|ISI-Q1|IEEE

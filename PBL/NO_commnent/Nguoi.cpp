@@ -64,14 +64,21 @@ void Nguoi::Suathongtin() {
     do {
         DinhDang::inTieuDeMenu(String("SUA THONG TIN CO BAN: ") + Ma);
         DinhDang::inDong2Cot(" 1. Sua ten", " 2. Sua thong tin lien he");
+        DinhDang::inNganCach2Cot();
         DinhDang::inDong1Cot(" 0. Hoan tat");
         DinhDang::inChanMenu();
         c = NhapLieu::docSo("Chon: ", 0, 2);
         try {
-            if (c == 1) setTen(NhapLieu::docDong("Ten moi (nhap 0 de huy): ", false, true));
-            else if (c == 2) setLienHe(NhapLieu::docDong("Lien he moi (nhap 0 de huy): ", false, true));
+            if (c == 1) {
+                String v = NhapLieu::docDong("Ten moi (nhap 0 de huy): ", false, true);
+                if (NhapLieu::xacNhan("Xac nhan doi ten?")) setTen(v);
+            } else if (c == 2) {
+                String v = NhapLieu::docDong("Lien he moi (nhap 0 de huy): ", false, true);
+                if (NhapLieu::xacNhan("Xac nhan doi thong tin lien he?")) setLienHe(v);
+            }
         } catch (const LoiNgoaiLe& e) {
             if (!e.laHuy()) cout << "Loi: " << e.what() << "\n";
+            if (cin.eof()) return;
         }
     } while (c != 0);
 }

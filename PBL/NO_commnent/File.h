@@ -10,7 +10,15 @@ class File
 
         static int themTuFile(const String& tenFile, bool boQuaTrung = true);
 
+        static int docFileTapChi(const String& tenFile = "records/tapchi.txt", bool boQuaTrung = true);
+
+        static int docFileTacGia(const String& tenFile = "records/tacgia.txt", bool boQuaTrung = true);
+
         static int xuatFile(const String& tenFile);
+
+        static int xuatFileTapChi(const String& tenFile = "records/tapchi.txt");
+
+        static int xuatFileTacGia(const String& tenFile = "records/tacgia.txt");
 
         static int xuatDanhSach(const String& tenFile, BaiBaoKH* const* ds, int soLuong);
 

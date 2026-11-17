@@ -56,17 +56,88 @@ class DinhDang {
   + {static} inChanMenu() : void
 }
 
+abstract class Nguoi {
+  # Ma : String
+  # Ten : String
+  # LienHe : String
+  # next : Nguoi*
+  + Nguoi()
+  + Nguoi(ma, ten, lienHe : String)
+  + ~Nguoi()
+  + getMa() : String
+  + getTen() : String
+  + getLienHe() : String
+  + getNextNguoi() : Nguoi*
+  + setMa(ma : String) : void
+  + setTen(ten : String) : void
+  + setLienHe(lienHe : String) : void
+  + setNextNguoi(n : Nguoi*) : void
+  + getID() : String
+  + Nhapthongtin() : void
+  + Xuatthongtin() : void
+  + Suathongtin() : void
+  + toDong() : String
+}
+
+class TacGia {
+  - DonVi : String
+  - HocVi : String
+  - VaiTro : String
+  - {static} head : TacGia*
+  - {static} tail : TacGia*
+  - {static} size : int
+  + TacGia()
+  + TacGia(maTacGia, tenTacGia, lienHe, donVi, hocVi, vaiTro : String)
+  + ~TacGia()
+  + getDonVi() : String
+  + getHocVi() : String
+  + getVaiTro() : String
+  + coDonVi() : bool
+  + getNext() : TacGia*
+  + setDonVi(donVi : String) : void
+  + setHocVi(hocVi : String) : void
+  + setVaiTro(vaiTro : String) : void
+  + nhapThongTinVoiMa(maTacGia : const String&) : void
+  + Nhapthongtin() : void
+  + Xuatthongtin() : void
+  + Suathongtin() : void
+  + xuatDong(stt : int) : void
+  + toDong() : String
+  --Quan ly danh sach tac gia (static)--
+  + {static} getSize() : int
+  + {static} isEmpty() : bool
+  + {static} getHead() : TacGia*
+  + {static} getTail() : TacGia*
+  + {static} timID(maTacGia : const String&) : TacGia*
+  + {static} clear() : void
+  + {static} addfirst(tg : const TacGia&) : void
+  + {static} addlast(tg : const TacGia&) : void
+  + {static} add(k : int, tg : const TacGia&) : void
+  + {static} removefirst() : void
+  + {static} removelast() : void
+  + {static} remove(k : int) : void
+  + {static} removeID(maTacGia : const String&) : void
+  + {static} editID(maTacGia : const String&) : void
+  + {static} print() : void
+}
+
 class TapChi {
   - MaTapChi : String
   - TenTapChi : String
   - LoaiTapChi : String
   - NXB : String
+  - next : TapChi*
+  - {static} head : TapChi*
+  - {static} tail : TapChi*
+  - {static} size : int
   + TapChi()
   + TapChi(maTapChi, tenTapChi, loaiTapChi, nxb : String)
+  + ~TapChi()
   + getMaTapChi() : String
   + getTenTapChi() : String
   + getLoaiTapChi() : String
   + getNXB() : String
+  + getNext() : TapChi*
   + setMaTapChi(maTapChi : String) : void
   + setTenTapChi(tenTapChi : String) : void
   + setLoaiTapChi(loaiTapChi : String) : void
@@ -74,39 +145,25 @@ class TapChi {
   + Nhapthongtin() : void
   + Xuatthongtin() : void
   + Suathongtin() : void
+  + xuatDong(stt : int) : void
   + getID() : String
   + toDong() : String
-}
-
-class TacGia {
-  - MaTacGia : String
-  - TenTacGia : String
-  - DonVi : String
-  - Email : String
-  - HocVi : String
-  - VaiTro : String
-  - nhapEmailHopLe(loiNhac : const char*) : void
-  + TacGia()
-  + TacGia(maTacGia, tenTacGia, donVi, email, hocVi, vaiTro : String)
-  + getMaTacGia() : String
-  + getTenTacGia() : String
-  + getDonVi() : String
-  + getEmail() : String
-  + getHocVi() : String
-  + getVaiTro() : String
-  + coDonVi() : bool
-  + setMaTacGia(maTacGia : String) : void
-  + setTenTacGia(tenTacGia : String) : void
-  + setDonVi(donVi : String) : void
-  + setEmail(email : String) : void
-  + setHocVi(hocVi : String) : void
-  + setVaiTro(vaiTro : String) : void
-  + nhapThongTinVoiMa(maTacGia : const String&) : void
-  + Nhapthongtin() : void
-  + Xuatthongtin() : void
-  + Suathongtin() : void
-  + getID() : String
-  + toDong() : String
+  --Quan ly danh sach tap chi (static)--
+  + {static} getSize() : int
+  + {static} isEmpty() : bool
+  + {static} getHead() : TapChi*
+  + {static} getTail() : TapChi*
+  + {static} timID(maTapChi : const String&) : TapChi*
+  + {static} clear() : void
+  + {static} addfirst(tc : const TapChi&) : void
+  + {static} addlast(tc : const TapChi&) : void
+  + {static} add(k : int, tc : const TapChi&) : void
+  + {static} removefirst() : void
+  + {static} removelast() : void
+  + {static} remove(k : int) : void
+  + {static} removeID(maTapChi : const String&) : void
+  + {static} editID(maTapChi : const String&) : void
+  + {static} print() : void
 }
 
 class BaiBaoKH {
@@ -115,20 +172,13 @@ class BaiBaoKH {
   - soxuatban : int
   - tapxuatban : int
   - namxuatban : int
-  - tapChi : TapChi
-  - dsTacGia : TacGia*
+  - MaTapChi : String
+  - dsMaTacGia : String*
   - soTacGia : int
   - next : BaiBaoKH*
   - {static} head : BaiBaoKH*
   - {static} tail : BaiBaoKH*
   - {static} size : int
-  - giaiPhong() : void
-  - sao(other : const BaiBaoKH&) : void
-  - nhapMotTacGia(xacNhanTruocKhiLuu : bool) : void
-  - {static} taoNut(bb : const BaiBaoKH&) : BaiBaoKH*
-  - {static} kiemTra(bb : const BaiBaoKH&) : void
-  - {static} goBo(target : BaiBaoKH*) : void
-  - {static} chenSau(cur : BaiBaoKH*, bb : const BaiBaoKH&) : void
   + BaiBaoKH()
   + BaiBaoKH(...)
   + ~BaiBaoKH()
@@ -137,16 +187,16 @@ class BaiBaoKH {
   + getSoxuatban() : int
   + getTapxuatban() : int
   + getNamxuatban() : int
-  + getTapChi() : const TapChi&
+  + getMaTapChi() : String
   + getSoTacGia() : int
-  + getTacGia(i : int) : const TacGia&
+  + getMaTacGia(i : int) : const String&
   + coTacGia(maTacGia : const String&) : bool
-  + getDanhSachTenTacGia() : String
+  + getDanhSachMaTacGia() : String
   + getNext() : BaiBaoKH*
-  + addTacGia(tg : const TacGia&) : void
-  + ghiDeTacGia(tg : const TacGia&) : void
-  + removeTacGia(maTacGia : const String&) : void
-  + suaTacGia(maTacGia : const String&) : void
+  + addMaTacGia(maTG : const String&) : void
+  + ghiDeMaTacGia(i : int, maTG : const String&) : void
+  + removeMaTacGia(maTG : const String&) : void
+  + suaMaTacGia(maCu, maMoi : const String&) : void
   + Nhapthongtin() : void
   + Xuatthongtin() : void
   + Suathongtin() : void
@@ -169,25 +219,33 @@ class BaiBaoKH {
   + {static} removeID(maBaiBao : const String&) : void
   + {static} editID(maBaiBao : const String&) : void
   + {static} print() : void
-  + {static} printHeader() : void
-  + {static} printFooter() : void
 }
 
 class Search {
-  - {static} inKetQuaBaiBao(key : const String&, loai : int) : int
-  - {static} khopDieuKienLoc(bb : const BaiBaoKH&, tieuChi : int, tuKhoa : const String&, tuSo : int, denSo : int) : bool
   + {static} searchID(maBaiBao : const String&) : BaiBaoKH*
+  + {static} searchByCode(maBaiBao : const String&) : int
   + {static} searchName(tenBaiBao : const String&) : int
+  + {static} searchIssue(soXuatBan : int) : int
+  + {static} searchVolume(tapXuatBan : int) : int
+  + {static} searchYear(namXuatBan : int) : int
+  + {static} searchJournalID(maTapChi : const String&) : int
+  + {static} searchJournalName(tenTapChi : const String&) : int
+  + {static} searchJournalType(loaiTapChi : const String&) : int
+  + {static} searchPublisher(nxb : const String&) : int
   + {static} searchAuthorID(maTacGia : const String&) : int
   + {static} searchAuthorName(tenTacGia : const String&) : int
   + {static} searchAuthorUnit(donVi : const String&) : int
   + {static} searchAuthorDegree(hocVi : const String&) : int
   + {static} searchAuthorRole(vaiTro : const String&) : int
-  + {static} searchJournalID(maTapChi : const String&) : int
-  + {static} searchJournalName(tenTapChi : const String&) : int
-  + {static} searchPublisher(nxb : const String&) : int
-  + {static} searchYear(namXuatBan : int) : int
+  + {static} searchAuthorContact(lienHe : const String&) : int
   + {static} xuatTatCaTacGia() : void
+  + {static} searchTacGiaByID(maTacGia : const String&) : int
+  + {static} searchTacGiaByName(tenTacGia : const String&) : int
+  + {static} searchTacGiaByUnit(donVi : const String&) : int
+  + {static} searchTacGiaByDegree(hocVi : const String&) : int
+  + {static} searchTacGiaByRole(vaiTro : const String&) : int
+  + {static} searchTacGiaByContact(lienHe : const String&) : int
+  + {static} searchTacGiaByPaper(tuKhoaBaiBao : const String&) : int
   + {static} traCuuTacGia(tieuChi : int, tuKhoa : const String&) : int
   + {static} locBaiBao(dsLoc : BaiBaoKH**, soLuongHienTai : int, tieuChi : int, tuKhoa : const String&, tuSo : int, denSo : int) : int
 }
@@ -211,7 +269,11 @@ class File {
   + {static} chuanHoaTenFile(tenFile : const String&) : String
   + {static} docFile(tenFile : const String&) : int
   + {static} themTuFile(tenFile : const String&, boQuaTrung : bool) : int
+  + {static} docFileTapChi(tenFile : const String&, boQuaTrung : bool) : int
+  + {static} docFileTacGia(tenFile : const String&, boQuaTrung : bool) : int
   + {static} xuatFile(tenFile : const String&) : int
+  + {static} xuatFileTapChi(tenFile : const String&) : int
+  + {static} xuatFileTacGia(tenFile : const String&) : int
   + {static} xuatDanhSach(tenFile : const String&, ds : BaiBaoKH* const*, soLuong : int) : int
   + {static} xuatThemBaiBao(tenFile : const String&, bb : const BaiBaoKH&) : void
 }
@@ -226,28 +288,40 @@ enum TieuChi {
   THEO_NAM
 }
 
+ThucThe <|-- Nguoi
+Nguoi <|-- TacGia
 ThucThe <|-- TapChi
-ThucThe <|-- TacGia
 ThucThe <|-- BaiBaoKH
-BaiBaoKH *-- "1" TapChi : tapChi (composition)
-BaiBaoKH *-- "1..*" TacGia : dsTacGia (TacGia* mang dong)
+BaiBaoKH --> "1" TapChi : MaTapChi (ref)
+BaiBaoKH --> "1..*" TacGia : dsMaTacGia (ref)
 BaiBaoKH --> "0..1" BaiBaoKH : next
+TapChi --> "0..1" TapChi : next
+Nguoi --> "0..1" Nguoi : next
 Search ..> BaiBaoKH : friend / uses
+Search ..> TapChi : friend / uses
+Search ..> TacGia : friend / uses
 Sort ..> BaiBaoKH : friend / uses
 Sort ..> TieuChi : uses
 ThongKe ..> BaiBaoKH : friend / uses
+ThongKe ..> TapChi : uses
+ThongKe ..> TacGia : uses
 File ..> BaiBaoKH : friend / uses
+File ..> TapChi : friend / uses
+File ..> TacGia : friend / uses
 File ..> ThucThe : toDong()
 BaiBaoKH ..> LoiNgoaiLe : throws
+Nguoi ..> LoiNgoaiLe : throws
 TacGia ..> LoiNgoaiLe : throws
 TapChi ..> LoiNgoaiLe : throws
 Sort ..> LoiNgoaiLe : throws
 File ..> LoiNgoaiLe : throws
 NhapLieu ..> LoiNgoaiLe : throws
 BaiBaoKH ..> NhapLieu : uses
+Nguoi ..> NhapLieu : uses
 TacGia ..> NhapLieu : uses
 TapChi ..> NhapLieu : uses
 BaiBaoKH ..> DinhDang : uses
+Nguoi ..> DinhDang : uses
 TapChi ..> DinhDang : uses
 TacGia ..> DinhDang : uses
 ThongKe ..> DinhDang : uses

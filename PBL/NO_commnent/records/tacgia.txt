@@ -1,0 +1,46 @@
+TG01|Yann LeCun|yann@cs.nyu.edu|New York University|GS.TS|Tac gia chinh
+TG02|Yoshua Bengio|yoshua.bengio@umontreal.ca|Universite de Montreal|GS.TS|Tac gia lien he
+TG03|Geoffrey Hinton|geoffrey.hinton@utoronto.ca|University of Toronto|GS.TS|Dong tac gia
+TG04|David Silver|davidsilver@google.com|Google DeepMind|TS|Tac gia chinh
+TG05|Aja Huang|ajahuang@google.com|Google DeepMind|TS|Tac gia lien he
+TG06|Demis Hassabis|demis@google.com|Google DeepMind|GS.TS|Dong tac gia
+TG07|Julian Schrittwieser|julians@google.com|Google DeepMind|TS|Tac gia lien he
+TG08|John Jumper|jumper@google.com|Google DeepMind|TS|Tac gia chinh
+TG09|Richard Evans|revans@google.com|Google DeepMind|ThS|Tac gia lien he
+TG10|Shaoqing Ren|sqren@ustc.edu.cn|University of Science and Technology of China|TS|Tac gia chinh
+TG11|Kaiming He|kaiminghe@fb.com|Facebook AI Research|TS|Tac gia lien he
+TG12|Ross Girshick|rbg@fb.com|Facebook AI Research|TS|Dong tac gia
+TG13|Jian Sun|sunjian@megvii.com|Megvii Research|TS|Dong tac gia
+TG14|Xiangyu Zhang|xyzhang@xjtu.edu.cn|Xi'an Jiaotong University|TS|Tac gia lien he
+TG15|Georgia Gkioxari|gkioxari@fb.com|Facebook AI Research|TS|Tac gia lien he
+TG16|Piotr Dollar|pdollar@fb.com|Facebook AI Research|TS|Dong tac gia
+TG17|Jonathan Long|jonlong@cs.berkeley.edu|UC Berkeley|TS|Tac gia chinh
+TG18|Evan Shelhamer|shelhamer@cs.berkeley.edu|UC Berkeley|ThS|Tac gia lien he
+TG19|Trevor Darrell|trevor@eecs.berkeley.edu|UC Berkeley|GS.TS|Dong tac gia
+TG20|Liang-Chieh Chen|lcchen@cs.ucla.edu|UCLA|TS|Tac gia chinh
+TG21|George Papandreou|gpapan@google.com|Google Inc|PGS.TS|Tac gia lien he
+TG22|Iasonas Kokkinos|i.kokkinos@ucl.ac.uk|University College London|PGS.TS|Dong tac gia
+TG23|Alan L. Yuille|ayuille1@jhu.edu|Johns Hopkins University|GS.TS|Dong tac gia
+TG24|Vijay Badrinarayanan|vb292@cam.ac.uk|University of Cambridge|TS|Tac gia chinh
+TG25|Alex Kendall|agk34@cam.ac.uk|University of Cambridge|TS|Tac gia lien he
+TG26|Roberto Cipolla|rc10001@cam.ac.uk|University of Cambridge|GS.TS|Dong tac gia
+TG27|Alex Krizhevsky|kriz@cs.utoronto.ca|University of Toronto|TS|Tac gia chinh
+TG28|Ilya Sutskever|ilya@cs.utoronto.ca|University of Toronto|TS|Tac gia lien he
+TG29|Ian Goodfellow|goodfeli@iro.umontreal.ca|Universite de Montreal|TS|Tac gia chinh
+TG30|Jean Pouget-Abadie|pougetab@iro.umontreal.ca|Universite de Montreal|ThS|Tac gia lien he
+TG31|Mehdi Mirza|mirzamom@iro.umontreal.ca|Universite de Montreal|ThS|Dong tac gia
+TG32|Nitish Srivastava|nitish@cs.toronto.edu|University of Toronto|TS|Tac gia chinh
+TG33|David M. Blei|blei@cs.berkeley.edu|UC Berkeley|GS.TS|Tac gia chinh
+TG34|Andrew Y. Ng|ang@cs.stanford.edu|Stanford University|GS.TS|Tac gia lien he
+TG35|Michael I. Jordan|jordan@cs.berkeley.edu|UC Berkeley|GS.TS|Dong tac gia
+TG36|Laurens van der Maaten|lvdmaaten@gmail.com|Tilburg University|TS|Tac gia chinh
+TG37|Fabian Pedregosa|fabian.pedregosa@inria.fr|INRIA Saclay|TS|Tac gia chinh
+TG38|Gael Varoquaux|gael.varoquaux@inria.fr|INRIA Saclay|PGS.TS|Tac gia lien he
+TG39|Alexandre Gramfort|alexandre.gramfort@inria.fr|INRIA Saclay|PGS.TS|Dong tac gia
+TG40|Sepp Hochreiter|hochreit@informatik.tu-muenchen.de|TU Munich|GS.TS|Tac gia chinh
+TG41|Jurgen Schmidhuber|juergen@idsia.ch|IDSIA|GS.TS|Tac gia lien he
+TG42|Corinna Cortes|corinna@research.att.com|AT&T Bell Laboratories|TS|Tac gia chinh
+TG43|Vladimir Vapnik|vlad@research.att.com|AT&T Bell Laboratories|GS.TS|Tac gia lien he
+TG44|Leo Breiman|breiman@stat.berkeley.edu|UC Berkeley|GS.TS|Tac gia chinh
+TG45|Leon Bottou|leonb@research.att.com|AT&T Labs Research|TS|Tac gia lien he
+TG46|Patrick Haffner|haffner@research.att.com|AT&T Labs Research|TS|Dong tac gia

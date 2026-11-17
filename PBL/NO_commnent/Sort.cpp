@@ -10,28 +10,46 @@
 
 int Sort::compare(const BaiBaoKH& a, const BaiBaoKH& b, int tieuchi)
 {
+    int kq = 0;
     switch (tieuchi) {
-        case THEO_MA:        return a.MaBaiBao.compare(b.MaBaiBao);
-        case THEO_TEN:       return a.TenBaiBao.compare(b.TenBaiBao);
-        case THEO_MATACGIA:  return a.dsMaTacGia[0].compare(b.dsMaTacGia[0]);
-        case THEO_MATAPCHI:  return a.MaTapChi.compare(b.MaTapChi);
+        case THEO_MA:
+            return a.MaBaiBao.toLower().compare(b.MaBaiBao.toLower());
+        case THEO_TEN:
+            kq = a.TenBaiBao.toLower().compare(b.TenBaiBao.toLower());
+            break;
+        case THEO_MATACGIA: {
+            String sa = a.soTacGia > 0 ? a.dsMaTacGia[0].toLower() : String("");
+            String sb = b.soTacGia > 0 ? b.dsMaTacGia[0].toLower() : String("");
+            kq = sa.compare(sb);
+            break;
+        }
+        case THEO_MATAPCHI:
+            kq = a.MaTapChi.toLower().compare(b.MaTapChi.toLower());
+            break;
         case THEO_TENTAPCHI: {
             TapChi* tca = TapChi::timID(a.MaTapChi);
             TapChi* tcb = TapChi::timID(b.MaTapChi);
-            String sa = tca ? tca->getTenTapChi() : a.MaTapChi;
-            String sb = tcb ? tcb->getTenTapChi() : b.MaTapChi;
-            return sa.compare(sb);
+            String sa = (tca ? tca->getTenTapChi() : a.MaTapChi).toLower();
+            String sb = (tcb ? tcb->getTenTapChi() : b.MaTapChi).toLower();
+            kq = sa.compare(sb);
+            break;
         }
         case THEO_NXB: {
             TapChi* tca = TapChi::timID(a.MaTapChi);
             TapChi* tcb = TapChi::timID(b.MaTapChi);
-            String sa = tca ? tca->getNXB() : String("");
-            String sb = tcb ? tcb->getNXB() : String("");
-            return sa.compare(sb);
+            String sa = tca ? tca->getNXB().toLower() : String("");
+            String sb = tcb ? tcb->getNXB().toLower() : String("");
+            kq = sa.compare(sb);
+            break;
         }
-        case THEO_NAM:       return a.namxuatban - b.namxuatban;
+        case THEO_NAM:
+            kq = a.namxuatban - b.namxuatban;
+            break;
+        default:
+            throw LoiNgoaiLe("Tieu chi sap xep bai bao khong hop le");
     }
-    throw LoiNgoaiLe("Tieu chi sap xep bai bao khong hop le");
+    if (kq != 0) return kq;
+    return a.MaBaiBao.toLower().compare(b.MaBaiBao.toLower());
 }
 
 void Sort::swapData(BaiBaoKH* a, BaiBaoKH* b)
@@ -63,6 +81,14 @@ void Sort::addSorted(const BaiBaoKH& bb, int tieuchi, bool tang)
     }
     BaiBaoKH::kiemTra(bb);
     int dau = tang ? 1 : -1;
+    bool daSapXep = true;
+    for (BaiBaoKH* p = BaiBaoKH::head; p && p->next; p = p->next) {
+        if (compare(*p, *p->next, tieuchi) * dau > 0) {
+            daSapXep = false;
+            break;
+        }
+    }
+    if (!daSapXep) Sort::sort(tieuchi, tang);
     if (!BaiBaoKH::head || compare(bb, *BaiBaoKH::head, tieuchi) * dau < 0) {
         BaiBaoKH::addfirst(bb);
         return;

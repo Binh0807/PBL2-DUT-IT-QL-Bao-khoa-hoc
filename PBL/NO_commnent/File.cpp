@@ -148,6 +148,35 @@ namespace {
         dangDocBB = false;
     }
 
+    bool fileTonTai(const String& tenFile)
+    {
+        FILE* fp = fopen(tenFile.c_str(), "r");
+        if (!fp) return false;
+        fclose(fp);
+        return true;
+    }
+
+    TacGia taoTacGiaTuTruong(const String* tr, int soTr)
+    {
+        bool daoLienHe = laLienHe(tr[2]) && !laLienHe(tr[3]);
+        String donVi = daoLienHe ? tr[3] : tr[2];
+        String lienHe = daoLienHe ? tr[2] : tr[3];
+        String hocVi = (soTr == 6) ? tr[4] : String("TS");
+        String vaiTro = (soTr == 6) ? tr[5] : String("Dong tac gia");
+        return TacGia(tr[0], tr[1], lienHe, donVi, hocVi, vaiTro);
+    }
+
+    bool themHoacCapNhatTacGia(const TacGia& tg)
+    {
+        TacGia* cu = TacGia::timID(tg.getMa());
+        if (cu) {
+            if (!cu->coDonVi() && tg.coDonVi()) cu->setDonVi(tg.getDonVi());
+            return false;
+        }
+        TacGia::addlast(tg);
+        return true;
+    }
+
     void ghiMotBaiBao(FILE* fp, const BaiBaoKH& bb)
     {
         TapChi* tc = TapChi::timID(bb.getMaTapChi());
@@ -192,69 +221,151 @@ String File::chuanHoaTenFile(const String& tenFile)
     return String("records/") + tenGoc;
 }
 
-int File::themTuFile(const String& tenFile, bool boQuaTrung)
+int File::docFileTapChi(const String& tenFile, bool boQuaTrung)
 {
     String tenChuan = chuanHoaTenFile(tenFile);
     TapTin f(tenChuan, "r");
-    int demThem = 0;
+    int dem = 0;
     String dong;
-    BaiBaoKH bbHienTai;
-    bool dangDocBB = false;
-
     while (docDongFile(f.fp, dong)) {
         if (laDongBoQua(dong)) continue;
         String tr[64];
         int soTr = tachTruong(dong, tr, 63);
-        if (laDongBaiBaoRutGon(tr, soTr)) {
-            luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
-            int soXB = chuyenSo(tr[3], "so xuat ban");
-            int tapXB = chuyenSo(tr[4], "tap xuat ban");
-            int namXB = chuyenSo(tr[5], "nam xuat ban");
-            int soTG = chuyenSo(tr[6], "so tac gia");
-
-            bbHienTai = BaiBaoKH();
-            bbHienTai.setMaBaiBao(tr[0]);
-            bbHienTai.setTenBaiBao(tr[1]);
-            bbHienTai.setMaTapChi(tr[2]);
-            bbHienTai.setSoxuatban(soXB);
-            bbHienTai.setTapxuatban(tapXB);
-            bbHienTai.setNamxuatban(namXB);
-            for (int i = 0; i < soTG; i++) bbHienTai.addMaTacGia(tr[7 + i]);
-            dangDocBB = true;
-        } else if (soTr == 9 || soTr == 10) {
-            luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
-            int soXB = chuyenSo(tr[6], "so xuat ban");
-            int tapXB = chuyenSo(tr[7], "tap xuat ban");
-            int namXB = chuyenSo(tr[8], "nam xuat ban");
-            TapChi tc(tr[2], tr[3], tr[4], tr[5]);
-            if (!TapChi::timID(tc.getMaTapChi())) TapChi::addlast(tc);
-
-            bbHienTai = BaiBaoKH();
-            bbHienTai.setMaBaiBao(tr[0]);
-            bbHienTai.setTenBaiBao(tr[1]);
-            bbHienTai.setMaTapChi(tc.getMaTapChi());
-            bbHienTai.setSoxuatban(soXB);
-            bbHienTai.setTapxuatban(tapXB);
-            bbHienTai.setNamxuatban(namXB);
-            dangDocBB = true;
-        } else if (soTr == 6 || soTr == 4) {
-            if (!dangDocBB) {
-                throw LoiNgoaiLe(String("Dong tac gia khong thuoc bai bao nao: ") + dong);
+        if (soTr != 4) throw LoiNgoaiLe(String("Dong tap chi sai dinh dang: ") + dong);
+        TapChi tc(tr[0], tr[1], tr[2], tr[3]);
+        if (TapChi::timID(tc.getMaTapChi())) {
+            if (!boQuaTrung) {
+                throw LoiNgoaiLe(String("Ma tap chi '") + tc.getMaTapChi() + "' bi trung trong file");
             }
-            bool daoLienHe = laLienHe(tr[2]) && !laLienHe(tr[3]);
-            String donVi = daoLienHe ? tr[3] : tr[2];
-            String lienHe = daoLienHe ? tr[2] : tr[3];
-            String hocVi = (soTr == 6) ? tr[4] : String("TS");
-            String vaiTro = (soTr == 6) ? tr[5] : String("Dong tac gia");
-            TacGia tg(tr[0], tr[1], lienHe, donVi, hocVi, vaiTro);
-            if (!TacGia::timID(tg.getMa())) TacGia::addlast(tg);
-            bbHienTai.addMaTacGia(tg.getMa());
-        } else {
-            throw LoiNgoaiLe(String("Dong du lieu sai dinh dang: ") + dong);
+            continue;
         }
+        TapChi::addlast(tc);
+        dem++;
     }
-    luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
-    return demThem;
+    return dem;
+}
+
+int File::docFileTacGia(const String& tenFile, bool boQuaTrung)
+{
+    String tenChuan = chuanHoaTenFile(tenFile);
+    TapTin f(tenChuan, "r");
+    int dem = 0;
+    String dong;
+    while (docDongFile(f.fp, dong)) {
+        if (laDongBoQua(dong)) continue;
+        String tr[64];
+        int soTr = tachTruong(dong, tr, 63);
+        if (soTr != 6 && soTr != 4) throw LoiNgoaiLe(String("Dong tac gia sai dinh dang: ") + dong);
+        TacGia tg = taoTacGiaTuTruong(tr, soTr);
+        TacGia* cu = TacGia::timID(tg.getMa());
+        if (cu) {
+            if (!cu->coDonVi() && tg.coDonVi()) cu->setDonVi(tg.getDonVi());
+            if (!boQuaTrung) {
+                throw LoiNgoaiLe(String("Ma tac gia '") + tg.getMa() + "' bi trung trong file");
+            }
+            continue;
+        }
+        TacGia::addlast(tg);
+        dem++;
+    }
+    return dem;
+}
+
+int File::themTuFile(const String& tenFile, bool boQuaTrung)
+{
+    String tenChuan = chuanHoaTenFile(tenFile);
+    TapTin f(tenChuan, "r");
+    int soBBCu = BaiBaoKH::getSize();
+    int soTCCu = TapChi::getSize();
+    int soTGCu = TacGia::getSize();
+    int demThem = 0;
+    String dong;
+    BaiBaoKH bbHienTai;
+    bool dangDocBB = false;
+    bool choTacGiaDongSau = false;
+    bool daThuNapPhuTro = false;
+
+    try {
+        while (docDongFile(f.fp, dong)) {
+            if (laDongBoQua(dong)) continue;
+            String tr[64];
+            int soTr = tachTruong(dong, tr, 63);
+            if (laDongBaiBaoRutGon(tr, soTr)) {
+                if (!daThuNapPhuTro) {
+                    daThuNapPhuTro = true;
+                    if (!tenChuan.equalsIgnoreCase("records/tapchi.txt") && fileTonTai("records/tapchi.txt")) {
+                        docFileTapChi("records/tapchi.txt", true);
+                    }
+                    if (!tenChuan.equalsIgnoreCase("records/tacgia.txt") && fileTonTai("records/tacgia.txt")) {
+                        docFileTacGia("records/tacgia.txt", true);
+                    }
+                }
+                luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
+                int soXB = chuyenSo(tr[3], "so xuat ban");
+                int tapXB = chuyenSo(tr[4], "tap xuat ban");
+                int namXB = chuyenSo(tr[5], "nam xuat ban");
+                int soTG = chuyenSo(tr[6], "so tac gia");
+
+                bbHienTai = BaiBaoKH();
+                bbHienTai.setMaBaiBao(tr[0]);
+                bbHienTai.setTenBaiBao(tr[1]);
+                bbHienTai.setMaTapChi(tr[2]);
+                bbHienTai.setSoxuatban(soXB);
+                bbHienTai.setTapxuatban(tapXB);
+                bbHienTai.setNamxuatban(namXB);
+                for (int i = 0; i < soTG; i++) bbHienTai.addMaTacGia(tr[7 + i]);
+                dangDocBB = true;
+                choTacGiaDongSau = false;
+            } else if (soTr == 9 || soTr == 10) {
+                luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
+                int soXB = chuyenSo(tr[6], "so xuat ban");
+                int tapXB = chuyenSo(tr[7], "tap xuat ban");
+                int namXB = chuyenSo(tr[8], "nam xuat ban");
+                TapChi tc(tr[2], tr[3], tr[4], tr[5]);
+                if (!TapChi::timID(tc.getMaTapChi())) TapChi::addlast(tc);
+
+                bbHienTai = BaiBaoKH();
+                bbHienTai.setMaBaiBao(tr[0]);
+                bbHienTai.setTenBaiBao(tr[1]);
+                bbHienTai.setMaTapChi(tc.getMaTapChi());
+                bbHienTai.setSoxuatban(soXB);
+                bbHienTai.setTapxuatban(tapXB);
+                bbHienTai.setNamxuatban(namXB);
+                dangDocBB = true;
+                choTacGiaDongSau = true;
+            } else if (soTr == 6) {
+                TacGia tg = taoTacGiaTuTruong(tr, soTr);
+                themHoacCapNhatTacGia(tg);
+                if (choTacGiaDongSau && dangDocBB) {
+                    bbHienTai.addMaTacGia(tg.getMa());
+                } else {
+                    luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
+                }
+            } else if (soTr == 4) {
+                if (choTacGiaDongSau && dangDocBB) {
+                    TacGia tg = taoTacGiaTuTruong(tr, soTr);
+                    themHoacCapNhatTacGia(tg);
+                    bbHienTai.addMaTacGia(tg.getMa());
+                } else {
+                    if (laLienHe(tr[2]) || laLienHe(tr[3])) {
+                        throw LoiNgoaiLe(String("Dong tac gia khong thuoc bai bao nao: ") + dong);
+                    }
+                    luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
+                    TapChi tc(tr[0], tr[1], tr[2], tr[3]);
+                    if (!TapChi::timID(tc.getMaTapChi())) TapChi::addlast(tc);
+                }
+            } else {
+                throw LoiNgoaiLe(String("Dong du lieu sai dinh dang: ") + dong);
+            }
+        }
+        luuBaiBaoTam(bbHienTai, dangDocBB, boQuaTrung, demThem);
+        return demThem;
+    } catch (...) {
+        while (BaiBaoKH::getSize() > soBBCu) BaiBaoKH::removelast();
+        while (TapChi::getSize() > soTCCu) TapChi::removelast();
+        while (TacGia::getSize() > soTGCu) TacGia::removelast();
+        throw;
+    }
 }
 
 int File::docFile(const String& tenFile)
@@ -320,15 +431,52 @@ int File::docFile(const String& tenFile)
     }
 }
 
-int File::xuatFile(const String& tenFile)
+int File::xuatFileTapChi(const String& tenFile)
 {
     String tenChuan = chuanHoaTenFile(tenFile);
     TapTin f(tenChuan, "w");
     int dem = 0;
-    for (BaiBaoKH* p = BaiBaoKH::getHead(); p; p = p->getNext()) {
-        ghiMotBaiBao(f.fp, *p);
+    for (TapChi* tc = TapChi::getHead(); tc; tc = tc->getNext()) {
+        String dong = tc->toDong() + "\n";
+        if (fputs(dong.c_str(), f.fp) < 0) throw LoiNgoaiLe("Loi khi ghi file tap chi");
         dem++;
     }
+    return dem;
+}
+
+int File::xuatFileTacGia(const String& tenFile)
+{
+    String tenChuan = chuanHoaTenFile(tenFile);
+    TapTin f(tenChuan, "w");
+    int dem = 0;
+    for (TacGia* tg = TacGia::getHead(); tg; tg = tg->getNext()) {
+        String dong = tg->toDong() + "\n";
+        if (fputs(dong.c_str(), f.fp) < 0) throw LoiNgoaiLe("Loi khi ghi file tac gia");
+        dem++;
+    }
+    return dem;
+}
+
+int File::xuatFile(const String& tenFile)
+{
+    String tenChuan = chuanHoaTenFile(tenFile);
+    if (tenChuan.equalsIgnoreCase("records/tapchi.txt")) return xuatFileTapChi(tenChuan);
+    if (tenChuan.equalsIgnoreCase("records/tacgia.txt")) return xuatFileTacGia(tenChuan);
+
+    TapTin f(tenChuan, "w");
+    int dem = 0;
+    bool xuatTachBang = tenChuan.equalsIgnoreCase("records/baibao.txt");
+    for (BaiBaoKH* p = BaiBaoKH::getHead(); p; p = p->getNext()) {
+        if (xuatTachBang) {
+            String dong = p->toDong() + "\n";
+            if (fputs(dong.c_str(), f.fp) < 0) throw LoiNgoaiLe("Loi khi ghi du lieu bai bao ra file");
+        } else {
+            ghiMotBaiBao(f.fp, *p);
+        }
+        dem++;
+    }
+    xuatFileTapChi("records/tapchi.txt");
+    xuatFileTacGia("records/tacgia.txt");
     return dem;
 }
 

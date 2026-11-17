@@ -81,8 +81,9 @@ void TacGia::Suathongtin() {
     int c = -1;
     do {
         DinhDang::inTieuDeMenu(String("SUA THONG TIN TAC GIA: ") + getMa());
-        DinhDang::inDong2Cot(" 1. Sua thong tin co ban (Ten, Lien he)", " 3. Sua vai tro");
+        DinhDang::inDong2Cot(" 1. Thong tin co ban (Ten/LH)", " 3. Sua vai tro");
         DinhDang::inDong2Cot(" 2. Sua hoc vi", " 4. Sua don vi");
+        DinhDang::inNganCach2Cot();
         DinhDang::inDong1Cot(" 0. Quay lai");
         DinhDang::inChanMenu();
         c = NhapLieu::docSo("Chon truong can sua (0..4): ", 0, 4);

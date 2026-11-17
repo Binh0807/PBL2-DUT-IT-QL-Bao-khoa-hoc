@@ -9,7 +9,7 @@ TapChi* TapChi::head = nullptr;
 TapChi* TapChi::tail = nullptr;
 int TapChi::size = 0;
 
-static const int DO_RONG[4] = { 3, 5, 20, 15 };
+static const int DO_RONG[5] = { 3, 6, 32, 10, 18 };
 
 static void kiemTraKhongRong(const String& giaTri, const char* tenTruong)
 {
@@ -51,7 +51,12 @@ String TapChi::getLoaiTapChi() const { return LoaiTapChi; }
 String TapChi::getNXB() const { return NXB; }
 TapChi* TapChi::getNext() const { return next; }
 
-void TapChi::setMaTapChi(String maTapChi) { kiemTraKhongRong(maTapChi, "Ma tap chi"); MaTapChi = maTapChi; }
+void TapChi::setMaTapChi(String maTapChi)
+{
+    kiemTraKhongRong(maTapChi, "Ma tap chi");
+    if (maTapChi.hasChar(' ')) throw LoiNgoaiLe("Ma tap chi khong duoc chua khoang trang");
+    MaTapChi = maTapChi;
+}
 void TapChi::setTenTapChi(String tenTapChi) { kiemTraKhongRong(tenTapChi, "Ten tap chi"); TenTapChi = tenTapChi; }
 void TapChi::setLoaiTapChi(String loaiTapChi) { kiemTraKhongRong(loaiTapChi, "Loai tap chi"); LoaiTapChi = loaiTapChi; }
 void TapChi::setNXB(String nxb) { kiemTraKhongRong(nxb, "Nha xuat ban"); NXB = nxb; }
@@ -105,7 +110,8 @@ void TapChi::xuatDong(int stt) const
     cout << "| " << DinhDang::canTrai(String::fromInt(stt), DO_RONG[0])
          << " | " << DinhDang::canTrai(MaTapChi, DO_RONG[1])
          << " | " << DinhDang::canTrai(TenTapChi, DO_RONG[2])
-         << " | " << DinhDang::canTrai(NXB, DO_RONG[3]) << " |\n";
+         << " | " << DinhDang::canTrai(LoaiTapChi, DO_RONG[3])
+         << " | " << DinhDang::canTrai(NXB, DO_RONG[4]) << " |\n";
 }
 
 String TapChi::getID() const { return MaTapChi; }
@@ -249,17 +255,19 @@ void TapChi::editID(const String& maTapChi)
 
 void TapChi::printHeader()
 {
-    String line = DinhDang::duongKe(DO_RONG, 4);
+    String line = DinhDang::duongKe(DO_RONG, 5);
     cout << line
          << "| " << DinhDang::canTrai("STT", DO_RONG[0])
          << " | " << DinhDang::canTrai("Ma TC", DO_RONG[1])
          << " | " << DinhDang::canTrai("Ten tap chi", DO_RONG[2])
-         << " | " << DinhDang::canTrai("Nha xuat ban", DO_RONG[3]) << " |\n"
+         << " | " << DinhDang::canTrai("Loai TC", DO_RONG[3])
+         << " | " << DinhDang::canTrai("Nha xuat ban", DO_RONG[4]) << " |\n"
          << line;
 }
 
 void TapChi::printFooter()
 {
+    cout << DinhDang::duongKe(DO_RONG, 5);
 }
 
 void TapChi::print()

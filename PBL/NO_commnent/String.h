@@ -36,6 +36,7 @@ class String
         String operator+(const char* s) const;
 
         String toLower() const;
+        String trim() const;
         bool equalsIgnoreCase(const String& other) const;
         bool containsIgnoreCase(const String& key) const;
         bool hasChar(char c) const;
