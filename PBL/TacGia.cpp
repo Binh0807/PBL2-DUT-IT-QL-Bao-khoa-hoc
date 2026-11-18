@@ -2,6 +2,7 @@
 #include "LoiNgoaiLe.h"
 #include "NhapLieu.h"
 #include "DinhDang.h"
+#include"BaiBaoKH.h"
 
 TacGia* TacGia::head = nullptr;
 TacGia* TacGia::tail = nullptr;

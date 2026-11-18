@@ -4,6 +4,7 @@
 #include "DinhDang.h"
 #include "ThucThe.h"
 #include "TapChi.h"
+#include"BaiBaoKH.h"
 
 TapChi* TapChi::head = nullptr;
 TapChi* TapChi::tail = nullptr;
