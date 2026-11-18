@@ -16,3 +16,11 @@ Release/
 # OS / temporary
 .DS_Store
 Thumbs.db
+
+# Backups and temporary files
+*.bak
+scratch/
+PBL/out/
+PBL/records_backup/
+PBL/records/test_*
+PBL/records/ketqua_loc_*

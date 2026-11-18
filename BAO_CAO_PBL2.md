@@ -240,21 +240,24 @@ Trong C++ kinh điển, khi một lớp quản lý tài nguyên động qua con 
 
 | Tên lớp | Loại lớp | Vai trò / Trách nhiệm chính | Thuộc tính / Phương thức tiêu biểu |
 | :--- | :--- | :--- | :--- |
-| **`ThucThe`** | Abstract Base Class | Khuôn mẫu giao diện cơ sở cho tất cả thực thể dữ liệu trong hệ thống. | `getID()`, `Nhapthongtin()`, `Xuatthongtin()`, `Suathongtin()`, `toDong()`. |
-| **`String`** | Data Type Class | Lớp chuỗi ký tự tự quản lý bộ nhớ động qua `char*`, thay thế hoàn toàn `std::string`. | `data`, `length`, `compare()`, `toLower()`, `containsIgnoreCase()`, `substr()`, nạp chồng toán tử `+`, `==`, `[]`, `<<`. |
-| **`TapChi`** | Domain Entity | Mô tả thông tin tạp chí phát hành bài báo khoa học (kế thừa `ThucThe`). | `MaTapChi`, `TenTapChi`, `LoaiTapChi`, `NXB`, các hàm getter/setter, nhập/xuất/sửa. |
-| **`TacGia`** | Domain Entity | Mô tả thông tin tác giả nghiên cứu (kế thừa `ThucThe`). | `MaTacGia`, `TenTacGia`, `DonVi`, `Email`, `HocVi`, `VaiTro`, kiểm tra tính hợp lệ của email. |
-| **`BaiBaoKH`** | Core Domain Entity & DSLK Node | Đại diện cho bài báo khoa học, đồng thời quản lý danh sách liên kết đơn các bài báo. | Quản lý `tapChi`, `dsTacGia`, `next`, static `head`, `tail`, `size`. Các hàm thêm, xóa, sửa, xuất bảng 1 dòng/bài báo + 1 tác giả/dòng. |
-| **`Search`** | Utility / Service | Đóng gói toàn bộ thuật toán tìm kiếm, lọc bài báo và tra cứu/xuất tác giả. | `searchID()`, `searchName()`, `locBaiBao()`, `xuatTatCaTacGia()`, `traCuuTacGia()`. |
-| **`Sort`** | Utility / Service | Đóng gói thuật toán sắp xếp và chèn có thứ tự vào DSLK. | `sort()`, `addSorted()`, `compare()`, `swapData()`. |
-| **`ThongKe`** | Utility / Service | Tính toán số liệu thống kê và tỷ lệ phần trăm theo các chiều phân tích. | `ThongkeNam()`, `ThongkeLoai()`, `ThongkeNXB()`, `ThongkeTacGia()`. |
-| **`File`** | Persistence Service | Đọc và ghi dữ liệu ra tệp tin text trong thư mục `records/`. | `chuanHoaTenFile()`, `docFile()`, `themTuFile()`, `xuatFile()`, `xuatDanhSach()`, `xuatThemBaiBao()`. |
-| **`NhapLieu`** | Input Helper | Đọc dữ liệu từ bàn phím an toàn, chống trôi dòng, kiểm tra miền số nguyên. | `docSo()`, `docDong()`. |
-| **`DinhDang`** | Presentation Helper | Căn lề chuỗi (trái, phải, giữa), cắt chuỗi, vẽ bảng menu và lưới dữ liệu. | `canTrai()`, `canPhai()`, `canGiua()`, `duongKe()`, `inTieuDeMenu()`. |
-| **`LoiNgoaiLe`** | Exception Class | Lớp ngoại lệ tự định nghĩa dùng để truyền thông điệp lỗi nghiệp vụ qua `throw / catch`. | Thuộc tính `thongBao`, phương thức `what()`. |
-| **`enum TieuChi`** | Enumeration | Định danh các tiêu chí sắp xếp bài báo (1..7). | `THEO_MA`, `THEO_TEN`, `THEO_MATACGIA`, `THEO_MATAPCHI`, `THEO_TENTAPCHI`, `THEO_NXB`, `THEO_NAM`. |
+| **`ThucThe`** | Abstract Base Class | Lớp gốc chứa `MaDinhDanh` chung và giao diện đa hình cho mọi thực thể. | `MaDinhDanh`, `getID()`, `setID()`, `Nhapthongtin()`, `Xuatthongtin()`, `Suathongtin()`, `toDong()`. |
+| **`String`** | Data Type Class | Lớp chuỗi ký tự tự quản lý bộ nhớ động qua `char*`, thay thế `std::string`. | `data`, `length`, `compare()`, `toLower()`, `containsIgnoreCase()`, `trim()`, toán tử `+`, `==`, `[]`. |
+| **`Nguoi`** | Base Domain Class | Lớp cơ sở đại diện cho con người (kế thừa `ThucThe`), hỗ trợ liên hệ đa kênh. | `HoTen`, `DonVi`, `Email`, `SoDienThoai`, `DiaChi`, `coEmail()`, `coSDT()`, `kiemTraLienHe()`. |
+| **`TacGia`** | Domain Entity | Kế thừa `Nguoi`, bổ sung học vị, lĩnh vực và DSLK độc lập; `goBo()` kiểm tra ràng buộc toàn vẹn. | `HocVi`, `LinhVuc`, `xuatChiTietKemBaiBao()`, static `head/tail/size`, `timID()`, `removeID()`. |
+| **`TapChi`** | Abstract Entity | Kế thừa `ThucThe`, quản lý danh mục tạp chí đa hình; `goBo()` chặn xóa nếu còn bài báo tham chiếu. | `TenTapChi`, `NXB`, `getPhanLoai()`, `getLoaiTapChi()`, `getThongTinXepHang()`, `clone()`. |
+| **`TapChiQuocTe`** | Derived Entity | Kế thừa `TapChi`, quản lý tạp chí quốc tế (ISI/SCIE/Scopus). | `ChiMuc`, `Quartile`, `ImpactFactor`, nạp/xuất/sửa đặc thù quốc tế. |
+| **`TapChiTrongNuoc`** | Derived Entity | Kế thừa `TapChi`, quản lý tạp chí trong nước. | `Nganh`, nạp/xuất/sửa đặc thù trong nước. |
+| **`BaiBaoKH`** | Abstract Core Entity | Kế thừa `ThucThe`, quản lý thông tin chung, mảng động `dsMaTacGia[]`/`dsVaiTro[]` và DSLK đa hình. | `TenBaiBao`, `namxuatban`, `dsMaTacGia`, `dsVaiTro`, `demBaiBaoCuaTacGia()`, `demBaiBaoCuaTapChi()`. |
+| **`BaiBaoTapChi`** | Derived Core Entity | Kế thừa `BaiBaoKH`, liên kết `TapChi` qua khóa ngoại `maTapChi`. | `maTapChi`, `soxuatban`, `tapxuatban`, `getTapChi()`. |
+| **`BaiBaoHoiNghi`** | Derived Core Entity | Kế thừa `BaiBaoKH`, lưu thông tin hội nghị khoa học. | `TenHoiNghi`, `DiaDiem`, `HangCore`. |
+| **`QuanLyTacGia` / `TapChi` / `BaiBao`** | Manager Facades | Bao bọc thao tác quản lý danh sách tách biệt cho từng loại thực thể. | `soLuong()`, `timTheoMa()`, `themDau()`, `themCuoi()`, `xoaTheoMa()`, `suaTheoMa()`, `inDanhSach()`. |
+| **`Search`** | Utility / Service | Tìm kiếm đa tiêu chí, lọc 16 trường và truy xuất nhanh (drill-down) theo mã. | `truyXuatTheoMaBatKy()`, `xuLyTruyXuatNhanhTheoMa()`, `hoiTruyXuatNhanh()`, `locBaiBao()`. |
+| **`Sort`** | Utility / Service | Sắp xếp (hoán đổi liên kết con trỏ) và chèn có thứ tự vào DSLK đa hình. | `sort()`, `addSorted()`, `compare()`. |
+| **`ThongKe`** | Utility / Service | Tính toán số liệu thống kê và tỷ lệ (%) theo năm, loại BB/TC, NXB, tác giả. | `ThongkeNam()`, `ThongkeLoai()`, `ThongkeNXB()`, `ThongkeTacGia()`. |
+| **`File`** | Persistence Service | Đọc/ghi đa file (`tacgia.txt`, `tapchi.txt`, `baibao.txt`), sao lưu `.bak` và ghi an toàn `.tmp`, xuất báo cáo `*_statistics.txt`. | `docHeThong()`, `xuatHeThong()`, `docFileTacGia()`, `xuatFile()`, `xuatDanhSach()`, `xuatTatCaBaoCao()`. |
+| **`NhapLieu` / `DinhDang` / `LoiNgoaiLe`** | Helper & Exception | Nhập liệu an toàn chống trôi dòng, kẻ bảng 118 ký tự/dòng và ném/bắt ngoại lệ. | `docSo()`, `docDong()`, `canTrai()`, `inTieuDeMenu()`, `what()`, `taoHuy()`. |
 
-### 5.2. Sơ đồ Quan hệ Lớp UML (Mermaid Class Diagram)
+### 5.2. Sơ đồ Lớp UML (Mermaid Class Diagram)
 
 ```mermaid
 classDiagram
@@ -262,65 +265,121 @@ classDiagram
 
     class ThucThe {
         <<abstract>>
-        +virtual ~ThucThe()
-        +virtual getID() String*
-        +virtual Nhapthongtin() void*
-        +virtual Xuatthongtin() void*
-        +virtual Suathongtin() void*
-        +virtual toDong() String*
+        #String MaDinhDanh
+        +getID() String
+        +setID(ma) void
+        +Nhapthongtin() void*
+        +Xuatthongtin() void*
+        +Suathongtin() void*
+        +toDong() String*
     }
 
-    class TapChi {
-        -String MaTapChi
-        -String TenTapChi
-        -String LoaiTapChi
-        -String NXB
-        +Nhapthongtin() void
-        +Xuatthongtin() void
-        +Suathongtin() void
-        +toDong() String
+    class Nguoi {
+        #String HoTen
+        #String DonVi
+        #String Email
+        #String SoDienThoai
+        #String DiaChi
+        #Nguoi* next
+        +coEmail() bool
+        +coSDT() bool
+        +coDiaChi() bool
+        +getLienHe() String
+        +kiemTraLienHe() void
     }
 
     class TacGia {
-        -String MaTacGia
-        -String TenTacGia
-        -String DonVi
-        -String Email
         -String HocVi
-        -String VaiTro
-        +Nhapthongtin() void
-        +Xuatthongtin() void
-        +Suathongtin() void
-        +toDong() String
+        -String LinhVuc
+        -static TacGia* head
+        -static TacGia* tail
+        -static int size
+        -goBo(target) void$
+        +xuatChiTietKemBaiBao() void
+        +timID(ma) TacGia*$
+        +removeID(ma) void$
+    }
+
+    class TapChi {
+        <<abstract>>
+        #String TenTapChi
+        #String NXB
+        #TapChi* next
+        #static TapChi* head
+        #static TapChi* tail
+        #static int size
+        #goBo(target) void$
+        +getPhanLoai() String*
+        +getLoaiTapChi() String*
+        +getThongTinXepHang() String*
+        +clone() TapChi*
+        +xuatChiTietKemBaiBao() void
+    }
+
+    class TapChiQuocTe {
+        -String ChiMuc
+        -String Quartile
+        -String ImpactFactor
+        +getPhanLoai() String
+        +getThongTinXepHang() String
+    }
+
+    class TapChiTrongNuoc {
+        -String Nganh
+        +getPhanLoai() String
+        +getThongTinXepHang() String
     }
 
     class BaiBaoKH {
-        -String MaBaiBao
-        -String TenBaiBao
+        <<abstract>>
+        #String TenBaiBao
+        #int namxuatban
+        #String* dsMaTacGia
+        #String* dsVaiTro
+        #int soTacGia
+        #BaiBaoKH* next
+        #static BaiBaoKH* head
+        #static BaiBaoKH* tail
+        #static int size
+        +getLoaiBaiBao() String*
+        +getNoiCongBoTomTat() String*
+        +clone() BaiBaoKH*
+        +demBaiBaoCuaTacGia(ma) int$
+        +coBaiBaoChiCoTacGia(ma, out) bool$
+        +demBaiBaoCuaTapChi(ma) int$
+    }
+
+    class BaiBaoTapChi {
+        -String maTapChi
         -int soxuatban
         -int tapxuatban
-        -int namxuatban
-        -TapChi tapChi
-        -TacGia* dsTacGia
-        -int soTacGia
-        -BaiBaoKH* next
-        -static BaiBaoKH* head
-        -static BaiBaoKH* tail
-        -static int size
-        +addfirst(bb) void$
-        +addlast(bb) void$
-        +add(k, bb) void$
-        +remove(k) void$
-        +removeID(ma) void$
-        +print() void$
-        +toDong() String
+        +getTapChi() const TapChi*
+    }
+
+    class BaiBaoHoiNghi {
+        -String TenHoiNghi
+        -String DiaDiem
+        -String HangCore
+    }
+
+    class QuanLyTacGia {
+        +timTheoMa(ma) TacGia*$
+        +xoaTheoMa(ma) void$
+    }
+
+    class QuanLyTapChi {
+        +timTheoMa(ma) TapChi*$
+        +xoaTheoMa(ma) void$
+    }
+
+    class QuanLyBaiBao {
+        +timTheoMa(ma) BaiBaoKH*$
+        +xoaTheoMa(ma) void$
     }
 
     class Search {
-        +searchID(ma) BaiBaoKH*$
-        +searchName(ten) int$
-        +xuatTatCaTacGia() void$
-        +traCuuTacGia(tc, key) int$
+        +truyXuatTheoMaBatKy(ma) bool$
+        +hoiTruyXuatNhanh() void$
         +locBaiBao(ds, n, tc, key, tu, den) int$
     }
 
@@ -337,44 +396,103 @@ classDiagram
     }
 
     class File {
-        +chuanHoaTenFile(tenFile) String$
-        +docFile(tenFile) int$
-        +themTuFile(tenFile, boQua) int$
+        +docHeThong(fTG, fTC, fBB) int$
+        +xuatHeThong(fTG, fTC, fBB) int$
         +xuatFile(tenFile) int$
-        +xuatDanhSach(tenFile, ds, n) int$
+        +xuatTatCaBaoCao() void$
     }
 
-    class String {
-        -char* data
-        -int length
-        +size() int
-        +toLower() String
-        +containsIgnoreCase(key) bool
+    ThucThe <|-- Nguoi
+    Nguoi <|-- TacGia
+    ThucThe <|-- TapChi
+    TapChi <|-- TapChiQuocTe
+    TapChi <|-- TapChiTrongNuoc
+    ThucThe <|-- BaiBaoKH
+    BaiBaoKH <|-- BaiBaoTapChi
+    BaiBaoKH <|-- BaiBaoHoiNghi
+
+    QuanLyTacGia ..> TacGia
+    QuanLyTapChi ..> TapChi
+    QuanLyBaiBao ..> BaiBaoKH
+
+    BaiBaoTapChi ..> TapChi : maTapChi (FK)
+    BaiBaoKH ..> TacGia : dsMaTacGia[] (FK)
+    TacGia ..> BaiBaoKH : goBo() kiem tra rang buoc
+    TapChi ..> BaiBaoKH : goBo() kiem tra khoa ngoai
+
+    Search ..> BaiBaoKH : friend / drill-down
+    Search ..> TacGia : drill-down
+    Search ..> TapChi : drill-down
+    Sort ..> BaiBaoKH : friend / pointer-sort
+    ThongKe ..> BaiBaoKH : friend
+    File ..> ThucThe : toDong() / .bak + .tmp
+```
+
+### 5.2b. Sơ đồ Quan hệ giữa các Đối tượng (Object & Key-Reference Diagrams)
+
+Thay vì sao chép hoặc sở hữu trực tiếp bản sao `TapChi` và `TacGia*` trong `BaiBaoKH` (dễ gây trùng lặp dữ liệu và lỗi Double Free), hệ thống quản lý **3 danh mục thực thể độc lập** liên kết với nhau qua **Mã định danh (`MaDinhDanh`)**:
+
+```mermaid
+erDiagram
+    TACGIA ||--o{ THAM_GIA_BAIBAO : "MaDinhDanh (TG..)"
+    BAIBAOKH ||--|{ THAM_GIA_BAIBAO : "dsMaTacGia[] + dsVaiTro[]"
+    TAPCHI ||--o{ BAIBAOKH : "maTapChi (TC..)"
+
+    TACGIA {
+        string MaDinhDanh PK "VD: TG01"
+        string HoTen
+        string HocVi
+        string LinhVuc
+        string DonVi
+        string Email_SDT_DiaChi "It nhat 1 kenh"
     }
 
-    class LoiNgoaiLe {
-        -String thongBao
-        +what() String
+    TAPCHI {
+        string MaDinhDanh PK "VD: TC01, TC24"
+        string PhanLoai "QUOCTE | TRONGNUOC"
+        string TenTapChi
+        string NXB
+        string DacThu "ChiMuc+Q+IF | Nganh"
     }
 
-    ThucThe <|-- TapChi : Inheritance
-    ThucThe <|-- TacGia : Inheritance
-    ThucThe <|-- BaiBaoKH : Inheritance
+    THAM_GIA_BAIBAO {
+        string MaBaiBao FK
+        string MaTacGia FK
+        string VaiTro "Tac gia chinh | Lien he | Dong tac gia"
+    }
 
-    BaiBaoKH *-- "1" TapChi : Composition
-    BaiBaoKH *-- "1..*" TacGia : Composition (Dynamic Array)
-    BaiBaoKH --> "0..1" BaiBaoKH : next (Self-reference)
+    BAIBAOKH {
+        string MaDinhDanh PK "VD: BB001, BB025"
+        string LoaiBaiBao "TAPCHI | HOINGHI"
+        string TenBaiBao
+        int NamXuatBan
+        string MaTapChi FK "Chi co o BaiBaoTapChi"
+        string HoiNghi_DiaDiem_Core "Chi co o BaiBaoHoiNghi"
+    }
+```
 
-    Search ..> BaiBaoKH : friend / uses
-    Sort ..> BaiBaoKH : friend / uses
-    ThongKe ..> BaiBaoKH : friend / uses
-    File ..> BaiBaoKH : friend / uses
-    File ..> ThucThe : Polymorphic call toDong()
+```mermaid
+flowchart LR
+    subgraph BB["Danh mục Bài báo (BaiBaoKH* List)"]
+        B1["bb001 : BaiBaoTapChi<br/>MaDinhDanh = BB001<br/>maTapChi = TC01<br/>dsMaTacGia = [TG01, TG02, TG03]"]
+        B2["bb025 : BaiBaoHoiNghi<br/>MaDinhDanh = BB025<br/>TenHoiNghi = NeurIPS 2017<br/>dsMaTacGia = [TG04, TG06]"]
+    end
 
-    BaiBaoKH ..> LoiNgoaiLe : throws
-    TapChi ..> LoiNgoaiLe : throws
-    TacGia ..> LoiNgoaiLe : throws
-    File ..> LoiNgoaiLe : throws
+    subgraph TC["Danh mục Tạp chí (TapChi* List)"]
+        C1["tc01 : TapChiQuocTe<br/>MaDinhDanh = TC01 (Nature)<br/>ISI | Q1 | IF: 64.8"]
+        C2["tc24 : TapChiTrongNuoc<br/>MaDinhDanh = TC24<br/>Nganh: Cong nghe thong tin"]
+    end
+
+    subgraph TG["Danh mục Tác giả (TacGia List)"]
+        G1["tg01 : TacGia<br/>MaDinhDanh = TG01 (Yann LeCun)<br/>Email + SDT + Dia chi"]
+        G2["tg02 : TacGia<br/>MaDinhDanh = TG02 (Yoshua Bengio)<br/>Chi co SDT + Dia chi"]
+        G4["tg04 : TacGia<br/>MaDinhDanh = TG04 (David Silver)<br/>Email + SDT"]
+    end
+
+    B1 -->|"tra cuu maTapChi = TC01"| C1
+    B1 -->|"dsMaTacGia[0] + Vai tro"| G1
+    B1 -->|"dsMaTacGia[1] + Vai tro"| G2
+    B2 -->|"dsMaTacGia[0] + Vai tro"| G4
 ```
 
 ### 5.3. Đặc tả chi tiết chức năng của các hàm trong từng lớp và module

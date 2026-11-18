@@ -1,0 +1,294 @@
+#TACGIA
+Ma tac gia: TG01
+Ho ten: Yann LeCun
+Hoc vi: GS.TS
+Linh vuc: Deep Learning
+Don vi: New York University
+Email: yann@cs.nyu.edu
+SDT: 0912345601
+Dia chi: New York, USA
+---
+Ma tac gia: TG02
+Ho ten: Yoshua Bengio
+Hoc vi: GS.TS
+Linh vuc: Machine Learning
+Don vi: Universite de Montreal
+SDT: 0987654321
+Dia chi: Montreal, Canada
+---
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG04
+Ho ten: David Silver
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: davidsilver@google.com
+SDT: 0911223304
+---
+Ma tac gia: TG05
+Ho ten: Aja Huang
+Hoc vi: TS
+Linh vuc: Search & Games
+Don vi: Google DeepMind
+SDT: 0911223305
+---
+Ma tac gia: TG06
+Ho ten: Demis Hassabis
+Hoc vi: GS.TS
+Linh vuc: Artificial Intelligence
+Don vi: Google DeepMind
+Email: demis@google.com
+Dia chi: London, UK
+---
+Ma tac gia: TG07
+Ho ten: Julian Schrittwieser
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: julians@google.com
+---
+Ma tac gia: TG08
+Ho ten: John Jumper
+Hoc vi: TS
+Linh vuc: Computational Biology
+Don vi: Google DeepMind
+Email: jumper@google.com
+---
+Ma tac gia: TG09
+Ho ten: Richard Evans
+Hoc vi: ThS
+Linh vuc: Bioinformatics
+Don vi: Google DeepMind
+Dia chi: King's Cross, London, UK
+---
+Ma tac gia: TG10
+Ho ten: Shaoqing Ren
+Hoc vi: TS
+Linh vuc: Computer Vision
+Don vi: University of Science and Technology of China
+Email: sqren@ustc.edu.cn
+---
+Ma tac gia: TG11
+Ho ten: Kaiming He
+Hoc vi: TS
+Linh vuc: Deep Computer Vision
+Don vi: Facebook AI Research
+Email: kaiminghe@fb.com
+SDT: 0911223311
+---
+Ma tac gia: TG12
+Ho ten: Ross Girshick
+Hoc vi: TS
+Linh vuc: Object Detection
+Don vi: Facebook AI Research
+Email: rbg@fb.com
+---
+Ma tac gia: TG13
+Ho ten: Jian Sun
+Hoc vi: TS
+Linh vuc: Visual Recognition
+Don vi: Megvii Research
+Email: sunjian@megvii.com
+---
+Ma tac gia: TG14
+Ho ten: Xiangyu Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Xi'an Jiaotong University
+Email: xyzhang@xjtu.edu.cn
+---
+Ma tac gia: TG15
+Ho ten: Georgia Gkioxari
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+SDT: 0911223315
+---
+Ma tac gia: TG16
+Ho ten: Piotr Dollar
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+Email: pdollar@fb.com
+---
+Ma tac gia: TG71
+Ho ten: Pascal Vincent
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: vincentp@iro.umontreal.ca
+---
+Ma tac gia: TG132
+Ho ten: Jeffrey Dean
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: jeff@google.com
+---
+Ma tac gia: TG133
+Ho ten: Sanjay Ghemawat
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: sanjay@google.com
+---
+Ma tac gia: TG134
+Ho ten: Fay Chang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: fay@google.com
+---
+Ma tac gia: TG135
+Ho ten: Jeffrey G. Andrews
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Texas at Austin
+Email: jandrews@ece.utexas.edu
+---
+Ma tac gia: TG136
+Ho ten: Stefano Buzzi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cassino
+Email: buzzi@unicas.it
+---
+Ma tac gia: TG137
+Ho ten: Vincent Lau
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: eeknlau@ust.hk
+---
+Ma tac gia: TG138
+Ho ten: Aaron Courville
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: aaron.courville@umontreal.ca
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC02
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Pattern Analysis and Machine Intelligence
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 20.8
+---
+Ma tap chi: TC22
+Phan loai: QUOCTE
+Ten tap chi: ACM Transactions on Computer Systems
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC23
+Phan loai: QUOCTE
+Ten tap chi: IEEE Journal on Selected Areas in Communications
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB058
+Ten bai bao: Bigtable: A Distributed Storage System for Structured Data
+Ma tap chi: TC22
+So xuat ban: 2
+Tap xuat ban: 26
+Nam xuat ban: 2008
+Tac gia: TG134 (Tac gia chinh), TG132 (Tac gia lien he), TG133 (Dong tac gia)
+---
+Ma bai bao: BB059
+Ten bai bao: What Will 5G Be?
+Ma tap chi: TC23
+So xuat ban: 6
+Tap xuat ban: 32
+Nam xuat ban: 2014
+Tac gia: TG135 (Tac gia chinh), TG136 (Tac gia lien he), TG137 (Dong tac gia)
+---
+Ma bai bao: BB060
+Ten bai bao: Representation Learning: A Review and New Perspectives
+Ma tap chi: TC02
+So xuat ban: 8
+Tap xuat ban: 35
+Nam xuat ban: 2013
+Tac gia: TG02 (Tac gia chinh), TG138 (Tac gia lien he), TG71 (Dong tac gia)
+---
+Ma bai bao: BB001
+Ten bai bao: Deep learning
+Ma tap chi: TC01
+So xuat ban: 7553
+Tap xuat ban: 521
+Nam xuat ban: 2015
+Tac gia: TG01 (Tac gia chinh), TG02 (Tac gia lien he), TG03 (Dong tac gia)
+---
+Ma bai bao: BB002
+Ten bai bao: Mastering the game of Go with deep neural networks and tree search
+Ma tap chi: TC01
+So xuat ban: 7587
+Tap xuat ban: 529
+Nam xuat ban: 2016
+Tac gia: TG04 (Tac gia chinh), TG05 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB003
+Ten bai bao: Mastering the game of Go without human knowledge
+Ma tap chi: TC01
+So xuat ban: 7676
+Tap xuat ban: 550
+Nam xuat ban: 2017
+Tac gia: TG04 (Tac gia chinh), TG07 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB004
+Ten bai bao: Highly accurate protein structure prediction with AlphaFold
+Ma tap chi: TC01
+So xuat ban: 7873
+Tap xuat ban: 596
+Nam xuat ban: 2021
+Tac gia: TG08 (Tac gia chinh), TG09 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB005
+Ten bai bao: Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+Ma tap chi: TC02
+So xuat ban: 6
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG10 (Tac gia chinh), TG11 (Tac gia lien he), TG12 (Dong tac gia), TG13 (Dong tac gia)
+---
+Ma bai bao: BB006
+Ten bai bao: Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+Ma tap chi: TC02
+So xuat ban: 9
+Tap xuat ban: 37
+Nam xuat ban: 2015
+Tac gia: TG11 (Tac gia chinh), TG14 (Tac gia lien he), TG10 (Dong tac gia), TG13 (Dong tac gia)
+---
+Ma bai bao: BB007
+Ten bai bao: Mask R-CNN
+Ma tap chi: TC02
+So xuat ban: 2
+Tap xuat ban: 42
+Nam xuat ban: 2020
+Tac gia: TG11 (Tac gia chinh), TG15 (Tac gia lien he), TG16 (Dong tac gia), TG12 (Dong tac gia)
+---
+====

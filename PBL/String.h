@@ -37,10 +37,14 @@ class String
         String operator+(const char* s) const;
 
         String toLower() const;
+        String toUpper() const;
+        bool laToanSo() const;
         bool equalsIgnoreCase(const String& other) const;
         bool containsIgnoreCase(const String& key) const;
         bool hasChar(char c) const;
         String substr(int start, int count) const;
+        // Cat bo khoang trang / tab / xuong dong o hai dau chuoi
+        String trim() const;
 
         static String repeat(char c, int count);
         static String fromInt(int value);

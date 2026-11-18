@@ -1,51 +1,321 @@
-BB022|Distinctive Image Features from Scale-Invariant Keypoints|TC08|International Journal of Computer Vision|ISI-Q1|Springer|2|60|2004
-TG50|David G. Lowe|University of British Columbia|lowe@cs.ubc.ca|GS.TS|Tac gia chinh
-----------------------------------------------------------------------
-BB023|Image Quality Assessment: From Error Visibility to Structural Similarity|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|4|13|2004
-TG51|Zhou Wang|New York University|zhouwang@ieee.org|TS|Tac gia chinh
-TG52|Alan C. Bovik|University of Texas at Austin|bovik@ece.utexas.edu|TS|Tac gia lien he
-TG53|Eero P. Simoncelli|New York University|eero.simoncelli@nyu.edu|TS|Dong tac gia
-----------------------------------------------------------------------
-BB024|Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising|TC09|IEEE Transactions on Image Processing|ISI-Q1|IEEE|7|26|2017
-TG54|Kai Zhang|Harbin Institute of Technology|cskaizhang@gmail.com|TS|Tac gia chinh
-TG55|Wangmeng Zuo|Harbin Institute of Technology|wmzuo@hit.edu.cn|TS|Tac gia lien he
-TG56|Lei Zhang|Hong Kong Polytechnic University|cslzhang@comp.polyu.edu.hk|TS|Dong tac gia
-----------------------------------------------------------------------
-BB025|Image Super-Resolution Using Deep Convolutional Networks|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|38|2016
-TG57|Chao Dong|Chinese University of Hong Kong|dongchao@sensetime.com|TS|Tac gia chinh
-TG58|Chen Change Loy|Chinese University of Hong Kong|ccloy@ie.cuhk.edu.hk|TS|Tac gia lien he
-TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com|TS|Dong tac gia
-TG59|Xiaoou Tang|Chinese University of Hong Kong|xtang@ie.cuhk.edu.hk|TS|Dong tac gia
-----------------------------------------------------------------------
-BB026|Focal Loss for Dense Object Detection|TC02|IEEE Transactions on Pattern Analysis and Machine Intelligence|ISI-Q1|IEEE|2|42|2020
-TG60|Tsung-Yi Lin|Facebook AI Research|tsungyi@fb.com|TS|Tac gia chinh
-TG61|Priya Goyal|Facebook AI Research|priyagoyal@fb.com|TS|Tac gia lien he
-TG12|Ross Girshick|Facebook AI Research|rbg@fb.com|TS|Dong tac gia
-TG11|Kaiming He|Facebook AI Research|kaiminghe@fb.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB027|Human-level control through deep reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7540|518|2015
-TG62|Volodymyr Mnih|Google DeepMind|vmnih@google.com|TS|Tac gia chinh
-TG63|Koray Kavukcuoglu|Google DeepMind|korayk@google.com|TS|Tac gia lien he
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Dong tac gia
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB028|Grandmaster level in StarCraft II using multi-agent reinforcement learning|TC01|Nature|ISI-Q1|Nature Portfolio|7782|575|2019
-TG64|Oriol Vinyals|Google DeepMind|vinyals@google.com|TS|Tac gia chinh
-TG65|Igor Babuschkin|Google DeepMind|ibab@google.com|TS|Tac gia lien he
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Dong tac gia
-----------------------------------------------------------------------
-BB029|A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play|TC10|Science|ISI-Q1|AAAS|6419|362|2018
-TG04|David Silver|Google DeepMind|davidsilver@google.com|TS|Tac gia chinh
-TG66|Thomas Hubert|Google DeepMind|thubert@google.com|TS|Tac gia lien he
-TG07|Julian Schrittwieser|Google DeepMind|julians@google.com|TS|Dong tac gia
-TG06|Demis Hassabis|Google DeepMind|demis@google.com|GS.TS|Dong tac gia
-----------------------------------------------------------------------
-BB030|Reducing the Dimensionality of Data with Neural Networks|TC10|Science|ISI-Q1|AAAS|5786|313|2006
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia chinh
-TG67|Ruslan Salakhutdinov|University of Toronto|rsalakhu@cs.toronto.edu|TS|Tac gia lien he
-----------------------------------------------------------------------
-BB031|A Fast Learning Algorithm for Deep Belief Nets|TC05|Neural Computation|ISI-Q1|MIT Press|7|18|2006
-TG03|Geoffrey Hinton|University of Toronto|geoffrey.hinton@utoronto.ca|GS.TS|Tac gia chinh
-TG68|Simon Osindero|University of Toronto|osindero@cs.toronto.edu|TS|Tac gia lien he
-TG69|Yee-Whye Teh|National University of Singapore|tehyw@comp.nus.edu.sg|TS|Dong tac gia
-----------------------------------------------------------------------
+#TACGIA
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG04
+Ho ten: David Silver
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: davidsilver@google.com
+SDT: 0911223304
+---
+Ma tac gia: TG06
+Ho ten: Demis Hassabis
+Hoc vi: GS.TS
+Linh vuc: Artificial Intelligence
+Don vi: Google DeepMind
+Email: demis@google.com
+Dia chi: London, UK
+---
+Ma tac gia: TG07
+Ho ten: Julian Schrittwieser
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: julians@google.com
+---
+Ma tac gia: TG11
+Ho ten: Kaiming He
+Hoc vi: TS
+Linh vuc: Deep Computer Vision
+Don vi: Facebook AI Research
+Email: kaiminghe@fb.com
+SDT: 0911223311
+---
+Ma tac gia: TG12
+Ho ten: Ross Girshick
+Hoc vi: TS
+Linh vuc: Object Detection
+Don vi: Facebook AI Research
+Email: rbg@fb.com
+---
+Ma tac gia: TG50
+Ho ten: David G. Lowe
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of British Columbia
+Email: lowe@cs.ubc.ca
+---
+Ma tac gia: TG51
+Ho ten: Zhou Wang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: New York University
+Email: zhouwang@ieee.org
+---
+Ma tac gia: TG52
+Ho ten: Alan C. Bovik
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Texas at Austin
+Email: bovik@ece.utexas.edu
+---
+Ma tac gia: TG53
+Ho ten: Eero P. Simoncelli
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: New York University
+Email: eero.simoncelli@nyu.edu
+---
+Ma tac gia: TG54
+Ho ten: Kai Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Harbin Institute of Technology
+Email: cskaizhang@gmail.com
+---
+Ma tac gia: TG55
+Ho ten: Wangmeng Zuo
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Harbin Institute of Technology
+Email: wmzuo@hit.edu.cn
+---
+Ma tac gia: TG56
+Ho ten: Lei Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong Polytechnic University
+Email: cslzhang@comp.polyu.edu.hk
+---
+Ma tac gia: TG57
+Ho ten: Chao Dong
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Chinese University of Hong Kong
+Email: dongchao@sensetime.com
+---
+Ma tac gia: TG58
+Ho ten: Chen Change Loy
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Chinese University of Hong Kong
+Email: ccloy@ie.cuhk.edu.hk
+---
+Ma tac gia: TG59
+Ho ten: Xiaoou Tang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Chinese University of Hong Kong
+Email: xtang@ie.cuhk.edu.hk
+---
+Ma tac gia: TG60
+Ho ten: Tsung-Yi Lin
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+Email: tsungyi@fb.com
+---
+Ma tac gia: TG61
+Ho ten: Priya Goyal
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+Email: priyagoyal@fb.com
+---
+Ma tac gia: TG62
+Ho ten: Volodymyr Mnih
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: vmnih@google.com
+---
+Ma tac gia: TG63
+Ho ten: Koray Kavukcuoglu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: korayk@google.com
+---
+Ma tac gia: TG64
+Ho ten: Oriol Vinyals
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: vinyals@google.com
+---
+Ma tac gia: TG65
+Ho ten: Igor Babuschkin
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: ibab@google.com
+---
+Ma tac gia: TG66
+Ho ten: Thomas Hubert
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google DeepMind
+Email: thubert@google.com
+---
+Ma tac gia: TG67
+Ho ten: Ruslan Salakhutdinov
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: rsalakhu@cs.toronto.edu
+---
+Ma tac gia: TG68
+Ho ten: Simon Osindero
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: osindero@cs.toronto.edu
+---
+Ma tac gia: TG69
+Ho ten: Yee-Whye Teh
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: National University of Singapore
+Email: tehyw@comp.nus.edu.sg
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC02
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Pattern Analysis and Machine Intelligence
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 20.8
+---
+Ma tap chi: TC05
+Phan loai: QUOCTE
+Ten tap chi: Neural Computation
+Nha xuat ban: MIT Press
+Chi muc: ISI
+Quartile: Q2
+Impact Factor: 2.7
+---
+Ma tap chi: TC08
+Phan loai: QUOCTE
+Ten tap chi: International Journal of Computer Vision
+Nha xuat ban: Springer
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC09
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Image Processing
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC10
+Phan loai: QUOCTE
+Ten tap chi: Science
+Nha xuat ban: AAAS
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB022
+Ten bai bao: Distinctive Image Features from Scale-Invariant Keypoints
+Ma tap chi: TC08
+So xuat ban: 2
+Tap xuat ban: 60
+Nam xuat ban: 2004
+Tac gia: TG50 (Tac gia chinh)
+---
+Ma bai bao: BB023
+Ten bai bao: Image Quality Assessment: From Error Visibility to Structural Similarity
+Ma tap chi: TC09
+So xuat ban: 4
+Tap xuat ban: 13
+Nam xuat ban: 2004
+Tac gia: TG51 (Tac gia chinh), TG52 (Tac gia lien he), TG53 (Dong tac gia)
+---
+Ma bai bao: BB024
+Ten bai bao: Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising
+Ma tap chi: TC09
+So xuat ban: 7
+Tap xuat ban: 26
+Nam xuat ban: 2017
+Tac gia: TG54 (Tac gia chinh), TG55 (Tac gia lien he), TG56 (Dong tac gia)
+---
+Ma bai bao: BB025
+Ten bai bao: Image Super-Resolution Using Deep Convolutional Networks
+Ma tap chi: TC02
+So xuat ban: 2
+Tap xuat ban: 38
+Nam xuat ban: 2016
+Tac gia: TG57 (Tac gia chinh), TG58 (Tac gia lien he), TG11 (Dong tac gia), TG59 (Dong tac gia)
+---
+Ma bai bao: BB026
+Ten bai bao: Focal Loss for Dense Object Detection
+Ma tap chi: TC02
+So xuat ban: 2
+Tap xuat ban: 42
+Nam xuat ban: 2020
+Tac gia: TG60 (Tac gia chinh), TG61 (Tac gia lien he), TG12 (Dong tac gia), TG11 (Dong tac gia)
+---
+Ma bai bao: BB027
+Ten bai bao: Human-level control through deep reinforcement learning
+Ma tap chi: TC01
+So xuat ban: 7540
+Tap xuat ban: 518
+Nam xuat ban: 2015
+Tac gia: TG62 (Tac gia chinh), TG63 (Tac gia lien he), TG04 (Dong tac gia), TG06 (Dong tac gia)
+---
+Ma bai bao: BB028
+Ten bai bao: Grandmaster level in StarCraft II using multi-agent reinforcement learning
+Ma tap chi: TC01
+So xuat ban: 7782
+Tap xuat ban: 575
+Nam xuat ban: 2019
+Tac gia: TG64 (Tac gia chinh), TG65 (Tac gia lien he), TG04 (Dong tac gia)
+---
+Ma bai bao: BB029
+Ten bai bao: A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play
+Ma tap chi: TC10
+So xuat ban: 6419
+Tap xuat ban: 362
+Nam xuat ban: 2018
+Tac gia: TG04 (Tac gia chinh), TG66 (Tac gia lien he), TG07 (Dong tac gia), TG06 (Dong tac gia)
+---
+Ma bai bao: BB030
+Ten bai bao: Reducing the Dimensionality of Data with Neural Networks
+Ma tap chi: TC10
+So xuat ban: 5786
+Tap xuat ban: 313
+Nam xuat ban: 2006
+Tac gia: TG03 (Tac gia chinh), TG67 (Tac gia lien he)
+---
+Ma bai bao: BB031
+Ten bai bao: A Fast Learning Algorithm for Deep Belief Nets
+Ma tap chi: TC05
+So xuat ban: 7
+Tap xuat ban: 18
+Nam xuat ban: 2006
+Tac gia: TG03 (Tac gia chinh), TG68 (Tac gia lien he), TG69 (Dong tac gia)
+---
+====

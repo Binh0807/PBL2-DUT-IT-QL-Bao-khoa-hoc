@@ -1,0 +1,99 @@
+@startuml
+title So do Quan he Thuc the (Entity-Relationship Diagram - PBL2)
+skinparam linetype ortho
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam handwritten false
+
+skinparam entity {
+    BackgroundColor white
+    BorderColor #2C3E50
+    ArrowColor #2C3E50
+}
+
+entity "TACGIA" as TACGIA {
+  * MaDinhDanh : string <<PK>>
+  --
+  * HoTen : string
+  HocVi : string
+  LinhVuc : string
+  DonVi : string
+  Email : string
+  SoDienThoai : string
+  DiaChi : string
+  .. Quy tac lien he ..
+  It nhat 1 kenh (Email / SDT / DiaChi)
+}
+
+entity "TAPCHI" as TAPCHI {
+  * MaDinhDanh : string <<PK>>
+  --
+  * PhanLoai : string  {QUOCTE | TRONGNUOC}
+  * TenTapChi : string
+  * NXB : string
+  -- Nhanh TapChiQuocTe --
+  ChiMuc : string       {ISI | Scopus}
+  Quartile : string     {Q1 | Q2 | Q3 | Q4}
+  ImpactFactor : string {IF}
+  -- Nhanh TapChiTrongNuoc --
+  Nganh : string        {Xet duyet GS/PGS}
+}
+
+entity "BAIBAOKH" as BAIBAOKH {
+  * MaDinhDanh : string <<PK>>
+  --
+  * LoaiBaiBao : string {TAPCHI | HOINGHI}
+  * TenBaiBao : string
+  * NamXuatBan : int
+  -- Nhanh BaiBaoTapChi --
+  maTapChi : string     <<FK>>
+  soxuatban : int
+  tapxuatban : int
+  -- Nhanh BaiBaoHoiNghi --
+  TenHoiNghi : string
+  DiaDiem : string
+  HangCore : string    {CORE A* | CORE A | ...}
+}
+
+entity "THAM_GIA_BAIBAO" as THAM_GIA {
+  * MaBaiBao : string <<FK, PK>>
+  * MaTacGia : string <<FK, PK>>
+  * ThuTu : int       <<PK>>
+  --
+  * VaiTro : string
+  .. Vai tro quy dinh ..
+  - Tac gia chinh (First Author)
+  - Tac gia lien he (Corresponding)
+  - Dong tac gia (Co-author)
+}
+
+' Moi quan he giua cac thuc the
+TAPCHI ||--o{ BAIBAOKH : "dang tai (maTapChi)\n[0..N]"
+BAIBAOKH ||--|{ THAM_GIA : "duoc viet boi\n[1..N]"
+TACGIA ||--o{ THAM_GIA : "dong gop\n[0..N]"
+
+note bottom of BAIBAOKH
+  <b>Rang buoc toan ven tham chieu:</b>
+  * <b>BaiBaoTapChi:</b> bat buoc maTapChi ton tai trong TAPCHI.
+  * <b>BaiBaoHoiNghi:</b> khong dung maTapChi.
+  * <b>soTacGia >= 1:</b> 1 bai bao bat buoc co it nhat 1 tac gia.
+end note
+
+note bottom of THAM_GIA
+  <b>Cai dat thuc te trong C++:</b>
+  * Thuc the THAM_GIA_BAIBAO duoc to chuc ben trong BaiBaoKH
+    qua 2 mang dong song song khong so huu con tro:
+    - <b>String* dsMaTacGia</b> (mang ma tac gia FK)
+    - <b>String* dsVaiTro</b> (mang chuoi vai tro tuong ung)
+end note
+
+note right of TACGIA
+  <b>Rang buoc xoa (Defense in Depth):</b>
+  * <b>TacGia::goBo():</b> Chan xoa neu con
+    bai bao tham chieu hoac la tac gia
+    duy nhat cua 1 bai bao.
+  * <b>TapChi::goBo():</b> Chan xoa neu
+    con bai bao tham chieu maTapChi.
+end note
+
+@enduml

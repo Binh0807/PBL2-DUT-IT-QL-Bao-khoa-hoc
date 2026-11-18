@@ -1,0 +1,195 @@
+#TACGIA
+Ma tac gia: TG125
+Ho ten: Ronald L. Rivest
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: MIT
+Email: rivest@lcs.mit.edu
+---
+Ma tac gia: TG126
+Ho ten: Adi Shamir
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: MIT
+Email: shamir@wisdom.weizmann.ac.il
+---
+Ma tac gia: TG127
+Ho ten: Leonard Adleman
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: MIT
+Email: adleman@usc.edu
+---
+Ma tac gia: TG128
+Ho ten: Whitfield Diffie
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: diffie@stanford.edu
+---
+Ma tac gia: TG129
+Ho ten: Martin E. Hellman
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: hellman@ee.stanford.edu
+---
+Ma tac gia: TG130
+Ho ten: Edgar F. Codd
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: IBM Research Laboratory
+Email: efcodd@us.ibm.com
+---
+Ma tac gia: TG131
+Ho ten: Leslie Lamport
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Massachusetts Computer Associates
+Email: lamport@microsoft.com
+---
+Ma tac gia: TG132
+Ho ten: Jeffrey Dean
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: jeff@google.com
+---
+Ma tac gia: TG133
+Ho ten: Sanjay Ghemawat
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: sanjay@google.com
+---
+Ma tac gia: TG134
+Ho ten: Fay Chang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: fay@google.com
+---
+Ma tac gia: TG135
+Ho ten: Jeffrey G. Andrews
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Texas at Austin
+Email: jandrews@ece.utexas.edu
+---
+Ma tac gia: TG136
+Ho ten: Stefano Buzzi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cassino
+Email: buzzi@unicas.it
+---
+Ma tac gia: TG137
+Ho ten: Vincent Lau
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: eeknlau@ust.hk
+---
+====
+
+#TAPCHI
+Ma tap chi: TC03
+Phan loai: QUOCTE
+Ten tap chi: Communications of the ACM
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 11.1
+---
+Ma tap chi: TC21
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Information Theory
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC22
+Phan loai: QUOCTE
+Ten tap chi: ACM Transactions on Computer Systems
+Nha xuat ban: ACM
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC23
+Phan loai: QUOCTE
+Ten tap chi: IEEE Journal on Selected Areas in Communications
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB052
+Ten bai bao: A Method for Obtaining Digital Signatures and Public-Key Cryptosystems
+Ma tap chi: TC03
+So xuat ban: 2
+Tap xuat ban: 21
+Nam xuat ban: 1978
+Tac gia: TG125 (Tac gia chinh), TG126 (Tac gia lien he), TG127 (Dong tac gia)
+---
+Ma bai bao: BB053
+Ten bai bao: New Directions in Cryptography
+Ma tap chi: TC21
+So xuat ban: 6
+Tap xuat ban: 22
+Nam xuat ban: 1976
+Tac gia: TG128 (Tac gia chinh), TG129 (Tac gia lien he)
+---
+Ma bai bao: BB054
+Ten bai bao: A Relational Model of Data for Large Shared Data Banks
+Ma tap chi: TC03
+So xuat ban: 6
+Tap xuat ban: 13
+Nam xuat ban: 1970
+Tac gia: TG130 (Tac gia chinh)
+---
+Ma bai bao: BB055
+Ten bai bao: Time, Clocks, and the Ordering of Events in a Distributed System
+Ma tap chi: TC03
+So xuat ban: 7
+Tap xuat ban: 21
+Nam xuat ban: 1978
+Tac gia: TG131 (Tac gia chinh)
+---
+Ma bai bao: BB056
+Ten bai bao: The Part-Time Parliament
+Ma tap chi: TC22
+So xuat ban: 2
+Tap xuat ban: 16
+Nam xuat ban: 1998
+Tac gia: TG131 (Tac gia chinh)
+---
+Ma bai bao: BB057
+Ten bai bao: MapReduce: Simplified Data Processing on Large Clusters
+Ma tap chi: TC03
+So xuat ban: 1
+Tap xuat ban: 51
+Nam xuat ban: 2008
+Tac gia: TG132 (Tac gia chinh), TG133 (Tac gia lien he)
+---
+Ma bai bao: BB058
+Ten bai bao: Bigtable: A Distributed Storage System for Structured Data
+Ma tap chi: TC22
+So xuat ban: 2
+Tap xuat ban: 26
+Nam xuat ban: 2008
+Tac gia: TG134 (Tac gia chinh), TG132 (Tac gia lien he), TG133 (Dong tac gia)
+---
+Ma bai bao: BB059
+Ten bai bao: What Will 5G Be?
+Ma tap chi: TC23
+So xuat ban: 6
+Tap xuat ban: 32
+Nam xuat ban: 2014
+Tac gia: TG135 (Tac gia chinh), TG136 (Tac gia lien he), TG137 (Dong tac gia)
+---
+====

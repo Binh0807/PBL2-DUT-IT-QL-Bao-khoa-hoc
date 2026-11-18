@@ -1,0 +1,294 @@
+#TACGIA
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG97
+Ho ten: Andre Esteva
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: esteva@cs.stanford.edu
+---
+Ma tac gia: TG98
+Ho ten: Brett Kuprel
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: kuprel@cs.stanford.edu
+---
+Ma tac gia: TG99
+Ho ten: Sebastian Thrun
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: thrun@stanford.edu
+---
+Ma tac gia: TG100
+Ho ten: Jayavardhana Gubbi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Melbourne
+Email: jgubbi@unimelb.edu.au
+---
+Ma tac gia: TG101
+Ho ten: Rajkumar Buyya
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Melbourne
+Email: rbuyya@unimelb.edu.au
+---
+Ma tac gia: TG102
+Ho ten: Marimuthu Palaniswami
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Melbourne
+Email: palani@unimelb.edu.au
+---
+Ma tac gia: TG103
+Ho ten: Andrea Zanella
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: zanella@dei.unipd.it
+---
+Ma tac gia: TG104
+Ho ten: Nicola Bui
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: bui@dei.unipd.it
+---
+Ma tac gia: TG105
+Ho ten: Lorenzo Vangelista
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: lorenzo.vangelista@unipd.it
+---
+Ma tac gia: TG106
+Ho ten: Michele Zorzi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: zorzi@dei.unipd.it
+---
+Ma tac gia: TG107
+Ho ten: Weisong Shi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Wayne State University
+Email: weisong@wayne.edu
+---
+Ma tac gia: TG108
+Ho ten: Jie Cao
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Wayne State University
+Email: jiecao@wayne.edu
+---
+Ma tac gia: TG109
+Ho ten: Quan Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Wayne State University
+Email: quanzhang@wayne.edu
+---
+Ma tac gia: TG110
+Ho ten: Jie Lin
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Xi'an Jiaotong University
+Email: jielin@mail.xjtu.edu.cn
+---
+Ma tac gia: TG111
+Ho ten: Wei Yu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Towson University
+Email: wyu@towson.edu
+---
+Ma tac gia: TG112
+Ho ten: Nan Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: George Washington University
+Email: nzhang10@gwu.edu
+---
+Ma tac gia: TG113
+Ho ten: Xinwen Fu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Central Florida
+Email: xinwenfu@ucf.edu
+---
+Ma tac gia: TG114
+Ho ten: Tian Li
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Carnegie Mellon University
+Email: tianli@cmu.edu
+---
+Ma tac gia: TG115
+Ho ten: Anit Kumar Sahu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Carnegie Mellon University
+Email: anitsahu@cmu.edu
+---
+Ma tac gia: TG116
+Ho ten: Ameet Talwalkar
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Carnegie Mellon University
+Email: talwalkar@cmu.edu
+---
+Ma tac gia: TG117
+Ho ten: Virginia Smith
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Carnegie Mellon University
+Email: smithv@cmu.edu
+---
+Ma tac gia: TG118
+Ho ten: Li Deng
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Microsoft Research
+Email: deng@microsoft.com
+---
+Ma tac gia: TG119
+Ho ten: Dong Yu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Microsoft Research
+Email: dongyu@microsoft.com
+---
+Ma tac gia: TG120
+Ho ten: Abdel-rahman Mohamed
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: asamir@cs.toronto.edu
+---
+Ma tac gia: TG121
+Ho ten: David L. Donoho
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: donoho@stanford.edu
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC18
+Phan loai: QUOCTE
+Ten tap chi: Future Generation Computer Systems
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC19
+Phan loai: QUOCTE
+Ten tap chi: IEEE Internet of Things Journal
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC20
+Phan loai: QUOCTE
+Ten tap chi: IEEE Signal Processing Magazine
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC21
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Information Theory
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB043
+Ten bai bao: Dermatologist-level classification of skin cancer with deep neural networks
+Ma tap chi: TC01
+So xuat ban: 7639
+Tap xuat ban: 542
+Nam xuat ban: 2017
+Tac gia: TG97 (Tac gia chinh), TG98 (Tac gia lien he), TG99 (Dong tac gia)
+---
+Ma bai bao: BB044
+Ten bai bao: Internet of Things (IoT): A vision, architectural elements, and future directions
+Ma tap chi: TC18
+So xuat ban: 7
+Tap xuat ban: 29
+Nam xuat ban: 2013
+Tac gia: TG100 (Tac gia chinh), TG101 (Tac gia lien he), TG102 (Dong tac gia)
+---
+Ma bai bao: BB045
+Ten bai bao: Internet of Things for Smart Cities
+Ma tap chi: TC19
+So xuat ban: 1
+Tap xuat ban: 1
+Nam xuat ban: 2014
+Tac gia: TG103 (Tac gia chinh), TG104 (Tac gia lien he), TG105 (Dong tac gia), TG106 (Dong tac gia)
+---
+Ma bai bao: BB046
+Ten bai bao: Edge Computing: Vision and Challenges
+Ma tap chi: TC19
+So xuat ban: 5
+Tap xuat ban: 3
+Nam xuat ban: 2016
+Tac gia: TG107 (Tac gia chinh), TG108 (Tac gia lien he), TG109 (Dong tac gia)
+---
+Ma bai bao: BB047
+Ten bai bao: A Survey on Internet of Things: Architecture, Enabling Technologies, Security and Privacy, and Applications
+Ma tap chi: TC19
+So xuat ban: 5
+Tap xuat ban: 4
+Nam xuat ban: 2017
+Tac gia: TG110 (Tac gia chinh), TG111 (Tac gia lien he), TG112 (Dong tac gia), TG113 (Dong tac gia)
+---
+Ma bai bao: BB048
+Ten bai bao: Federated Learning: Challenges, Methods, and Future Directions
+Ma tap chi: TC20
+So xuat ban: 3
+Tap xuat ban: 37
+Nam xuat ban: 2020
+Tac gia: TG114 (Tac gia chinh), TG115 (Tac gia lien he), TG116 (Dong tac gia), TG117 (Dong tac gia)
+---
+Ma bai bao: BB049
+Ten bai bao: Deep Neural Networks for Acoustic Modeling in Speech Recognition
+Ma tap chi: TC20
+So xuat ban: 6
+Tap xuat ban: 29
+Nam xuat ban: 2012
+Tac gia: TG03 (Tac gia chinh), TG118 (Tac gia lien he), TG119 (Dong tac gia), TG120 (Dong tac gia)
+---
+Ma bai bao: BB050
+Ten bai bao: Compressed Sensing
+Ma tap chi: TC21
+So xuat ban: 4
+Tap xuat ban: 52
+Nam xuat ban: 2006
+Tac gia: TG121 (Tac gia chinh)
+---
+====

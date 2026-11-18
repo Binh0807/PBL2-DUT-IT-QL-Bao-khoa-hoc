@@ -1,0 +1,360 @@
+#TACGIA
+Ma tac gia: TG01
+Ho ten: Yann LeCun
+Hoc vi: GS.TS
+Linh vuc: Deep Learning
+Don vi: New York University
+Email: yann@cs.nyu.edu
+SDT: 0912345601
+Dia chi: New York, USA
+---
+Ma tac gia: TG02
+Ho ten: Yoshua Bengio
+Hoc vi: GS.TS
+Linh vuc: Machine Learning
+Don vi: Universite de Montreal
+SDT: 0987654321
+Dia chi: Montreal, Canada
+---
+Ma tac gia: TG03
+Ho ten: Geoffrey Hinton
+Hoc vi: GS.TS
+Linh vuc: Neural Networks
+Don vi: University of Toronto
+Email: geoffrey.hinton@utoronto.ca
+---
+Ma tac gia: TG04
+Ho ten: David Silver
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: davidsilver@google.com
+SDT: 0911223304
+---
+Ma tac gia: TG05
+Ho ten: Aja Huang
+Hoc vi: TS
+Linh vuc: Search & Games
+Don vi: Google DeepMind
+SDT: 0911223305
+---
+Ma tac gia: TG06
+Ho ten: Demis Hassabis
+Hoc vi: GS.TS
+Linh vuc: Artificial Intelligence
+Don vi: Google DeepMind
+Email: demis@google.com
+Dia chi: London, UK
+---
+Ma tac gia: TG07
+Ho ten: Julian Schrittwieser
+Hoc vi: TS
+Linh vuc: Reinforcement Learning
+Don vi: Google DeepMind
+Email: julians@google.com
+---
+Ma tac gia: TG08
+Ho ten: John Jumper
+Hoc vi: TS
+Linh vuc: Computational Biology
+Don vi: Google DeepMind
+Email: jumper@google.com
+---
+Ma tac gia: TG09
+Ho ten: Richard Evans
+Hoc vi: ThS
+Linh vuc: Bioinformatics
+Don vi: Google DeepMind
+Dia chi: King's Cross, London, UK
+---
+Ma tac gia: TG10
+Ho ten: Shaoqing Ren
+Hoc vi: TS
+Linh vuc: Computer Vision
+Don vi: University of Science and Technology of China
+Email: sqren@ustc.edu.cn
+---
+Ma tac gia: TG11
+Ho ten: Kaiming He
+Hoc vi: TS
+Linh vuc: Deep Computer Vision
+Don vi: Facebook AI Research
+Email: kaiminghe@fb.com
+SDT: 0911223311
+---
+Ma tac gia: TG12
+Ho ten: Ross Girshick
+Hoc vi: TS
+Linh vuc: Object Detection
+Don vi: Facebook AI Research
+Email: rbg@fb.com
+---
+Ma tac gia: TG13
+Ho ten: Jian Sun
+Hoc vi: TS
+Linh vuc: Visual Recognition
+Don vi: Megvii Research
+Email: sunjian@megvii.com
+---
+Ma tac gia: TG14
+Ho ten: Xiangyu Zhang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Xi'an Jiaotong University
+Email: xyzhang@xjtu.edu.cn
+---
+Ma tac gia: TG15
+Ho ten: Georgia Gkioxari
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+SDT: 0911223315
+---
+Ma tac gia: TG16
+Ho ten: Piotr Dollar
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Facebook AI Research
+Email: pdollar@fb.com
+---
+Ma tac gia: TG17
+Ho ten: Jonathan Long
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: jonlong@cs.berkeley.edu
+---
+Ma tac gia: TG18
+Ho ten: Evan Shelhamer
+Hoc vi: ThS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: shelhamer@cs.berkeley.edu
+---
+Ma tac gia: TG19
+Ho ten: Trevor Darrell
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: trevor@eecs.berkeley.edu
+---
+Ma tac gia: TG20
+Ho ten: Liang-Chieh Chen
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UCLA
+Email: lcchen@cs.ucla.edu
+---
+Ma tac gia: TG21
+Ho ten: George Papandreou
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Google Inc
+Email: gpapan@google.com
+---
+Ma tac gia: TG22
+Ho ten: Iasonas Kokkinos
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University College London
+Email: i.kokkinos@ucl.ac.uk
+---
+Ma tac gia: TG23
+Ho ten: Alan L. Yuille
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Johns Hopkins University
+Email: ayuille1@jhu.edu
+---
+Ma tac gia: TG24
+Ho ten: Vijay Badrinarayanan
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cambridge
+Email: vb292@cam.ac.uk
+---
+Ma tac gia: TG25
+Ho ten: Alex Kendall
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cambridge
+Email: agk34@cam.ac.uk
+---
+Ma tac gia: TG26
+Ho ten: Roberto Cipolla
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Cambridge
+Email: rc10001@cam.ac.uk
+---
+Ma tac gia: TG27
+Ho ten: Alex Krizhevsky
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: kriz@cs.utoronto.ca
+---
+Ma tac gia: TG28
+Ho ten: Ilya Sutskever
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: ilya@cs.utoronto.ca
+---
+Ma tac gia: TG29
+Ho ten: Ian Goodfellow
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: goodfeli@iro.umontreal.ca
+---
+Ma tac gia: TG30
+Ho ten: Jean Pouget-Abadie
+Hoc vi: ThS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Email: pougetab@iro.umontreal.ca
+---
+Ma tac gia: TG31
+Ho ten: Mehdi Mirza
+Hoc vi: ThS
+Linh vuc: Khoa hoc may tinh
+Don vi: Universite de Montreal
+Dia chi: Montreal, QC, Canada
+---
+Ma tac gia: TG32
+Ho ten: Nitish Srivastava
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Toronto
+Email: nitish@cs.toronto.edu
+---
+Ma tac gia: TG33
+Ho ten: David M. Blei
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: blei@cs.berkeley.edu
+---
+Ma tac gia: TG34
+Ho ten: Andrew Y. Ng
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: ang@cs.stanford.edu
+---
+Ma tac gia: TG35
+Ho ten: Michael I. Jordan
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: jordan@cs.berkeley.edu
+---
+Ma tac gia: TG36
+Ho ten: Laurens van der Maaten
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Tilburg University
+Email: lvdmaaten@gmail.com
+---
+Ma tac gia: TG37
+Ho ten: Fabian Pedregosa
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: INRIA Saclay
+Email: fabian.pedregosa@inria.fr
+---
+Ma tac gia: TG38
+Ho ten: Gael Varoquaux
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: INRIA Saclay
+Email: gael.varoquaux@inria.fr
+---
+Ma tac gia: TG39
+Ho ten: Alexandre Gramfort
+Hoc vi: PGS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: INRIA Saclay
+Email: alexandre.gramfort@inria.fr
+---
+Ma tac gia: TG40
+Ho ten: Sepp Hochreiter
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: TU Munich
+Email: hochreit@informatik.tu-muenchen.de
+---
+Ma tac gia: TG41
+Ho ten: Jurgen Schmidhuber
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: IDSIA
+Email: juergen@idsia.ch
+---
+Ma tac gia: TG42
+Ho ten: Corinna Cortes
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Bell Laboratories
+Email: corinna@research.att.com
+---
+Ma tac gia: TG43
+Ho ten: Vladimir Vapnik
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Bell Laboratories
+Email: vlad@research.att.com
+---
+Ma tac gia: TG44
+Ho ten: Leo Breiman
+Hoc vi: GS.TS
+Linh vuc: Khoa hoc may tinh
+Don vi: UC Berkeley
+Email: breiman@stat.berkeley.edu
+---
+Ma tac gia: TG45
+Ho ten: Leon Bottou
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Labs Research
+Email: leonb@research.att.com
+---
+Ma tac gia: TG46
+Ho ten: Patrick Haffner
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: AT&T Labs Research
+Email: haffner@research.att.com
+---
+Ma tac gia: TG139
+Ho ten: Nguyen Van An
+Hoc vi: PGS.TS
+Linh vuc: Tri tue nhan tao
+Don vi: DH Bach Khoa Da Nang
+Email: nvan@dut.udn.vn
+SDT: 0905123456
+Dia chi: 54 Nguyen Luong Bang, Da Nang
+---
+Ma tac gia: TG140
+Ho ten: Tran Thi Binh
+Hoc vi: TS
+Linh vuc: Xu ly ngon ngu tu nhien
+Don vi: DH Cong nghe - DHQG HN
+SDT: 0912987654
+---
+Ma tac gia: TG141
+Ho ten: Le Hoang Cuong
+Hoc vi: ThS
+Linh vuc: Thi giac may tinh
+Don vi: Vien CNTT - VAST
+Email: lhcuong@ioit.ac.vn
+---
+Ma tac gia: TG142
+Ho ten: Pham Minh Duc
+Hoc vi: TS
+Linh vuc: He thong nhung & IoT
+Don vi: DH Bach Khoa TP.HCM
+Dia chi: Hai Chau, Da Nang
+---
+====

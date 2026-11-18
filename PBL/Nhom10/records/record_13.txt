@@ -1,0 +1,333 @@
+#TACGIA
+Ma tac gia: TG80
+Ho ten: Sinno Jialin Pan
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: sinnopan@ust.hk
+---
+Ma tac gia: TG81
+Ho ten: Qiang Yang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Hong Kong University of Science and Technology
+Email: qyang@cse.ust.hk
+---
+Ma tac gia: TG82
+Ho ten: Zonghan Wu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Technology Sydney
+Email: zonghan.wu@student.uts.edu.au
+---
+Ma tac gia: TG83
+Ho ten: Shirui Pan
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Monash University
+Email: shirui.pan@monash.edu
+---
+Ma tac gia: TG84
+Ho ten: Philip S. Yu
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Illinois at Chicago
+Email: psyu@uic.edu
+---
+Ma tac gia: TG85
+Ho ten: Franco Scarselli
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Siena
+Email: franco@dii.unisi.it
+---
+Ma tac gia: TG86
+Ho ten: Marco Gori
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Siena
+Email: marco@dii.unisi.it
+---
+Ma tac gia: TG87
+Ho ten: Ah Chung Tsoi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Monash University
+Email: ahchung.tsoi@monash.edu
+---
+Ma tac gia: TG88
+Ho ten: Geert Litjens
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Radboud University Medical Center
+Email: geert.litjens@radboudumc.nl
+---
+Ma tac gia: TG89
+Ho ten: Thijs Kooi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Radboud University Medical Center
+Email: thijs.kooi@radboudumc.nl
+---
+Ma tac gia: TG90
+Ho ten: Bram van Ginneken
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Radboud University Medical Center
+Email: bram.vanginneken@radboudumc.nl
+---
+Ma tac gia: TG91
+Ho ten: Zongwei Zhou
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Arizona State University
+Email: zongweiz@asu.edu
+---
+Ma tac gia: TG92
+Ho ten: Md Mahfuzur Rahman Siddiquee
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Arizona State University
+Email: msiddiq3@asu.edu
+---
+Ma tac gia: TG93
+Ho ten: Jianming Liang
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Arizona State University
+Email: jianming.liang@asu.edu
+---
+Ma tac gia: TG94
+Ho ten: Fabian Isensee
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: German Cancer Research Center
+Email: f.isensee@dkfz.de
+---
+Ma tac gia: TG95
+Ho ten: Paul F. Jaeger
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: German Cancer Research Center
+Email: p.jaeger@dkfz.de
+---
+Ma tac gia: TG96
+Ho ten: Klaus H. Maier-Hein
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: German Cancer Research Center
+Email: k.maier-hein@dkfz.de
+---
+Ma tac gia: TG97
+Ho ten: Andre Esteva
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: esteva@cs.stanford.edu
+---
+Ma tac gia: TG98
+Ho ten: Brett Kuprel
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: kuprel@cs.stanford.edu
+---
+Ma tac gia: TG99
+Ho ten: Sebastian Thrun
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: Stanford University
+Email: thrun@stanford.edu
+---
+Ma tac gia: TG100
+Ho ten: Jayavardhana Gubbi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Melbourne
+Email: jgubbi@unimelb.edu.au
+---
+Ma tac gia: TG101
+Ho ten: Rajkumar Buyya
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Melbourne
+Email: rbuyya@unimelb.edu.au
+---
+Ma tac gia: TG102
+Ho ten: Marimuthu Palaniswami
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Melbourne
+Email: palani@unimelb.edu.au
+---
+Ma tac gia: TG103
+Ho ten: Andrea Zanella
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: zanella@dei.unipd.it
+---
+Ma tac gia: TG104
+Ho ten: Nicola Bui
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: bui@dei.unipd.it
+---
+Ma tac gia: TG105
+Ho ten: Lorenzo Vangelista
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: lorenzo.vangelista@unipd.it
+---
+Ma tac gia: TG106
+Ho ten: Michele Zorzi
+Hoc vi: TS
+Linh vuc: Khoa hoc may tinh
+Don vi: University of Padova
+Email: zorzi@dei.unipd.it
+---
+====
+
+#TAPCHI
+Ma tap chi: TC01
+Phan loai: QUOCTE
+Ten tap chi: Nature
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 64.8
+---
+Ma tap chi: TC13
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Knowledge and Data Engineering
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC14
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Neural Networks and Learning Systems
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC15
+Phan loai: QUOCTE
+Ten tap chi: Medical Image Analysis
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC16
+Phan loai: QUOCTE
+Ten tap chi: IEEE Transactions on Medical Imaging
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC17
+Phan loai: QUOCTE
+Ten tap chi: Nature Methods
+Nha xuat ban: Nature Portfolio
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC18
+Phan loai: QUOCTE
+Ten tap chi: Future Generation Computer Systems
+Nha xuat ban: Elsevier
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+Ma tap chi: TC19
+Phan loai: QUOCTE
+Ten tap chi: IEEE Internet of Things Journal
+Nha xuat ban: IEEE
+Chi muc: ISI
+Quartile: Q1
+Impact Factor: 5.0
+---
+====
+
+#BAIBAO
+Ma bai bao: BB037
+Ten bai bao: A Survey on Transfer Learning
+Ma tap chi: TC13
+So xuat ban: 10
+Tap xuat ban: 22
+Nam xuat ban: 2010
+Tac gia: TG80 (Tac gia chinh), TG81 (Tac gia lien he)
+---
+Ma bai bao: BB038
+Ten bai bao: A Comprehensive Survey on Graph Neural Networks
+Ma tap chi: TC14
+So xuat ban: 1
+Tap xuat ban: 32
+Nam xuat ban: 2021
+Tac gia: TG82 (Tac gia chinh), TG83 (Tac gia lien he), TG84 (Dong tac gia)
+---
+Ma bai bao: BB039
+Ten bai bao: The Graph Neural Network Model
+Ma tap chi: TC14
+So xuat ban: 1
+Tap xuat ban: 20
+Nam xuat ban: 2009
+Tac gia: TG85 (Tac gia chinh), TG86 (Tac gia lien he), TG87 (Dong tac gia)
+---
+Ma bai bao: BB040
+Ten bai bao: A Survey on Deep Learning in Medical Image Analysis
+Ma tap chi: TC15
+So xuat ban: 1
+Tap xuat ban: 42
+Nam xuat ban: 2017
+Tac gia: TG88 (Tac gia chinh), TG89 (Tac gia lien he), TG90 (Dong tac gia)
+---
+Ma bai bao: BB041
+Ten bai bao: UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation
+Ma tap chi: TC16
+So xuat ban: 6
+Tap xuat ban: 39
+Nam xuat ban: 2020
+Tac gia: TG91 (Tac gia chinh), TG92 (Tac gia lien he), TG93 (Dong tac gia)
+---
+Ma bai bao: BB042
+Ten bai bao: nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation
+Ma tap chi: TC17
+So xuat ban: 2
+Tap xuat ban: 18
+Nam xuat ban: 2021
+Tac gia: TG94 (Tac gia chinh), TG95 (Tac gia lien he), TG96 (Dong tac gia)
+---
+Ma bai bao: BB043
+Ten bai bao: Dermatologist-level classification of skin cancer with deep neural networks
+Ma tap chi: TC01
+So xuat ban: 7639
+Tap xuat ban: 542
+Nam xuat ban: 2017
+Tac gia: TG97 (Tac gia chinh), TG98 (Tac gia lien he), TG99 (Dong tac gia)
+---
+Ma bai bao: BB044
+Ten bai bao: Internet of Things (IoT): A vision, architectural elements, and future directions
+Ma tap chi: TC18
+So xuat ban: 7
+Tap xuat ban: 29
+Nam xuat ban: 2013
+Tac gia: TG100 (Tac gia chinh), TG101 (Tac gia lien he), TG102 (Dong tac gia)
+---
+Ma bai bao: BB045
+Ten bai bao: Internet of Things for Smart Cities
+Ma tap chi: TC19
+So xuat ban: 1
+Tap xuat ban: 1
+Nam xuat ban: 2014
+Tac gia: TG103 (Tac gia chinh), TG104 (Tac gia lien he), TG105 (Dong tac gia), TG106 (Dong tac gia)
+---
+====

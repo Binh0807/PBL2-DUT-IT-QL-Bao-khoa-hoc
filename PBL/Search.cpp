@@ -1,38 +1,7 @@
-#include "String.h"
+#include "Search.h"
 #include "LoiNgoaiLe.h"
 #include "NhapLieu.h"
 #include "DinhDang.h"
-#include "ThucThe.h"
-#include "TapChi.h"
-#include "TacGia.h"
-#include "BaiBaoKH.h"
-#include "Search.h"
-
-static const int DO_RONG_TG[8] = { 3, 5, 18, 7, 14, 18, 22, 5 };
-
-static bool daXuatTacGiaTruocDo(const BaiBaoKH* p, int idx, const String& maTG)
-{
-    for (BaiBaoKH* q = BaiBaoKH::getHead(); q != p; q = q->getNext()) {
-        if (q->coTacGia(maTG)) return true;
-    }
-    for (int j = 0; j < idx; j++) {
-        if (p->getMaTacGia(j).equalsIgnoreCase(maTG)) return true;
-    }
-    return false;
-}
-
-static bool khopTruongTacGia(const TacGia& tg, int tieuChi, const String& tuKhoa)
-{
-    switch (tieuChi) {
-        case 1: return tg.getMa().containsIgnoreCase(tuKhoa);
-        case 2: return tg.getTen().containsIgnoreCase(tuKhoa);
-        case 3: return tg.getDonVi().containsIgnoreCase(tuKhoa);
-        case 4: return tg.getHocVi().containsIgnoreCase(tuKhoa);
-        case 5: return tg.getVaiTro().containsIgnoreCase(tuKhoa);
-        case 6: return tg.getLienHe().containsIgnoreCase(tuKhoa);
-        default: return false;
-    }
-}
 
 BaiBaoKH* Search::searchID(const String& maBaiBao)
 {
@@ -44,20 +13,45 @@ int Search::inKetQuaBaiBao(const String& key, int loai)
     int dem = 0;
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
         bool khop = false;
+        const TapChi* tc = p->getTapChi();
         if (loai == 1) {
             khop = p->TenBaiBao.containsIgnoreCase(key);
-        } else if (loai == 2 || loai == 3) {
-            TapChi* tc = TapChi::timID(p->MaTapChi);
-            if (tc) {
-                khop = (loai == 2) ? tc->getTenTapChi().containsIgnoreCase(key)
-                                   : tc->getNXB().containsIgnoreCase(key);
-            }
-        } else if (loai >= 4 && loai <= 7) {
-            int truongTG = (loai == 4) ? 2 : (loai == 5) ? 3 : (loai == 6) ? 4 : 5;
+        } else if (loai == 2) {
+            khop = (tc && tc->getTenTapChi().containsIgnoreCase(key)) ||
+                   p->getTenHoiNghi().containsIgnoreCase(key);
+        } else if (loai == 3) {
+            khop = (tc && tc->getNXB().containsIgnoreCase(key)) ||
+                   p->getDiaDiem().containsIgnoreCase(key);
+        } else if (loai == 4) {
             for (int i = 0; i < p->soTacGia && !khop; i++) {
-                TacGia* tg = TacGia::timID(p->dsMaTacGia[i]);
-                if (tg && khopTruongTacGia(*tg, truongTG, key)) khop = true;
+                const TacGia* tg = p->getTacGia(i);
+                if (tg && tg->getHoTen().containsIgnoreCase(key)) khop = true;
             }
+        } else if (loai == 5) {
+            for (int i = 0; i < p->soTacGia && !khop; i++) {
+                const TacGia* tg = p->getTacGia(i);
+                if (tg && tg->getDonVi().containsIgnoreCase(key)) khop = true;
+            }
+        } else if (loai == 6) {
+            for (int i = 0; i < p->soTacGia && !khop; i++) {
+                const TacGia* tg = p->getTacGia(i);
+                if (tg && tg->getHocVi().containsIgnoreCase(key)) khop = true;
+            }
+        } else if (loai == 7) {
+            for (int i = 0; i < p->soTacGia && !khop; i++) {
+                if (p->dsVaiTro[i].containsIgnoreCase(key)) khop = true;
+            }
+        } else if (loai == 8) {
+            for (int i = 0; i < p->soTacGia && !khop; i++) {
+                const TacGia* tg = p->getTacGia(i);
+                if (tg && tg->getLinhVuc().containsIgnoreCase(key)) khop = true;
+            }
+        } else if (loai == 9) {
+            khop = p->getLoaiBaiBao().containsIgnoreCase(key) ||
+                   p->getHangCore().containsIgnoreCase(key) ||
+                   (tc && (tc->getPhanLoai().containsIgnoreCase(key) ||
+                           tc->getLoaiTapChi().containsIgnoreCase(key) ||
+                           tc->getThongTinDacThu().containsIgnoreCase(key)));
         }
         if (khop) {
             if (dem == 0) BaiBaoKH::printHeader();
@@ -75,6 +69,8 @@ int Search::searchAuthorName(const String& tenTacGia) { return inKetQuaBaiBao(te
 int Search::searchAuthorUnit(const String& donVi) { return inKetQuaBaiBao(donVi, 5); }
 int Search::searchAuthorDegree(const String& hocVi) { return inKetQuaBaiBao(hocVi, 6); }
 int Search::searchAuthorRole(const String& vaiTro) { return inKetQuaBaiBao(vaiTro, 7); }
+int Search::searchAuthorField(const String& linhVuc) { return inKetQuaBaiBao(linhVuc, 8); }
+int Search::searchJournalType(const String& phanLoai) { return inKetQuaBaiBao(phanLoai, 9); }
 
 int Search::searchAuthorID(const String& maTacGia)
 {
@@ -93,7 +89,7 @@ int Search::searchJournalID(const String& maTapChi)
 {
     int dem = 0;
     for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
-        if (p->MaTapChi.equalsIgnoreCase(maTapChi)) {
+        if (p->getMaTapChi().equalsIgnoreCase(maTapChi)) {
             if (dem == 0) BaiBaoKH::printHeader();
             p->xuatDong(++dem);
         }
@@ -115,136 +111,184 @@ int Search::searchYear(int namXuatBan)
     return dem;
 }
 
-void Search::xuatTatCaTacGia()
+bool Search::truyXuatTheoMaBatKy(const String& ma)
 {
-    if (!BaiBaoKH::head) {
-        cout << "Danh sach bai bao rong, chua co tac gia nao!\n";
-        return;
-    }
-    String line = DinhDang::duongKe(DO_RONG_TG, 8);
-    cout << line
-         << "| " << DinhDang::canTrai("STT", DO_RONG_TG[0])
-         << " | " << DinhDang::canTrai("Ma TG", DO_RONG_TG[1])
-         << " | " << DinhDang::canTrai("Ten tac gia", DO_RONG_TG[2])
-         << " | " << DinhDang::canTrai("Hoc vi", DO_RONG_TG[3])
-         << " | " << DinhDang::canTrai("Vai tro", DO_RONG_TG[4])
-         << " | " << DinhDang::canTrai("Don vi cong tac", DO_RONG_TG[5])
-         << " | " << DinhDang::canTrai("Lien he", DO_RONG_TG[6])
-         << " | " << DinhDang::canTrai("So BB", DO_RONG_TG[7]) << " |\n"
-         << line;
+    String maChuan = ma.trim().toUpper();
+    if (maChuan.empty()) return false;
 
-    int stt = 0;
-    for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
-        for (int i = 0; i < p->soTacGia; i++) {
-            const String& maTG = p->dsMaTacGia[i];
-            if (daXuatTacGiaTruocDo(p, i, maTG)) continue;
-
-            int soBB = 0;
-            for (BaiBaoKH* b = p; b; b = b->next) {
-                if (b->coTacGia(maTG)) soBB++;
-            }
-            ++stt;
-            TacGia* tg = TacGia::timID(maTG);
-            if (tg) {
-                String dv = tg->coDonVi() ? tg->getDonVi() : String("(khong co)");
-                cout << "| " << DinhDang::canTrai(String::fromInt(stt), DO_RONG_TG[0])
-                     << " | " << DinhDang::canTrai(tg->getMa(), DO_RONG_TG[1])
-                     << " | " << DinhDang::canTrai(tg->getTen(), DO_RONG_TG[2])
-                     << " | " << DinhDang::canTrai(tg->getHocVi(), DO_RONG_TG[3])
-                     << " | " << DinhDang::canTrai(tg->getVaiTro(), DO_RONG_TG[4])
-                     << " | " << DinhDang::canTrai(dv, DO_RONG_TG[5])
-                     << " | " << DinhDang::canTrai(tg->getLienHe(), DO_RONG_TG[6])
-                     << " | " << DinhDang::canPhai(soBB, DO_RONG_TG[7]) << " |\n";
-            } else {
-                cout << "| " << DinhDang::canTrai(String::fromInt(stt), DO_RONG_TG[0])
-                     << " | " << DinhDang::canTrai(maTG, DO_RONG_TG[1])
-                     << " | " << DinhDang::canTrai("(chua ro)", DO_RONG_TG[2])
-                     << " | " << DinhDang::canTrai("", DO_RONG_TG[3])
-                     << " | " << DinhDang::canTrai("", DO_RONG_TG[4])
-                     << " | " << DinhDang::canTrai("(khong co)", DO_RONG_TG[5])
-                     << " | " << DinhDang::canTrai("", DO_RONG_TG[6])
-                     << " | " << DinhDang::canPhai(soBB, DO_RONG_TG[7]) << " |\n";
-            }
+    if (maChuan.laToanSo()) {
+        BaiBaoKH* bbSo = BaiBaoKH::timID(String("BB") + maChuan);
+        TacGia* tgSo = TacGia::timID(String("TG") + maChuan);
+        TapChi* tcSo = TapChi::timID(String("TC") + maChuan);
+        int soKhop = (bbSo ? 1 : 0) + (tgSo ? 1 : 0) + (tcSo ? 1 : 0);
+        if (soKhop == 1) {
+            if (bbSo) { bbSo->Xuatthongtin(); return true; }
+            if (tgSo) { tgSo->xuatChiTietKemBaiBao(); return true; }
+            if (tcSo) { tcSo->xuatChiTietKemBaiBao(); return true; }
+        } else if (soKhop > 1) {
+            DinhDang::inThongTin(String("So '") + maChuan + "' khop voi nhieu loai ma:");
+            if (bbSo) cout << "   1. Bai bao : " << bbSo->getMaBaiBao() << " - " << bbSo->getTenBaiBao() << "\n";
+            if (tcSo) cout << "   2. Tap chi : " << tcSo->getMaTapChi() << " - " << tcSo->getTenTapChi() << "\n";
+            if (tgSo) cout << "   3. Tac gia : " << tgSo->getMaTacGia() << " - " << tgSo->getHoTen() << "\n";
+            int chon = NhapLieu::docSo("Chon loai muon xem (1..3, 0 de huy): ", 0, 3);
+            if (chon == 1 && bbSo) { bbSo->Xuatthongtin(); return true; }
+            if (chon == 2 && tcSo) { tcSo->xuatChiTietKemBaiBao(); return true; }
+            if (chon == 3 && tgSo) { tgSo->xuatChiTietKemBaiBao(); return true; }
+            if (chon == 0) return true;
         }
     }
-    cout << line;
-    cout << "Tong so tac gia: " << stt << " nguoi.\n";
+
+    BaiBaoKH* bb = BaiBaoKH::timID(maChuan);
+    if (bb) {
+        bb->Xuatthongtin();
+        return true;
+    }
+    TacGia* tg = TacGia::timID(maChuan);
+    if (tg) {
+        tg->xuatChiTietKemBaiBao();
+        return true;
+    }
+    TapChi* tc = TapChi::timID(maChuan);
+    if (tc) {
+        tc->xuatChiTietKemBaiBao();
+        return true;
+    }
+    return false;
+}
+
+void Search::hoiTruyXuatNhanh()
+{
+    while (true) {
+        try {
+            String ma = NhapLieu::docDong(
+                String(DinhDang::MAU_CYAN) +
+                "[TRUY XUAT TU MA] Nhap Ma BB / Ma TC / Ma TG (hoac chi nhap so, Enter/0 de quay lai): " +
+                DinhDang::MAU_RESET,
+                true, true).trim();
+            if (ma.empty()) return;
+            if (!truyXuatTheoMaBatKy(ma)) {
+                DinhDang::inLoi(String("Khong tim thay bai bao, tap chi hoac tac gia nao co ma '") + ma.toUpper() + "'.");
+            }
+        } catch (const LoiNgoaiLe& e) {
+            if (e.laHuy()) return;
+            DinhDang::inLoi(e.what());
+            if (cin.eof()) return;
+        }
+    }
+}
+
+void Search::xuatTatCaTacGia()
+{
+    TacGia::print();
 }
 
 int Search::traCuuTacGia(int tieuChi, const String& tuKhoa)
 {
     int dem = 0;
-    for (BaiBaoKH* p = BaiBaoKH::head; p; p = p->next) {
-        for (int i = 0; i < p->soTacGia; i++) {
-            const String& maTG = p->dsMaTacGia[i];
-            if (daXuatTacGiaTruocDo(p, i, maTG)) continue;
-
-            TacGia* tg = TacGia::timID(maTG);
-            bool khop = tg ? khopTruongTacGia(*tg, tieuChi, tuKhoa)
-                           : (tieuChi == 1 && maTG.containsIgnoreCase(tuKhoa));
-            if (!khop) continue;
-
+    for (TacGia* tg = TacGia::getHead(); tg; tg = tg->getNext()) {
+        bool khop = false;
+        if (tieuChi == 1) khop = tg->getMaTacGia().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 2) khop = tg->getHoTen().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 3) khop = tg->getDonVi().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 4) khop = tg->getHocVi().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 5) khop = tg->getLinhVuc().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 6) {
+            khop = tg->getEmail().containsIgnoreCase(tuKhoa) ||
+                   tg->getSoDienThoai().containsIgnoreCase(tuKhoa) ||
+                   tg->getDiaChi().containsIgnoreCase(tuKhoa);
+        }
+        if (khop) {
             dem++;
-            int soBB = 0;
-            for (BaiBaoKH* b = BaiBaoKH::head; b; b = b->next) {
-                if (b->coTacGia(maTG)) soBB++;
-            }
-
-            cout << "----------------------------------------------------------------------\n";
-            if (tg) tg->Xuatthongtin();
-            else cout << "Ma      : " << maTG << "\n";
-            cout << "So bai bao da gop mat: " << soBB << " bai bao\n";
-            for (BaiBaoKH* b = BaiBaoKH::head; b; b = b->next) {
-                if (b->coTacGia(maTG)) {
-                    TapChi* tc = TapChi::timID(b->MaTapChi);
-                    String tenTC = tc ? tc->getTenTapChi() : b->MaTapChi;
-                    String vaiTro = tg ? tg->getVaiTro() : String("(chua ro)");
-                    cout << "  + [" << b->MaBaiBao << "] " << b->TenBaiBao
-                         << " (" << tenTC << ", " << b->namxuatban
-                         << " - Vai tro: " << vaiTro << ")\n";
-                }
-            }
+            tg->xuatChiTietKemBaiBao();
         }
     }
-    if (dem > 0) {
-        cout << "----------------------------------------------------------------------\n";
+    return dem;
+}
+
+void Search::xuatTatCaTapChi()
+{
+    TapChi::print();
+}
+
+int Search::traCuuTapChi(int tieuChi, const String& tuKhoa)
+{
+    int dem = 0;
+    for (TapChi* tc = TapChi::getHead(); tc; tc = tc->getNext()) {
+        bool khop = false;
+        if (tieuChi == 1) khop = tc->getMaTapChi().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 2) khop = tc->getTenTapChi().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 3) khop = tc->getPhanLoai().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 4) khop = tc->getNXB().containsIgnoreCase(tuKhoa);
+        else if (tieuChi == 5) {
+            khop = tc->getLoaiTapChi().containsIgnoreCase(tuKhoa) ||
+                   tc->getThongTinDacThu().containsIgnoreCase(tuKhoa);
+        }
+        if (khop) {
+            dem++;
+            tc->xuatChiTietKemBaiBao();
+        }
     }
     return dem;
 }
 
 bool Search::khopDieuKienLoc(const BaiBaoKH& bb, int tieuChi, const String& tuKhoa, int tuSo, int denSo)
 {
+    const TapChi* tc = bb.getTapChi();
     switch (tieuChi) {
-        case 1: return bb.MaBaiBao.containsIgnoreCase(tuKhoa);
+        case 1: return bb.MaDinhDanh.containsIgnoreCase(tuKhoa);
         case 2: return bb.TenBaiBao.containsIgnoreCase(tuKhoa);
-        case 3: return bb.MaTapChi.containsIgnoreCase(tuKhoa);
-        case 4: {
-            TapChi* tc = TapChi::timID(bb.MaTapChi);
-            return tc && tc->getTenTapChi().containsIgnoreCase(tuKhoa);
-        }
-        case 5: {
-            TapChi* tc = TapChi::timID(bb.MaTapChi);
-            return tc && tc->getLoaiTapChi().containsIgnoreCase(tuKhoa);
-        }
-        case 6: {
-            TapChi* tc = TapChi::timID(bb.MaTapChi);
-            return tc && tc->getNXB().containsIgnoreCase(tuKhoa);
-        }
-        case 7: return bb.soxuatban >= tuSo && bb.soxuatban <= denSo;
-        case 8: return bb.tapxuatban >= tuSo && bb.tapxuatban <= denSo;
+        case 3: return bb.getMaTapChi().containsIgnoreCase(tuKhoa);
+        case 4: return (tc && tc->getTenTapChi().containsIgnoreCase(tuKhoa)) ||
+                       bb.getTenHoiNghi().containsIgnoreCase(tuKhoa);
+        case 5: return bb.getLoaiBaiBao().containsIgnoreCase(tuKhoa) ||
+                       bb.getHangCore().containsIgnoreCase(tuKhoa) ||
+                       (tc && (tc->getPhanLoai().containsIgnoreCase(tuKhoa) ||
+                               tc->getLoaiTapChi().containsIgnoreCase(tuKhoa) ||
+                               tc->getThongTinDacThu().containsIgnoreCase(tuKhoa)));
+        case 6: return (tc && tc->getNXB().containsIgnoreCase(tuKhoa)) ||
+                       bb.getDiaDiem().containsIgnoreCase(tuKhoa);
+        case 7: return bb.getSoxuatban() >= tuSo && bb.getSoxuatban() <= denSo;
+        case 8: return bb.getTapxuatban() >= tuSo && bb.getTapxuatban() <= denSo;
         case 9: return bb.namxuatban >= tuSo && bb.namxuatban <= denSo;
         case 10:
             for (int i = 0; i < bb.soTacGia; i++)
                 if (bb.dsMaTacGia[i].containsIgnoreCase(tuKhoa)) return true;
             return false;
         case 11:
+            for (int i = 0; i < bb.soTacGia; i++) {
+                const TacGia* tg = bb.getTacGia(i);
+                if (tg && tg->getHoTen().containsIgnoreCase(tuKhoa)) return true;
+            }
+            return false;
         case 12:
+            for (int i = 0; i < bb.soTacGia; i++) {
+                const TacGia* tg = bb.getTacGia(i);
+                if (tg && tg->getDonVi().containsIgnoreCase(tuKhoa)) return true;
+            }
+            return false;
         case 13:
+            for (int i = 0; i < bb.soTacGia; i++) {
+                const TacGia* tg = bb.getTacGia(i);
+                if (tg && tg->getHocVi().containsIgnoreCase(tuKhoa)) return true;
+            }
+            return false;
         case 14:
+            for (int i = 0; i < bb.soTacGia; i++) {
+                const TacGia* tg = bb.getTacGia(i);
+                if (tg && tg->getLinhVuc().containsIgnoreCase(tuKhoa)) return true;
+            }
+            return false;
         case 15:
             for (int i = 0; i < bb.soTacGia; i++) {
-                TacGia* tg = TacGia::timID(bb.dsMaTacGia[i]);
-                if (tg && khopTruongTacGia(*tg, tieuChi - 9, tuKhoa)) return true;
+                if (bb.dsVaiTro[i].containsIgnoreCase(tuKhoa)) return true;
+            }
+            return false;
+        case 16:
+            for (int i = 0; i < bb.soTacGia; i++) {
+                const TacGia* tg = bb.getTacGia(i);
+                if (tg && (tg->getEmail().containsIgnoreCase(tuKhoa) ||
+                           tg->getSoDienThoai().containsIgnoreCase(tuKhoa) ||
+                           tg->getDiaChi().containsIgnoreCase(tuKhoa))) return true;
             }
             return false;
         default:

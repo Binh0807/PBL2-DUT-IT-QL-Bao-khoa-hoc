@@ -1,0 +1,227 @@
+#BAIBAO
+Ma bai bao: BB001
+Loai bai bao: TAPCHI
+Ten bai bao: Deep learning
+Ma tap chi: TC01
+So xuat ban: 7553
+Tap xuat ban: 521
+Nam xuat ban: 2015
+Tac gia: TG01 (Tac gia chinh), TG02 (Tac gia lien he), TG03 (Dong tac gia)
+---
+Ma bai bao: BB002
+Loai bai bao: TAPCHI
+Ten bai bao: Mastering the game of Go with deep neural networks and tree search
+Ma tap chi: TC01
+So xuat ban: 7587
+Tap xuat ban: 529
+Nam xuat ban: 2016
+Tac gia: TG04 (Tac gia chinh), TG05 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB003
+Loai bai bao: TAPCHI
+Ten bai bao: Mastering the game of Go without human knowledge
+Ma tap chi: TC01
+So xuat ban: 7676
+Tap xuat ban: 550
+Nam xuat ban: 2017
+Tac gia: TG04 (Tac gia chinh), TG07 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB004
+Loai bai bao: TAPCHI
+Ten bai bao: Highly accurate protein structure prediction with AlphaFold
+Ma tap chi: TC01
+So xuat ban: 7873
+Tap xuat ban: 596
+Nam xuat ban: 2021
+Tac gia: TG08 (Tac gia chinh), TG09 (Tac gia lien he), TG06 (Dong tac gia)
+---
+Ma bai bao: BB005
+Loai bai bao: TAPCHI
+Ten bai bao: Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+Ma tap chi: TC02
+So xuat ban: 6
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG10 (Tac gia chinh), TG11 (Tac gia lien he), TG12 (Dong tac gia), TG13 (Dong tac gia)
+---
+Ma bai bao: BB006
+Loai bai bao: TAPCHI
+Ten bai bao: Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition
+Ma tap chi: TC02
+So xuat ban: 9
+Tap xuat ban: 37
+Nam xuat ban: 2015
+Tac gia: TG11 (Tac gia chinh), TG14 (Tac gia lien he), TG10 (Dong tac gia), TG13 (Dong tac gia)
+---
+Ma bai bao: BB007
+Loai bai bao: TAPCHI
+Ten bai bao: Mask R-CNN
+Ma tap chi: TC02
+So xuat ban: 2
+Tap xuat ban: 42
+Nam xuat ban: 2020
+Tac gia: TG11 (Tac gia chinh), TG15 (Tac gia lien he), TG16 (Dong tac gia), TG12 (Dong tac gia)
+---
+Ma bai bao: BB008
+Loai bai bao: TAPCHI
+Ten bai bao: Fully Convolutional Networks for Semantic Segmentation
+Ma tap chi: TC02
+So xuat ban: 4
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG17 (Tac gia chinh), TG18 (Tac gia lien he), TG19 (Dong tac gia)
+---
+Ma bai bao: BB009
+Loai bai bao: TAPCHI
+Ten bai bao: DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution, and Fully Connected CRFs
+Ma tap chi: TC02
+So xuat ban: 4
+Tap xuat ban: 40
+Nam xuat ban: 2018
+Tac gia: TG20 (Tac gia chinh), TG21 (Tac gia lien he), TG22 (Dong tac gia), TG23 (Dong tac gia)
+---
+Ma bai bao: BB010
+Loai bai bao: TAPCHI
+Ten bai bao: SegNet: A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation
+Ma tap chi: TC02
+So xuat ban: 12
+Tap xuat ban: 39
+Nam xuat ban: 2017
+Tac gia: TG24 (Tac gia chinh), TG25 (Tac gia lien he), TG26 (Dong tac gia)
+---
+Ma bai bao: BB011
+Loai bai bao: TAPCHI
+Ten bai bao: ImageNet Classification with Deep Convolutional Neural Networks
+Ma tap chi: TC03
+So xuat ban: 6
+Tap xuat ban: 60
+Nam xuat ban: 2017
+Tac gia: TG27 (Tac gia chinh), TG28 (Tac gia lien he), TG03 (Dong tac gia)
+---
+Ma bai bao: BB012
+Loai bai bao: TAPCHI
+Ten bai bao: Generative Adversarial Networks
+Ma tap chi: TC03
+So xuat ban: 11
+Tap xuat ban: 63
+Nam xuat ban: 2020
+Tac gia: TG29 (Tac gia chinh), TG30 (Tac gia lien he), TG31 (Dong tac gia), TG02 (Dong tac gia)
+---
+Ma bai bao: BB013
+Loai bai bao: TAPCHI
+Ten bai bao: Dropout: A Simple Way to Prevent Neural Networks from Overfitting
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 15
+Nam xuat ban: 2014
+Tac gia: TG32 (Tac gia chinh), TG03 (Tac gia lien he), TG27 (Dong tac gia), TG28 (Dong tac gia)
+---
+Ma bai bao: BB014
+Loai bai bao: TAPCHI
+Ten bai bao: Latent Dirichlet Allocation
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 3
+Nam xuat ban: 2003
+Tac gia: TG33 (Tac gia chinh), TG34 (Tac gia lien he), TG35 (Dong tac gia)
+---
+Ma bai bao: BB015
+Loai bai bao: TAPCHI
+Ten bai bao: Visualizing Data using t-SNE
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 9
+Nam xuat ban: 2008
+Tac gia: TG36 (Tac gia chinh), TG03 (Tac gia lien he)
+---
+Ma bai bao: BB016
+Loai bai bao: TAPCHI
+Ten bai bao: Scikit-learn: Machine Learning in Python
+Ma tap chi: TC04
+So xuat ban: 1
+Tap xuat ban: 12
+Nam xuat ban: 2011
+Tac gia: TG37 (Tac gia chinh), TG38 (Tac gia lien he), TG39 (Dong tac gia)
+---
+Ma bai bao: BB017
+Loai bai bao: TAPCHI
+Ten bai bao: Long Short-Term Memory
+Ma tap chi: TC05
+So xuat ban: 8
+Tap xuat ban: 9
+Nam xuat ban: 1997
+Tac gia: TG40 (Tac gia chinh), TG41 (Tac gia lien he)
+---
+Ma bai bao: BB018
+Loai bai bao: TAPCHI
+Ten bai bao: Support-Vector Networks
+Ma tap chi: TC06
+So xuat ban: 3
+Tap xuat ban: 20
+Nam xuat ban: 1995
+Tac gia: TG42 (Tac gia chinh), TG43 (Tac gia lien he)
+---
+Ma bai bao: BB019
+Loai bai bao: TAPCHI
+Ten bai bao: Random Forests
+Ma tap chi: TC06
+So xuat ban: 1
+Tap xuat ban: 45
+Nam xuat ban: 2001
+Tac gia: TG44 (Tac gia chinh)
+---
+Ma bai bao: BB020
+Loai bai bao: TAPCHI
+Ten bai bao: Gradient-Based Learning Applied to Document Recognition
+Ma tap chi: TC07
+So xuat ban: 11
+Tap xuat ban: 86
+Nam xuat ban: 1998
+Tac gia: TG01 (Tac gia chinh), TG45 (Tac gia lien he), TG02 (Dong tac gia), TG46 (Dong tac gia)
+---
+Ma bai bao: BB061
+Loai bai bao: TAPCHI
+Ten bai bao: Nhan dang chu Viet bang mang hoc sau ket hop co che chu y
+Ma tap chi: TC24
+So xuat ban: 4
+Tap xuat ban: 65
+Nam xuat ban: 2023
+Tac gia: TG139 (Tac gia chinh), TG140 (Tac gia lien he)
+---
+Ma bai bao: BB062
+Loai bai bao: TAPCHI
+Ten bai bao: Ung dung Transformer trong phan loai van ban tieng Viet
+Ma tap chi: TC25
+So xuat ban: 2
+Tap xuat ban: 39
+Nam xuat ban: 2024
+Tac gia: TG140 (Tac gia chinh), TG141 (Tac gia lien he), TG139 (Dong tac gia)
+---
+Ma bai bao: BB063
+Loai bai bao: TAPCHI
+Ten bai bao: Giam sat giao thong thong minh tai Da Nang bang thi giac may tinh
+Ma tap chi: TC26
+So xuat ban: 8
+Tap xuat ban: 22
+Nam xuat ban: 2025
+Tac gia: TG139 (Tac gia chinh), TG142 (Tac gia lien he), TG141 (Dong tac gia)
+---
+Ma bai bao: BB025
+Loai bai bao: HOINGHI
+Ten bai bao: Attention Is All You Need
+Ten hoi nghi: NeurIPS 2017
+Dia diem: Long Beach, California, USA
+Hang hoi nghi: CORE A*
+Nam xuat ban: 2017
+Tac gia: TG04:Tac gia chinh, TG06:Dong tac gia
+---
+Ma bai bao: BB026
+Loai bai bao: HOINGHI
+Ten bai bao: Deep Residual Learning for Image Recognition
+Ten hoi nghi: IEEE CVPR 2016
+Dia diem: Las Vegas, Nevada, USA
+Hang hoi nghi: CORE A*
+Nam xuat ban: 2016
+Tac gia: TG11:Tac gia chinh, TG14:Tac gia lien he, TG10:Dong tac gia, TG13:Dong tac gia
+---
+====
