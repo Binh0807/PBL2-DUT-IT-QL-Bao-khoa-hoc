@@ -57,6 +57,7 @@ class DinhDang {
   + {static} RONG_COT : int = 37
   + {static} canTrai(s : const String&, w : int) : String
   + {static} canPhai(giaTri : int, w : int) : String
+  + {static} canPhai(s : const String&, w : int) : String
   + {static} canGiua(s : const String&, w : int) : String
   + {static} duongKe(doRong : const int*, soCot : int) : String
   + {static} inTieuDeMenu(tieuDe : const String&) : void
@@ -83,12 +84,10 @@ class Nguoi {
   + {static} laEmailHopLe(s : const String&) : bool
   + {static} laSDTHopLe(s : const String&) : bool
   + getLienHe() : String
-  + getThongTinLienHe() : String
   + coDonVi() : bool
   + coEmail() : bool
   + coSDT() : bool
   + coDiaChi() : bool
-  + kiemTraLienHe() : void
   + Nhapthongtin() : void
   + Xuatthongtin() : void
   + Suathongtin() : void
@@ -117,76 +116,53 @@ class TacGia {
   + {static} print() : void
 }
 
-abstract class TapChi {
-  # TenTapChi : String
-  # NXB : String
-  # next : TapChi*
-  # {static} head : TapChi*
-  # {static} tail : TapChi*
-  # {static} size : int
-  # {static} goBo(target : TapChi*) : void
-  + {abstract} getPhanLoai() : String
-  + {abstract} getLoaiTapChi() : String
-  + {abstract} getThongTinXepHang() : String
-  + {abstract} danhSachTruongThieu() : String
-  + coThieuThongTin() : bool
-  + {abstract} clone() : TapChi*
+class TapChi {
+  - TenTapChi : String
+  - LoaiTapChi : String
+  - NXB : String
+  - next : TapChi*
+  - {static} head : TapChi*
+  - {static} tail : TapChi*
+  - {static} size : int
+  - {static} goBo(target : TapChi*) : void
+  + getMaTapChi() : String
+  + getTenTapChi() : String
+  + getLoaiTapChi() : String
+  + getNXB() : String
+  + danhSachTruongThieu() : String
   + xuatChiTietKemBaiBao() : void
   + xuatDong(stt : int) : void
-  + {static} taoTapChiTuBanPhim(maSanCo : const String&) : TapChi*
+  + Nhapthongtin() : void
+  + Xuatthongtin() : void
+  + Suathongtin() : void
+  + toDong() : String
   + {static} timID(maTapChi : const String&) : TapChi*
   + {static} ghiDeHoacThem(tc : const TapChi&) : void
   + {static} removeID(maTapChi : const String&) : void
   + {static} print() : void
 }
 
-class TapChiQuocTe {
-  - ChiMuc : String
-  - Quartile : String
-  - ImpactFactor : String
-  + getPhanLoai() : String
-  + getLoaiTapChi() : String
-  + getThongTinXepHang() : String
-  + danhSachTruongThieu() : String
-  + clone() : TapChi*
-  + Nhapthongtin() : void
-  + Xuatthongtin() : void
-  + Suathongtin() : void
-  + toDong() : String
-}
-
-class TapChiTrongNuoc {
-  - Nganh : String
-  + getPhanLoai() : String
-  + getLoaiTapChi() : String
-  + getThongTinXepHang() : String
-  + danhSachTruongThieu() : String
-  + clone() : TapChi*
-  + Nhapthongtin() : void
-  + Xuatthongtin() : void
-  + Suathongtin() : void
-  + toDong() : String
-}
-
-abstract class BaiBaoKH {
-  # TenBaiBao : String
-  # namxuatban : int
-  # dsMaTacGia : String*
-  # dsVaiTro : String*
-  # soTacGia : int
-  # next : BaiBaoKH*
-  # {static} head : BaiBaoKH*
-  # {static} tail : BaiBaoKH*
-  # {static} size : int
-  + {abstract} getLoaiBaiBao() : String
-  + {abstract} getNoiCongBoTomTat() : String
-  + {abstract} danhSachTruongThieu() : String
-  + coThieuThongTin() : bool
-  + {abstract} clone() : BaiBaoKH*
-  + getTacGia(i : int) : const TacGia*
+class BaiBaoKH {
+  - TenBaiBao : String
+  - maTapChi : String
+  - soxuatban : int
+  - tapxuatban : int
+  - namxuatban : int
+  - dsMaTacGia : String*
+  - dsVaiTro : String*
+  - soTacGia : int
+  - next : BaiBaoKH*
+  - {static} head : BaiBaoKH*
+  - {static} tail : BaiBaoKH*
+  - {static} size : int
+  + getMaTapChi() : String
   + getTapChi() : const TapChi*
+  + getTacGia(i : int) : const TacGia*
   + xuatDong(stt : int) : void
-  + {static} taoBaiBaoTuBanPhim() : BaiBaoKH*
+  + Nhapthongtin() : void
+  + Xuatthongtin() : void
+  + Suathongtin() : void
+  + toDong() : String
   + {static} demBaiBaoCuaTacGia(maTG : const String&) : int
   + {static} coBaiBaoChiCoTacGia(maTG : const String&, maBBLoi : String&) : bool
   + {static} demBaiBaoCuaTapChi(maTC : const String&) : int
@@ -196,39 +172,6 @@ abstract class BaiBaoKH {
   + {static} ghiDeHoacThem(bb : const BaiBaoKH&) : void
   + {static} removeID(maBaiBao : const String&) : void
   + {static} print() : void
-}
-
-class BaiBaoTapChi {
-  - maTapChi : String
-  - soxuatban : int
-  - tapxuatban : int
-  + getLoaiBaiBao() : String
-  + getMaTapChi() : String
-  + getTapChi() : const TapChi*
-  + getNoiCongBoTomTat() : String
-  + danhSachTruongThieu() : String
-  + clone() : BaiBaoKH*
-  + Nhapthongtin() : void
-  + Xuatthongtin() : void
-  + Suathongtin() : void
-  + toDong() : String
-}
-
-class BaiBaoHoiNghi {
-  - TenHoiNghi : String
-  - DiaDiem : String
-  - HangCore : String
-  + getLoaiBaiBao() : String
-  + getTenHoiNghi() : String
-  + getDiaDiem() : String
-  + getHangCore() : String
-  + getNoiCongBoTomTat() : String
-  + danhSachTruongThieu() : String
-  + clone() : BaiBaoKH*
-  + Nhapthongtin() : void
-  + Xuatthongtin() : void
-  + Suathongtin() : void
-  + toDong() : String
 }
 
 class QuanLyTacGia {
@@ -261,7 +204,6 @@ class QuanLyBaiBao {
 
 class Search {
   + {static} truyXuatTheoMaBatKy(ma : const String&) : bool
-  + {static} xuLyTruyXuatNhanhTheoMa(ma : const String&) : bool
   + {static} hoiTruyXuatNhanh() : void
   + {static} xuatTatCaTacGia() : void
   + {static} traCuuTacGia(tieuChi : int, tuKhoa : const String&) : int
@@ -277,7 +219,9 @@ class Sort {
 }
 
 class ThongKe {
-  - {static} inDongThongKe(nhom : const String&, soLuong : int, tong : int) : void
+  - {static} inDauBangThongKe(tieuDeBang, tenCotTieuDe : const String&) : void
+  - {static} inDongThongKe(stt : int, tieuDe : const String&, soLuong, tong : int) : void
+  - {static} inChanBangThongKe(nhanTong : const String&, soLuongTong : int, phanTramTong : const String&) : void
   + {static} ThongkeNam() : void
   + {static} ThongkeLoai() : void
   + {static} ThongkeNXB() : void
@@ -292,18 +236,8 @@ class File {
   + {static} docTapChiTuFile(tenFile : const String&, thayThe, boQuaTrung, hoiTuongTac : bool) : int
   + {static} docBaiBaoTuFile(tenFile : const String&, thayThe, boQuaTrung, hoiTuongTac : bool) : int
   + {static} docHeThong(fileTG, fileTC, fileBB : const String&) : int
-  + {static} xuatTacGia(tenFile : const String&) : int
-  + {static} xuatTapChi(tenFile : const String&) : int
-  + {static} xuatBaiBao(tenFile : const String&) : int
   + {static} xuatHeThong(fileTG, fileTC, fileBB : const String&) : int
-  + {static} docFile(tenFile : const String&) : int
-  + {static} themTuFile(tenFile : const String&, boQuaTrung, hoiTuongTac : bool) : int
-  + {static} xuatFile(tenFile : const String&) : int
   + {static} xuatDanhSach(tenFile : const String&, ds : BaiBaoKH* const*, soLuong : int) : int
-  + {static} xuatBaoCaoTacGia(tenFile : const String&) : void
-  + {static} xuatBaoCaoTapChi(tenFile : const String&) : void
-  + {static} xuatBaoCaoBaiBao(tenFile : const String&) : void
-  + {static} xuatTatCaBaoCao() : void
 }
 
 enum TieuChi {
@@ -319,13 +253,9 @@ enum TieuChi {
 ThucThe <|-- Nguoi
 Nguoi <|-- TacGia
 ThucThe <|-- TapChi
-TapChi <|-- TapChiQuocTe
-TapChi <|-- TapChiTrongNuoc
 ThucThe <|-- BaiBaoKH
-BaiBaoKH <|-- BaiBaoTapChi
-BaiBaoKH <|-- BaiBaoHoiNghi
 
-BaiBaoTapChi ..> TapChi : tra cuu qua maTapChi
+BaiBaoKH ..> TapChi : tra cuu qua maTapChi
 BaiBaoKH ..> TacGia : tra cuu qua dsMaTacGia[]
 TacGia ..> BaiBaoKH : goBo() kiem tra rang buoc
 TapChi ..> BaiBaoKH : goBo() kiem tra khoa ngoai

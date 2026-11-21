@@ -1,82 +1,66 @@
 #TAPCHI
 Ma tap chi: TC01
-Phan loai: QUOCTE
 Ten tap chi: Nature
+Loai tap chi: Tap chi
 Nha xuat ban: Nature Portfolio
-Chi muc: ISI
-Quartile: Q1
-Impact Factor: 64.8
 ---
 Ma tap chi: TC02
-Phan loai: QUOCTE
 Ten tap chi: IEEE Transactions on Pattern Analysis and Machine Intelligence
+Loai tap chi: Tap chi
 Nha xuat ban: IEEE
-Chi muc: ISI
-Quartile: Q1
-Impact Factor: 20.8
 ---
 Ma tap chi: TC03
-Phan loai: QUOCTE
 Ten tap chi: Communications of the ACM
+Loai tap chi: Tap chi
 Nha xuat ban: ACM
-Chi muc: ISI
-Quartile: Q1
-Impact Factor: 11.1
 ---
 Ma tap chi: TC04
-Phan loai: QUOCTE
 Ten tap chi: Journal of Machine Learning Research
+Loai tap chi: Tap chi
 Nha xuat ban: JMLR
-Chi muc: ISI
-Quartile: Q1
-Impact Factor: 6.0
 ---
 Ma tap chi: TC05
-Phan loai: QUOCTE
 Ten tap chi: Neural Computation
+Loai tap chi: Tap chi
 Nha xuat ban: MIT Press
-Chi muc: ISI
-Quartile: Q2
-Impact Factor: 2.7
 ---
 Ma tap chi: TC06
-Phan loai: QUOCTE
 Ten tap chi: Machine Learning
+Loai tap chi: Tap chi
 Nha xuat ban: Springer
-Chi muc: SCIE
-Quartile: Q2
-Impact Factor: 5.7
 ---
 Ma tap chi: TC07
-Phan loai: QUOCTE
 Ten tap chi: Proceedings of the IEEE
+Loai tap chi: Tap chi
 Nha xuat ban: IEEE
-Chi muc: ISI
-Quartile: Q1
-Impact Factor: 23.2
+---
+Ma tap chi: TC10
+Ten tap chi: Advances in Neural Information Processing Systems (NeurIPS)
+Loai tap chi: Hoi nghi
+Nha xuat ban: NeurIPS
+---
+Ma tap chi: TC11
+Ten tap chi: IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+Loai tap chi: Hoi nghi
+Nha xuat ban: IEEE
+---
+Ma tap chi: TC12
+Ten tap chi: International Conference on Machine Learning (ICML)
+Loai tap chi: Hoi nghi
+Nha xuat ban: PMLR
 ---
 Ma tap chi: TC24
-Phan loai: TRONGNUOC
 Ten tap chi: Tap chi Khoa hoc va Cong nghe Viet Nam
+Loai tap chi: Tap chi
 Nha xuat ban: Bo KH&CN
-ISSN: 1859-4794
-Diem HDGS: 1.0
-Nganh: Cong nghe thong tin
 ---
 Ma tap chi: TC25
-Phan loai: TRONGNUOC
 Ten tap chi: Tap chi Tin hoc va Dieu khien hoc
+Loai tap chi: Tap chi
 Nha xuat ban: Vien Han lam KH&CN VN
-ISSN: 1813-9663
-Diem HDGS: 1.0
-Nganh: Khoa hoc may tinh
 ---
 Ma tap chi: TC26
-Phan loai: TRONGNUOC
 Ten tap chi: Tap chi Khoa hoc Dai hoc Da Nang
+Loai tap chi: Tap chi
 Nha xuat ban: Dai hoc Da Nang
-ISSN: 1859-1531
-Diem HDGS: 0.75
-Nganh: Ky thuat may tinh
----
 ====

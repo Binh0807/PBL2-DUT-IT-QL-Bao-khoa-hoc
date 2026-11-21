@@ -1,0 +1,21 @@
+#TAPCHI
+Ma tap chi: TC08
+Ten tap chi: Artificial Intelligence
+Loai tap chi: Tap chi
+Nha xuat ban: Elsevier
+---
+Ma tap chi: TC27
+Ten tap chi: Tap chi Phat trien Khoa hoc va Cong nghe
+Loai tap chi: Tap chi
+Nha xuat ban: DHQG TPHCM
+---
+Ma tap chi: TC09
+Ten tap chi: Neural Information Processing Letters
+Loai tap chi: Tap chi
+Nha xuat ban: Microtome Publishing
+---
+Ma tap chi: TC28
+Ten tap chi: Tap chi Nghien cuu Khoa hoc va Cong nghe Quan su
+Loai tap chi: Tap chi
+Nha xuat ban: Vien KH-CN Quan su
+====

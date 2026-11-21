@@ -1,7 +1,5 @@
 #include "String.h"
-#include "LoiNgoaiLe.h"
-#include "NhapLieu.h"
-#include "DinhDang.h"
+#include "TienIch.h"
 #include "ThucThe.h"
 #include "TapChi.h"
 #include "TacGia.h"
@@ -13,18 +11,24 @@ int Sort::compare(const BaiBaoKH& a, const BaiBaoKH& b, int tieuchi)
     switch (tieuchi) {
         case THEO_MA:        return a.MaDinhDanh.compare(b.MaDinhDanh);
         case THEO_TEN:       return a.TenBaiBao.compare(b.TenBaiBao);
-        case THEO_MATACGIA:  return a.dsMaTacGia[0].compare(b.dsMaTacGia[0]);
-        case THEO_MATAPCHI:  return a.getMaTapChi().compare(b.getMaTapChi());
+        case THEO_MATACGIA: {
+            String sa = a.soTacGia > 0 ? a.dsMaTacGia[0] : String("");
+            String sb = b.soTacGia > 0 ? b.dsMaTacGia[0] : String("");
+            return sa.compare(sb);
+        }
+        case THEO_MATAPCHI:  return a.maTapChi.compare(b.maTapChi);
         case THEO_TENTAPCHI: {
-            String sa = a.getNoiCongBoTomTat();
-            String sb = b.getNoiCongBoTomTat();
+            const TapChi* tca = a.getTapChi();
+            const TapChi* tcb = b.getTapChi();
+            String sa = tca ? tca->getTenTapChi() : a.maTapChi;
+            String sb = tcb ? tcb->getTenTapChi() : b.maTapChi;
             return sa.compare(sb);
         }
         case THEO_NXB: {
             const TapChi* tca = a.getTapChi();
             const TapChi* tcb = b.getTapChi();
-            String sa = tca ? tca->getNXB() : a.getTenHoiNghi();
-            String sb = tcb ? tcb->getNXB() : b.getTenHoiNghi();
+            String sa = tca ? tca->getNXB() : String("");
+            String sb = tcb ? tcb->getNXB() : String("");
             return sa.compare(sb);
         }
         case THEO_NAM:       return a.namxuatban - b.namxuatban;

@@ -1,0 +1,37 @@
+#TACGIA
+Ma tac gia: TG51
+Ho ten: Trinh Xuan Bach
+Hoc vi: TS
+Linh vuc: Tri tue nhan tao
+Don vi: Dai hoc Bach Khoa Ha Noi
+Email: bach.tx@hust.edu.vn
+SDT: 0912888991
+Dia chi: Ha Noi, Viet Nam
+---
+Ma tac gia: TG52
+Ho ten: Do Hoang Long
+Hoc vi: PGS.TS
+Linh vuc: Thi giac may tinh
+Don vi: Dai hoc Cong nghe - DHQGHN
+Email: longdh@vnu.edu.vn
+SDT: 0983777662
+Dia chi: Ha Noi, Viet Nam
+---
+Ma tac gia: TG53
+Ho ten: Andrew Ng
+Hoc vi: GS.TS
+Linh vuc: Deep Learning & Robotics
+Don vi: Stanford University
+Email: ang@cs.stanford.edu
+SDT: 0905123456
+Dia chi: Stanford, California, USA
+---
+Ma tac gia: TG54
+Ho ten: Fei-Fei Li
+Hoc vi: GS.TS
+Linh vuc: Computer Vision & AI
+Don vi: Stanford HAI
+Email: feifeili@cs.stanford.edu
+SDT: 0905987654
+Dia chi: Stanford, California, USA
+====

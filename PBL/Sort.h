@@ -1,6 +1,8 @@
 #ifndef SORT_H
 #define SORT_H
 
+#include "BaiBaoKH.h"
+
 // Lop Sort: nhom cac ham sap xep va chen co thu tu bai bao khoa hoc
 class Sort
 {

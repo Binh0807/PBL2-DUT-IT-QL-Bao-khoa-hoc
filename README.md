@@ -3,34 +3,42 @@
 Dự án môn học **PBL2 (Dự án Cơ sở Lập trình / Lập trình Hướng đối tượng)** được xây dựng hoàn toàn bằng **C++ thuần** (không sử dụng thư viện STL như `std::string`, `std::vector`, `std::list`).
 
 ## 📌 Tính năng chính
-- **Quản lý danh sách liên kết đơn:** Thêm đầu, thêm cuối, chèn tại vị trí bất kỳ, chèn theo thứ tự sắp xếp.
-- **Tra cứu đa tiêu chí:** Tìm kiếm theo Mã BB, Tên BB, Tác giả (mã, tên, đơn vị), Tạp chí (mã, tên), NXB, Năm XB.
-- **Sắp xếp linh hoạt:** Hỗ trợ 7 tiêu chí với chiều Tăng dần / Giảm dần.
-- **Thống kê chuyên sâu:** Thống kê số lượng & tỷ lệ (%) theo Năm, Loại tạp chí, Nhà xuất bản, Tác giả.
-- **Lưu trữ & Phân tích tệp:** Đọc/ghi cơ sở dữ liệu từ file văn bản theo cấu trúc chuẩn.
+- **Kiến trúc OOP & gộp file gọn theo chức năng:** Kế thừa từ `ThucThe` → `Nguoi`/`TacGia`, `TapChi`, `BaiBaoKH` và các lớp quản lý, gộp gọn theo 10 nhóm file chức năng.
+- **Quản lý danh sách liên kết đơn:** Thêm đầu, thêm cuối, chèn vị trí `k`, chèn có thứ tự, sửa thông tin (giữ nguyên dữ liệu cũ khi nhấn Enter) và liên kết chặt chẽ qua mã (`MaTacGia`, `MaTapChi`).
+- **Tra cứu & Lọc đa điều kiện:** Tìm kiếm nhanh theo 13 tiêu chí; lọc kết hợp đa điều kiện trên 16 trường kèm chức năng xuất danh sách bài báo đã lọc (kèm tác giả & tạp chí liên quan) ra file riêng.
+- **Sắp xếp & Thống kê dạng bảng:** Sắp xếp theo 7 tiêu chí (tăng/giảm dần); hiển thị bảng thống kê đầy đủ khung viền và tiêu đề cột (`STT | Tieu de | So luong | Phan tram`).
+- **Lưu trữ an toàn chống mất dữ liệu (`SaoLuuBoNho`):** Đọc/ghi bộ 3 file (`tacgia.txt`, `tapchi.txt`, `baibao.txt`) và nhập bổ sung từ file riêng trong `records/`; tự động sao lưu và khôi phục nguyên vẹn dữ liệu cũ trong bộ nhớ nếu quá trình nạp/nhập file gặp lỗi hoặc bị hủy giữa chừng.
 
 ## 🛠️ Cấu trúc thư mục
 ```text
 .
-├── PBL/                     # Thư mục mã nguồn chính của dự án
-│   ├── BaiBaoKH.h/.cpp      # Thực thể bài báo & nút danh sách liên kết
-│   ├── TapChi.h/.cpp        # Thực thể thông tin tạp chí
-│   ├── TacGia.h/.cpp        # Thực thể thông tin tác giả
-│   ├── ThucThe.h            # Lớp cơ sở trừu tượng (Abstract class)
-│   ├── String.h/.cpp        # Lớp String tự quản lý bộ nhớ động
-│   ├── Search.h/.cpp        # Module thuật toán tìm kiếm
-│   ├── Sort.h/.cpp          # Module thuật toán sắp xếp
-│   ├── ThongKe.h/.cpp       # Module thống kê phân tích số liệu
-│   ├── DuLieuFile.h/.cpp    # Module đọc/ghi tệp tin
-│   ├── NhapLieu.h/.cpp      # Tiện ích nhập liệu an toàn
-│   ├── DinhDang.h/.cpp      # Tiện ích căn chỉnh và kẻ bảng
-│   ├── LoiNgoaiLe.h/.cpp    # Ngoại lệ tự định nghĩa
-│   ├── main.cpp             # Giao diện menu và luồng chính
-│   ├── dulieu_mau.txt       # Cơ sở dữ liệu mẫu (20 records)
-│   └── build.ps1            # Script biên dịch dự án
-├── records/                 # Các tệp bản ghi riêng lẻ (record_01 đến 20)
-├── BAO_CAO_PBL2.md          # Báo cáo phân tích kiến trúc OOP & hoạt động
-└── build.ps1                # Script biên dịch từ thư mục gốc
+├── PBL/                                      # Mã nguồn chính (có chú thích đầy đủ)
+│   ├── String.h / String.cpp                 # Lớp String tự quản lý bộ nhớ động
+│   ├── ThucThe.h                             # Lớp cơ sở trừu tượng ThucThe
+│   ├── TienIch.h / TienIch.cpp               # Nhóm tiện ích: LoiNgoaiLe, DinhDang, NhapLieu
+│   ├── TacGia.h / TacGia.cpp                 # Thực thể Nguoi, TacGia và QuanLyTacGia
+│   ├── TapChi.h / TapChi.cpp                 # Thực thể TapChi và QuanLyTapChi
+│   ├── BaiBaoKH.h / BaiBaoKH.cpp             # Thực thể BaiBaoKH và QuanLyBaiBao
+│   ├── Search.h / Search.cpp                 # Tìm kiếm, Lọc đa điều kiện & Truy xuất từ Mã
+│   ├── Sort.h / Sort.cpp                     # Thuật toán sắp xếp & chèn có thứ tự
+│   ├── ThongKe.h / ThongKe.cpp               # Thống kê số liệu dạng bảng (STT, Tiêu đề, Số lượng, Phần trăm)
+│   ├── File.h / File.cpp                     # Đọc/ghi file trong records/ & Rollback bộ nhớ
+│   ├── main.cpp                              # Giao diện menu 11 chức năng & điều phối luồng
+│   ├── Nhom10/                               # Bản mã nguồn đồng bộ (lược bỏ comment, build với -NoComment)
+│   ├── records/                              # 6 tệp dữ liệu chuẩn hóa theo chức năng
+│   │   ├── tacgia.txt                        # CSDL danh mục Tác giả (50 bản ghi)
+│   │   ├── tapchi.txt                        # CSDL danh mục Tạp chí (13 bản ghi)
+│   │   ├── baibao.txt                        # CSDL danh mục Bài báo (25 bản ghi)
+│   │   ├── them_tacgia.txt                   # Dữ liệu mẫu dùng nhập bổ sung Tác giả
+│   │   ├── them_tapchi.txt                   # Dữ liệu mẫu dùng nhập bổ sung Tạp chí
+│   │   └── them_baibao.txt                   # Dữ liệu mẫu dùng nhập bổ sung Bài báo
+│   ├── diagram.puml / diagram.png            # Sơ đồ lớp UML
+│   ├── object_relationship.puml / .png       # Sơ đồ quan hệ thực thể (ER)
+│   └── build.ps1                             # Script biên dịch dự án
+├── BAO_CAO_PBL2.md                           # Báo cáo tổng quan & giải thích chi tiết từng menu
+├── GIAI_THICH_CHI_TIET_HAM_VA_QUAN_HE_LOP.md # Từ điển hàm & giải thích mục đích từng chức năng
+├── HUONG_DAN_CHINH_SUA_PBL2.txt              # Tài liệu hướng dẫn cấu trúc & kiểm thử PBL2
+└── build.ps1                                 # Script biên dịch nhanh từ thư mục gốc
 ```
 
 ## 🚀 Hướng dẫn biên dịch và chạy
@@ -40,10 +48,14 @@ Yêu cầu: Đã cài đặt trình biên dịch `g++` (hỗ trợ C++11 trở l
 ```powershell
 .\build.ps1 -Run
 ```
+Biên dịch bản không comment (`PBL/Nhom10`):
+```powershell
+.\build.ps1 -NoComment -Run
+```
 
-### 2. Biên dịch thủ công bằng g++:
+### 2. Biên dịch thủ công bằng `g++`:
 ```powershell
 cd PBL
-g++ -Wall -Wextra -std=c++11 -o main.exe BaiBaoKH.cpp DinhDang.cpp DuLieuFile.cpp LoiNgoaiLe.cpp NhapLieu.cpp Search.cpp Sort.cpp String.cpp TacGia.cpp TapChi.cpp ThongKe.cpp main.cpp
+g++ -std=c++11 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -o main.exe String.cpp TienIch.cpp TacGia.cpp TapChi.cpp BaiBaoKH.cpp Search.cpp Sort.cpp ThongKe.cpp File.cpp main.cpp
 .\main.exe
 ```

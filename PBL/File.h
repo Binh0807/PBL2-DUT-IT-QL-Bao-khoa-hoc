@@ -5,6 +5,7 @@
 #include "BaiBaoKH.h"
 
 // Lop File: quan ly nhap va xuat du lieu trong thu muc records/ (file xuat tu dong them tien to out_)
+// Ho tro sao luu va khoi phuc du lieu trong bo nho (rollback) neu qua trinh nap file that bai.
 class File
 {
     public:
@@ -16,40 +17,17 @@ class File
         static bool kiemTraThieuThongTinTruocKhiLuu(bool checkTG, bool checkTC, bool checkBB,
                                                     BaiBaoKH* const* dsBB = nullptr, int soBB = 0);
 
-        // Nap / xuat tung loai file doc lap
+        // Nap tung loai file doc lap (co bao ve rollback du lieu cu neu doc that bai)
         static int docTacGiaTuFile(const String& tenFile, bool thayThe = true, bool boQuaTrung = false, bool hoiTuongTac = false);
         static int docTapChiTuFile(const String& tenFile, bool thayThe = true, bool boQuaTrung = false, bool hoiTuongTac = false);
         static int docBaiBaoTuFile(const String& tenFile, bool thayThe = true, bool boQuaTrung = false, bool hoiTuongTac = false);
-        static int docFileTacGia(const String& tenFile, bool thayThe = true, bool boQuaTrung = false, bool hoiTuongTac = false)
-        {
-            return docTacGiaTuFile(tenFile, thayThe, boQuaTrung, hoiTuongTac);
-        }
-        static int docFileTapChi(const String& tenFile, bool thayThe = true, bool boQuaTrung = false, bool hoiTuongTac = false)
-        {
-            return docTapChiTuFile(tenFile, thayThe, boQuaTrung, hoiTuongTac);
-        }
-        static int docFileBaiBao(const String& tenFile, bool thayThe = true, bool boQuaTrung = false, bool hoiTuongTac = false)
-        {
-            return docBaiBaoTuFile(tenFile, thayThe, boQuaTrung, hoiTuongTac);
-        }
-        static int docHeThong(const String& fileTG, const String& fileTC, const String& fileBB);
 
-        static int xuatTacGia(const String& tenFile);
-        static int xuatTapChi(const String& tenFile);
-        static int xuatBaiBao(const String& tenFile);
+        // Nap / luu toan bo he thong theo bo 3 file doc lap (tacgia, tapchi, baibao)
+        static int docHeThong(const String& fileTG, const String& fileTC, const String& fileBB);
         static int xuatHeThong(const String& fileTG, const String& fileTC, const String& fileBB);
 
-        // Nap / xuat 1 file kich ban tong hop (ho tro ca dinh dang Key: Value moi lan dinh dang '|' cu)
-        static int docFile(const String& tenFile);
-        static int themTuFile(const String& tenFile, bool boQuaTrung = false, bool hoiTuongTac = true);
-        static int xuatFile(const String& tenFile);
+        // Xuat danh sach bai bao da loc (kem tac gia & tap chi lien quan) ra file trong records/
         static int xuatDanhSach(const String& tenFile, BaiBaoKH* const* ds, int soLuong);
-
-        // Xuat cac file bao cao thong ke (records/out_*_statistics.txt)
-        static void xuatBaoCaoTacGia(const String& tenFile = "records/out_tacgia_statistics.txt");
-        static void xuatBaoCaoTapChi(const String& tenFile = "records/out_tapchi_statistics.txt");
-        static void xuatBaoCaoBaiBao(const String& tenFile = "records/out_baibao_statistics.txt");
-        static void xuatTatCaBaoCao();
 };
 
 #endif

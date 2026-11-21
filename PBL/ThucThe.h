@@ -1,6 +1,8 @@
 #ifndef THUCTHE_H
 #define THUCTHE_H
 
+#include "String.h"
+
 // Lop ThucThe: lop co so (abstract) cua moi doi tuong du lieu (Nguoi, TacGia, TapChi, BaiBaoKH).
 // Chua thuoc tinh chung MaDinhDanh (khoa chinh) de cac doi tuong lien ket voi nhau qua ma.
 // Cac ham ao thuan tuy (= 0) bat buoc lop con cai dat -> da hinh: thao tac qua con tro/tham chieu ThucThe.

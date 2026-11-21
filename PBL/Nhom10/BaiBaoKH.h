@@ -15,8 +15,11 @@ enum TieuChi { THEO_MA = 1, THEO_TEN, THEO_MATACGIA, THEO_MATAPCHI, THEO_TENTAPC
 
 class BaiBaoKH : public ThucThe
 {
-    protected:
+    private:
         String TenBaiBao;
+        String maTapChi;
+        int soxuatban;
+        int tapxuatban;
         int namxuatban;
         String* dsMaTacGia;
         String* dsVaiTro;
@@ -31,9 +34,9 @@ class BaiBaoKH : public ThucThe
         void giaiPhong();
         void sao(const BaiBaoKH& other);
         void nhapMotTacGia(bool xacNhanTruocKhiLuu);
-        void nhapThongTinChung(const String& maSanCo = "");
         void inDanhSachTacGiaChiTiet() const;
 
+        static String chonHoacTaoMaTapChi(const String& loiNhac);
         static BaiBaoKH* taoNut(const BaiBaoKH& bb);
         static void kiemTra(const BaiBaoKH& bb);
         static void goBo(BaiBaoKH* target);
@@ -46,15 +49,21 @@ class BaiBaoKH : public ThucThe
 
     public:
         BaiBaoKH();
-        BaiBaoKH(String maBaiBao, String tenBaiBao, int namXB,
+        BaiBaoKH(String maBaiBao, String tenBaiBao, const String& maTC,
+                 int soXB, int tapXB, int namXB,
                  const String* dsMaTG, const String* dsVT, int soLuongTacGia);
         BaiBaoKH(const BaiBaoKH& other);
         BaiBaoKH& operator=(const BaiBaoKH& other);
-        virtual ~BaiBaoKH() override;
+        ~BaiBaoKH() override;
 
         String getMaBaiBao() const;
         String getTenBaiBao() const;
+        String getMaTapChi() const;
+        int getSoxuatban() const;
+        int getTapxuatban() const;
         int getNamxuatban() const;
+        const TapChi* getTapChi() const;
+        String getTenTapChiTomTat() const;
         int getSoTacGia() const;
         const String& getMaTacGia(int i) const;
         const String& getVaiTro(int i) const;
@@ -65,9 +74,13 @@ class BaiBaoKH : public ThucThe
         String getDanhSachTenTacGia() const;
         String getChuoiTacGiaGhiFile() const;
         BaiBaoKH* getNext() const;
+        void setNext(BaiBaoKH* n) { next = n; }
 
         void setMaBaiBao(const String& maBaiBao);
         void setTenBaiBao(const String& tenBaiBao);
+        void setMaTapChi(const String& maTC);
+        void setSoxuatban(int soXB);
+        void setTapxuatban(int tapXB);
         void setNamxuatban(int namXB);
 
         void addTacGia(const String& maTG, const String& vaiTro = "Dong tac gia");
@@ -76,23 +89,16 @@ class BaiBaoKH : public ThucThe
         void removeTacGia(const String& maTacGia);
         void suaVaiTroTacGia(const String& maTacGia);
 
-        virtual String getLoaiBaiBao() const = 0;
-        virtual String getMaTapChi() const { return ""; }
-        virtual int getSoxuatban() const { return 0; }
-        virtual int getTapxuatban() const { return 0; }
-        virtual const TapChi* getTapChi() const { return nullptr; }
-        virtual String getTenHoiNghi() const { return ""; }
-        virtual String getDiaDiem() const { return ""; }
-        virtual String getHangCore() const { return ""; }
-        virtual String getNoiCongBoTomTat() const = 0;
-        virtual String danhSachTruongThieu() const = 0;
+        String danhSachTruongThieu() const;
         bool coThieuThongTin() const;
         void canhBaoThieuThongTin() const;
-        virtual BaiBaoKH* clone() const = 0;
+
+        void Nhapthongtin() override;
+        void Xuatthongtin() const override;
+        void Suathongtin() override;
+        String toDong() const override;
 
         void xuatDong(int stt) const;
-
-        static BaiBaoKH* taoBaiBaoTuBanPhim();
 
         static int demBaiBaoCuaTacGia(const String& maTG);
         static String danhSachMaBaiBaoCuaTacGia(const String& maTG);
@@ -127,7 +133,28 @@ class BaiBaoKH : public ThucThe
         static void printFooter();
 };
 
-#include "BaiBaoTapChi.h"
-#include "BaiBaoHoiNghi.h"
+class QuanLyBaiBao
+{
+    public:
+        static int soLuong();
+        static bool rong();
+        static BaiBaoKH* dau();
+        static BaiBaoKH* cuoi();
+
+        static BaiBaoKH* timTheoMa(const String& maBaiBao);
+        static void themDau(const BaiBaoKH& bb);
+        static void themCuoi(const BaiBaoKH& bb);
+        static void chenTaiViTri(int k, const BaiBaoKH& bb);
+        static void ghiDeHoacThem(const BaiBaoKH& bb);
+
+        static void xoaDau();
+        static void xoaCuoi();
+        static void xoaTaiViTri(int k);
+        static void xoaTheoMa(const String& maBaiBao);
+        static void suaTheoMa(const String& maBaiBao);
+        static void xoaTatCa();
+
+        static void inDanhSach();
+};
 
 #endif

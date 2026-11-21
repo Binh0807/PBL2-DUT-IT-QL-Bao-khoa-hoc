@@ -10,11 +10,13 @@ class ThongKe;
 class File;
 class QuanLyTapChi;
 
-// Lop TapChi: lop co so truu tuong (ke thua ThucThe) cho TapChiQuocTe va TapChiTrongNuoc.
+// Lop TapChi: ke thua ThucThe, quan ly thong tin tap chi / an pham (TenTapChi, LoaiTapChi, NXB)
+// va danh sach lien ket don TapChi (head, tail, size).
 class TapChi : public ThucThe
 {
-    protected:
+    private:
         String TenTapChi;
+        String LoaiTapChi;
         String NXB;
         TapChi* next;
 
@@ -27,8 +29,7 @@ class TapChi : public ThucThe
         static void goBo(TapChi* target);
         static void chenSau(TapChi* cur, const TapChi& tc);
 
-        void nhapThongTinChung(const String& maSanCo = "");
-        void suaThongTinChung();
+        void nhapChiTiet();
 
         friend class Search;
         friend class Sort;
@@ -38,34 +39,35 @@ class TapChi : public ThucThe
 
     public:
         TapChi();
-        TapChi(String maTapChi, String tenTapChi, String nxb);
+        TapChi(String maTapChi, String tenTapChi, String loaiTapChi, String nxb);
         TapChi(const TapChi& other);
         TapChi& operator=(const TapChi& other);
-        virtual ~TapChi() override;
+        ~TapChi() override;
 
         String getMaTapChi() const;
         String getTenTapChi() const;
+        String getLoaiTapChi() const;
         String getNXB() const;
         TapChi* getNext() const;
         void setNext(TapChi* n) { next = n; }
 
         void setMaTapChi(String maTapChi);
         void setTenTapChi(String tenTapChi);
+        void setLoaiTapChi(String loaiTapChi);
         void setNXB(String nxb);
 
-        virtual String getPhanLoai() const = 0;
-        virtual String getLoaiTapChi() const = 0;
-        virtual String getThongTinXepHang() const = 0;
-        virtual String getThongTinDacThu() const { return getThongTinXepHang(); }
-        virtual String danhSachTruongThieu() const = 0;
+        void nhapThongTinVoiMa(const String& maTapChi);
+        String danhSachTruongThieu() const;
         bool coThieuThongTin() const;
         void canhBaoThieuThongTin() const;
-        virtual TapChi* clone() const = 0;
 
         void xuatChiTietKemBaiBao() const;
         void xuatDong(int stt) const;
 
-        static TapChi* taoTapChiTuBanPhim(const String& maSanCo = "");
+        void Nhapthongtin() override;
+        void Xuatthongtin() const override;
+        void Suathongtin() override;
+        String toDong() const override;
 
         static int getSize();
         static bool isEmpty();
@@ -93,7 +95,30 @@ class TapChi : public ThucThe
         static void printFooter();
 };
 
-#include "TapChiQuocTe.h"
-#include "TapChiTrongNuoc.h"
+// Lop QuanLyTapChi: quan ly danh sach va cac thao tac tim kiem, them, sua, xoa cho TapChi
+class QuanLyTapChi
+{
+    public:
+        static int soLuong();
+        static bool rong();
+        static TapChi* dau();
+        static TapChi* cuoi();
+
+        static TapChi* timTheoMa(const String& maTapChi);
+        static void themDau(const TapChi& tc);
+        static void themCuoi(const TapChi& tc);
+        static void chenTaiViTri(int k, const TapChi& tc);
+        static void ghiDeHoacThem(const TapChi& tc);
+
+        static void xoaDau();
+        static void xoaCuoi();
+        static void xoaTaiViTri(int k);
+        static void xoaTheoMa(const String& maTapChi);
+        static void suaTheoMa(const String& maTapChi);
+        static void xoaTatCa();
+
+        static void inTomTatMa();
+        static void inDanhSach();
+};
 
 #endif

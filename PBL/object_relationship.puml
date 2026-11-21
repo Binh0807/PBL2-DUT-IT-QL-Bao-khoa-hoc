@@ -22,37 +22,25 @@ entity "TACGIA" as TACGIA {
   SoDienThoai : string
   DiaChi : string
   .. Quy tac lien he ..
-  It nhat 1 kenh (Email / SDT / DiaChi)
+  Email / SDT / DiaChi linh hoat
 }
 
 entity "TAPCHI" as TAPCHI {
   * MaDinhDanh : string <<PK>>
   --
-  * PhanLoai : string  {QUOCTE | TRONGNUOC}
   * TenTapChi : string
+  * LoaiTapChi : string  {Tap chi | Hoi nghi}
   * NXB : string
-  -- Nhanh TapChiQuocTe --
-  ChiMuc : string       {ISI | Scopus}
-  Quartile : string     {Q1 | Q2 | Q3 | Q4}
-  ImpactFactor : string {IF}
-  -- Nhanh TapChiTrongNuoc --
-  Nganh : string        {Xet duyet GS/PGS}
 }
 
 entity "BAIBAOKH" as BAIBAOKH {
   * MaDinhDanh : string <<PK>>
   --
-  * LoaiBaiBao : string {TAPCHI | HOINGHI}
   * TenBaiBao : string
-  * NamXuatBan : int
-  -- Nhanh BaiBaoTapChi --
-  maTapChi : string     <<FK>>
-  soxuatban : int
-  tapxuatban : int
-  -- Nhanh BaiBaoHoiNghi --
-  TenHoiNghi : string
-  DiaDiem : string
-  HangCore : string    {CORE A* | CORE A | ...}
+  * maTapChi : string     <<FK>>
+  * soxuatban : int
+  * tapxuatban : int
+  * namxuatban : int
 }
 
 entity "THAM_GIA_BAIBAO" as THAM_GIA {
@@ -72,13 +60,6 @@ TAPCHI ||--o{ BAIBAOKH : "dang tai (maTapChi)\n[0..N]"
 BAIBAOKH ||--|{ THAM_GIA : "duoc viet boi\n[1..N]"
 TACGIA ||--o{ THAM_GIA : "dong gop\n[0..N]"
 
-note bottom of BAIBAOKH
-  <b>Rang buoc toan ven tham chieu:</b>
-  * <b>BaiBaoTapChi:</b> bat buoc maTapChi ton tai trong TAPCHI.
-  * <b>BaiBaoHoiNghi:</b> khong dung maTapChi.
-  * <b>soTacGia >= 1:</b> 1 bai bao bat buoc co it nhat 1 tac gia.
-end note
-
 note bottom of THAM_GIA
   <b>Cai dat thuc te trong C++:</b>
   * Thuc the THAM_GIA_BAIBAO duoc to chuc ben trong BaiBaoKH
@@ -89,9 +70,8 @@ end note
 
 note right of TACGIA
   <b>Rang buoc xoa (Defense in Depth):</b>
-  * <b>TacGia::goBo():</b> Chan xoa neu con
-    bai bao tham chieu hoac la tac gia
-    duy nhat cua 1 bai bao.
+  * <b>TacGia::goBo():</b> Chan xoa neu la
+    tac gia duy nhat cua 1 bai bao.
   * <b>TapChi::goBo():</b> Chan xoa neu
     con bai bao tham chieu maTapChi.
 end note

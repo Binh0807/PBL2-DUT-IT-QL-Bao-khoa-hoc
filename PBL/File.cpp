@@ -1,10 +1,7 @@
 #include <stdio.h>
 #include "String.h"
-#include "LoiNgoaiLe.h"
-#include "NhapLieu.h"
-#include "DinhDang.h"
+#include "TienIch.h"
 #include "ThucThe.h"
-#include "Nguoi.h"
 #include "TacGia.h"
 #include "TapChi.h"
 #include "BaiBaoKH.h"
@@ -25,6 +22,89 @@ namespace {
         {
             if (fp) fclose(fp);
         }
+    };
+
+    // Sao luu toan bo du lieu 3 danh sach trong RAM truoc khi doc/nhap file de khoi phuc neu that bai
+    struct SaoLuuBoNho
+    {
+        TacGia** dsTG;
+        int soTG;
+        TapChi** dsTC;
+        int soTC;
+        BaiBaoKH** dsBB;
+        int soBB;
+        bool daCamKet;
+
+        SaoLuuBoNho()
+            : dsTG(nullptr), soTG(TacGia::getSize()),
+              dsTC(nullptr), soTC(TapChi::getSize()),
+              dsBB(nullptr), soBB(BaiBaoKH::getSize()),
+              daCamKet(false)
+        {
+            if (soTG > 0) {
+                dsTG = new TacGia*[static_cast<size_t>(soTG)];
+                for (int i = 0; i < soTG; i++) dsTG[i] = nullptr;
+                int idx = 0;
+                for (TacGia* p = TacGia::getHead(); p && idx < soTG; p = p->getNext()) {
+                    dsTG[idx++] = new TacGia(*p);
+                }
+                soTG = idx;
+            }
+            if (soTC > 0) {
+                dsTC = new TapChi*[static_cast<size_t>(soTC)];
+                for (int i = 0; i < soTC; i++) dsTC[i] = nullptr;
+                int idx = 0;
+                for (TapChi* p = TapChi::getHead(); p && idx < soTC; p = p->getNext()) {
+                    dsTC[idx++] = new TapChi(*p);
+                }
+                soTC = idx;
+            }
+            if (soBB > 0) {
+                dsBB = new BaiBaoKH*[static_cast<size_t>(soBB)];
+                for (int i = 0; i < soBB; i++) dsBB[i] = nullptr;
+                int idx = 0;
+                for (BaiBaoKH* p = BaiBaoKH::getHead(); p && idx < soBB; p = p->getNext()) {
+                    dsBB[idx++] = new BaiBaoKH(*p);
+                }
+                soBB = idx;
+            }
+        }
+
+        bool coDuLieu() const { return soTG > 0 || soTC > 0 || soBB > 0; }
+        void camKet() { daCamKet = true; }
+
+        void khoiPhuc()
+        {
+            if (daCamKet) return;
+            BaiBaoKH::clear();
+            TapChi::clear();
+            TacGia::clear();
+            for (int i = 0; i < soTG; i++) {
+                if (dsTG[i]) TacGia::addLast(*dsTG[i]);
+            }
+            for (int i = 0; i < soTC; i++) {
+                if (dsTC[i]) TapChi::addLast(*dsTC[i]);
+            }
+            for (int i = 0; i < soBB; i++) {
+                if (dsBB[i]) BaiBaoKH::addlast(*dsBB[i]);
+            }
+            daCamKet = true;
+        }
+
+        ~SaoLuuBoNho()
+        {
+            if (!daCamKet) khoiPhuc();
+            for (int i = 0; i < soTG; i++) delete dsTG[i];
+            delete[] dsTG;
+            for (int i = 0; i < soTC; i++) delete dsTC[i];
+            delete[] dsTC;
+            for (int i = 0; i < soBB; i++) delete dsBB[i];
+            delete[] dsBB;
+        }
+
+    private:
+        SaoLuuBoNho(const SaoLuuBoNho&);
+        SaoLuuBoNho& operator=(const SaoLuuBoNho&);
     };
 
     // Sao luu file hien co sang <tenFile>.bak truoc khi ghi de de tranh mat du lieu neu gap loi
@@ -156,20 +236,6 @@ namespace {
         return !key.empty();
     }
 
-    int tachTruongPipe(const String& dong, String* ds, int maxTruong)
-    {
-        int soTruong = 0;
-        int batDau = 0;
-        for (int i = 0; i <= dong.size(); i++) {
-            if (i == dong.size() || dong[i] == '|') {
-                if (soTruong >= maxTruong) return soTruong + 1;
-                ds[soTruong++] = dong.substr(batDau, i - batDau);
-                batDau = i + 1;
-            }
-        }
-        return soTruong;
-    }
-
     int chuyenSoTuyChon(const String& s, const char* tenTruong)
     {
         String t = s.trim();
@@ -215,6 +281,33 @@ namespace {
         }
     }
 
+    bool laKeyTacGia(const String& key)
+    {
+        return key.equalsIgnoreCase("Ma tac gia") || key.equalsIgnoreCase("Ma TG") ||
+               key.equalsIgnoreCase("Ho ten") || key.equalsIgnoreCase("Ten tac gia") ||
+               key.equalsIgnoreCase("Hoc vi") || key.equalsIgnoreCase("Linh vuc") ||
+               key.equalsIgnoreCase("Chuyen nganh") || key.equalsIgnoreCase("Don vi") ||
+               key.equalsIgnoreCase("Don vi cong tac") || key.equalsIgnoreCase("Email") ||
+               key.equalsIgnoreCase("SDT") || key.equalsIgnoreCase("So dien thoai") ||
+               key.equalsIgnoreCase("Dia chi");
+    }
+
+    bool laKeyTapChi(const String& key)
+    {
+        return key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC") ||
+               key.equalsIgnoreCase("Ten tap chi") || key.equalsIgnoreCase("Loai tap chi") ||
+               key.equalsIgnoreCase("Loai TC") || key.equalsIgnoreCase("Nha xuat ban") ||
+               key.equalsIgnoreCase("NXB");
+    }
+
+    bool laKeyBaiBao(const String& key)
+    {
+        return key.equalsIgnoreCase("Ma bai bao") || key.equalsIgnoreCase("Ma BB") ||
+               key.equalsIgnoreCase("Ten bai bao") || key.equalsIgnoreCase("So xuat ban") ||
+               key.equalsIgnoreCase("Tap xuat ban") || key.equalsIgnoreCase("Nam xuat ban") ||
+               key.equalsIgnoreCase("Tac gia");
+    }
+
     struct DanhSachMaNap
     {
         String* ds;
@@ -252,8 +345,11 @@ namespace {
         int cheDoTrungBB;
         String tomTatThieu;
         int soThieu;
+        int tongBanGhi;
 
-        KetQuaNap() : cheDoTrungTG(0), cheDoTrungTC(0), cheDoTrungBB(0), tomTatThieu(""), soThieu(0) {}
+        KetQuaNap()
+            : cheDoTrungTG(0), cheDoTrungTC(0), cheDoTrungBB(0),
+              tomTatThieu(""), soThieu(0), tongBanGhi(0) {}
 
         void ghiNhanThieu(const String& loai, const String& ma, const String& truongThieu)
         {
@@ -282,7 +378,7 @@ namespace {
              << "   2. Giu nguyen du lieu trong DB (bo qua ban ghi trong file)\n"
              << "   3. Ghi de TAT CA cac ma trung tiep theo\n"
              << "   4. Giu nguyen DB cho TAT CA cac ma trung tiep theo\n"
-             << "   0. Dung viec nap file ngay\n";
+             << "   0. Dung viec nap file ngay (huy & giu nguyen du lieu cu)\n";
         int chon = NhapLieu::docSo("   Chon (0..4): ", 0, 4);
         if (chon == 0) throw LoiNgoaiLe::taoHuy();
         if (chon == 1) return 1;
@@ -307,9 +403,13 @@ namespace {
         void luu(bool boQuaTrung, bool hoiTuongTac, int& dem, KetQuaNap& kq)
         {
             if (!dangNhap) return;
-            if (ma.empty()) { reset(); return; }
+            if (ma.trim().empty()) {
+                reset();
+                throw LoiNgoaiLe("Ban ghi Tac gia trong file bi thieu 'Ma tac gia'!");
+            }
             String maChuan = DinhDang::chuanHoaMa(ma, "TG");
             TacGia tgMoi(maChuan, hoTen, donVi, email, sdt, diaChi, hocVi, linhVuc);
+            kq.tongBanGhi++;
             TacGia* cu = TacGia::timID(maChuan);
             if (cu) {
                 if (hoiTuongTac) {
@@ -336,57 +436,44 @@ namespace {
     struct BoDemTapChi
     {
         bool dangNhap;
-        String ma, phanLoai, ten, nxb, chiMuc, quartile, impactFactor, nganh;
+        String ma, ten, loai, nxb;
 
         BoDemTapChi() { reset(); }
         void reset()
         {
             dangNhap = false;
-            ma = phanLoai = ten = nxb = chiMuc = quartile = impactFactor = nganh = "";
+            ma = ten = loai = nxb = "";
         }
 
         void luu(bool boQuaTrung, bool hoiTuongTac, int& dem, KetQuaNap& kq)
         {
             if (!dangNhap) return;
-            if (ma.empty()) { reset(); return; }
+            if (ma.trim().empty()) {
+                reset();
+                throw LoiNgoaiLe("Ban ghi Tap chi trong file bi thieu 'Ma tap chi'!");
+            }
             String maChuan = DinhDang::chuanHoaMa(ma, "TC");
-            TapChi* tcMoi = nullptr;
-            if (phanLoai.equalsIgnoreCase("TRONGNUOC")) {
-                tcMoi = new TapChiTrongNuoc(maChuan, ten, nxb, nganh);
-            } else {
-                tcMoi = new TapChiQuocTe(maChuan, ten, nxb, chiMuc, quartile, impactFactor);
-            }
-            try {
-                TapChi* cu = TapChi::timID(maChuan);
-                if (cu) {
-                    if (hoiTuongTac) {
-                        int quyetDinh = hoiGhiDeKhiTrung("Tap chi", maChuan, *cu, *tcMoi, kq.cheDoTrungTC);
-                        if (quyetDinh == 0) {
-                            delete tcMoi;
-                            reset();
-                            return;
-                        }
-                        TapChi::ghiDeHoacThem(*tcMoi);
-                        kq.ghiNhanThieu("TC", maChuan, tcMoi->danhSachTruongThieu());
-                        kq.dsTC.them(maChuan);
-                        dem++;
-                        delete tcMoi;
-                        reset();
-                        return;
-                    }
-                    delete tcMoi;
-                    if (boQuaTrung) { reset(); return; }
-                    throw LoiNgoaiLe(String("Ma tap chi '") + maChuan + "' bi trung trong file");
+            TapChi tcMoi(maChuan, ten, loai, nxb);
+            kq.tongBanGhi++;
+            TapChi* cu = TapChi::timID(maChuan);
+            if (cu) {
+                if (hoiTuongTac) {
+                    int quyetDinh = hoiGhiDeKhiTrung("Tap chi", maChuan, *cu, tcMoi, kq.cheDoTrungTC);
+                    if (quyetDinh == 0) { reset(); return; }
+                    TapChi::ghiDeHoacThem(tcMoi);
+                    kq.ghiNhanThieu("TC", maChuan, tcMoi.danhSachTruongThieu());
+                    kq.dsTC.them(maChuan);
+                    dem++;
+                    reset();
+                    return;
                 }
-                TapChi::addLast(*tcMoi);
-                if (hoiTuongTac) kq.ghiNhanThieu("TC", maChuan, tcMoi->danhSachTruongThieu());
-                kq.dsTC.them(maChuan);
-                dem++;
-                delete tcMoi;
-            } catch (...) {
-                delete tcMoi;
-                throw;
+                if (boQuaTrung) { reset(); return; }
+                throw LoiNgoaiLe(String("Ma tap chi '") + maChuan + "' bi trung trong file");
             }
+            TapChi::addLast(tcMoi);
+            if (hoiTuongTac) kq.ghiNhanThieu("TC", maChuan, tcMoi.danhSachTruongThieu());
+            kq.dsTC.them(maChuan);
+            dem++;
             reset();
         }
     };
@@ -394,8 +481,7 @@ namespace {
     struct BoDemBaiBao
     {
         bool dangNhap;
-        String ma, loaiBB, ten, maTC, soStr, tapStr, namStr;
-        String tenHoiNghi, diaDiem, hangCore;
+        String ma, ten, maTC, soStr, tapStr, namStr;
         String dsMaTG[64];
         String dsVaiTro[64];
         int soTG;
@@ -404,8 +490,7 @@ namespace {
         void reset()
         {
             dangNhap = false;
-            ma = loaiBB = ten = maTC = soStr = tapStr = namStr = "";
-            tenHoiNghi = diaDiem = hangCore = "";
+            ma = ten = maTC = soStr = tapStr = namStr = "";
             soTG = 0;
         }
 
@@ -444,32 +529,30 @@ namespace {
             }
         }
 
-        void xuLyThieuThamChieu(const String& maChuan, bool laHoiNghi, KetQuaNap& kq)
+        void xuLyThieuThamChieu(const String& maChuan, KetQuaNap& kq)
         {
-            if (!laHoiNghi) {
-                String maTCChuan = maTC.empty() ? String("") : DinhDang::chuanHoaMa(maTC, "TC");
-                if (maTCChuan.empty() || !TapChi::timID(maTCChuan)) {
-                    if (maTCChuan.empty()) {
-                        DinhDang::inCanhBao(String("Bai bao tap chi '") + maChuan + "' trong file chua co thong tin Tap chi!");
-                    } else {
-                        DinhDang::inCanhBao(String("Bai bao '") + maChuan + "' tham chieu Ma tap chi '" +
-                                            maTCChuan + "' chua co trong DB!");
-                    }
-                    if (NhapLieu::xacNhan("Ban co muon nhap thong tin Tap chi nay (chuong trinh tu gan ma) ngay khong?")) {
-                        String maGan = maTCChuan.empty() ? sinhMaTapChiTuDong() : maTCChuan;
-                        DinhDang::inThongTin(String("-> Chuong trinh tu dong gan ma Tap chi: ") + maGan);
-                        TapChi* tcMoi = TapChi::taoTapChiTuBanPhim(maGan);
-                        TapChi::addLast(*tcMoi);
-                        delete tcMoi;
-                        kq.dsTC.them(maGan);
-                        maTC = maGan;
-                        DinhDang::inThanhCong(String("Da them Tap chi '") + maGan + "' vao DB.");
-                    } else {
-                        maTC = maTCChuan;
-                    }
+            String maTCChuan = maTC.empty() ? String("") : DinhDang::chuanHoaMa(maTC, "TC");
+            if (maTCChuan.empty() || !TapChi::timID(maTCChuan)) {
+                if (maTCChuan.empty()) {
+                    DinhDang::inCanhBao(String("Bai bao '") + maChuan + "' trong file chua co thong tin Tap chi!");
+                } else {
+                    DinhDang::inCanhBao(String("Bai bao '") + maChuan + "' tham chieu Ma tap chi '" +
+                                        maTCChuan + "' chua co trong DB!");
+                }
+                if (NhapLieu::xacNhan("Ban co muon nhap thong tin Tap chi nay (chuong trinh tu gan ma) ngay khong?")) {
+                    String maGan = maTCChuan.empty() ? sinhMaTapChiTuDong() : maTCChuan;
+                    DinhDang::inThongTin(String("-> Chuong trinh tu dong gan ma Tap chi: ") + maGan);
+                    TapChi tcMoi;
+                    tcMoi.nhapThongTinVoiMa(maGan);
+                    TapChi::addLast(tcMoi);
+                    kq.dsTC.them(maGan);
+                    maTC = maGan;
+                    DinhDang::inThanhCong(String("Da them Tap chi '") + maGan + "' vao DB.");
                 } else {
                     maTC = maTCChuan;
                 }
+            } else {
+                maTC = maTCChuan;
             }
 
             if (soTG == 0) {
@@ -508,13 +591,17 @@ namespace {
         void luu(bool boQuaTrung, bool hoiTuongTac, int& dem, KetQuaNap& kq)
         {
             if (!dangNhap) return;
-            if (ma.empty()) { reset(); return; }
+            if (ma.trim().empty()) {
+                reset();
+                throw LoiNgoaiLe("Ban ghi Bai bao trong file bi thieu 'Ma bai bao'!");
+            }
             String maChuan = DinhDang::chuanHoaMa(ma, "BB");
             int namXB = chuyenSoTuyChon(namStr, "nam xuat ban");
-            bool laHoiNghi = loaiBB.equalsIgnoreCase("HOINGHI") || (!tenHoiNghi.empty() && maTC.empty());
+            int soXB = chuyenSoTuyChon(soStr, "so xuat ban");
+            int tapXB = chuyenSoTuyChon(tapStr, "tap xuat ban");
 
             if (hoiTuongTac) {
-                xuLyThieuThamChieu(maChuan, laHoiNghi, kq);
+                xuLyThieuThamChieu(maChuan, kq);
             } else {
                 for (int i = 0; i < soTG; i++) {
                     if (!TacGia::timID(dsMaTG[i])) {
@@ -522,119 +609,39 @@ namespace {
                                          dsMaTG[i] + "' chua co trong danh sach TacGia");
                     }
                 }
-                if (!laHoiNghi && !maTC.empty() && !TapChi::timID(maTC)) {
-                    throw LoiNgoaiLe(String("Bai bao '") + maChuan + "' tham chieu Ma tap chi '" +
-                                     maTC + "' chua co trong danh sach TapChi");
-                }
-            }
-
-            BaiBaoKH* bbMoi = nullptr;
-            if (laHoiNghi) {
-                bbMoi = new BaiBaoHoiNghi(maChuan, ten, namXB, tenHoiNghi, diaDiem, hangCore, dsMaTG, dsVaiTro, soTG);
-            } else {
-                int soXB = chuyenSoTuyChon(soStr, "so xuat ban");
-                int tapXB = chuyenSoTuyChon(tapStr, "tap xuat ban");
-                bbMoi = new BaiBaoTapChi(maChuan, ten, maTC, soXB, tapXB, namXB, dsMaTG, dsVaiTro, soTG);
-            }
-
-            try {
-                BaiBaoKH* cu = BaiBaoKH::timID(maChuan);
-                if (cu) {
-                    if (hoiTuongTac) {
-                        int quyetDinh = hoiGhiDeKhiTrung("Bai bao", maChuan, *cu, *bbMoi, kq.cheDoTrungBB);
-                        if (quyetDinh == 0) {
-                            delete bbMoi;
-                            reset();
-                            return;
-                        }
-                        BaiBaoKH::ghiDeHoacThem(*bbMoi);
-                        kq.ghiNhanThieu("BB", maChuan, bbMoi->danhSachTruongThieu());
-                        kq.dsBB.them(maChuan);
-                        dem++;
-                        delete bbMoi;
-                        reset();
-                        return;
+                if (!maTC.empty()) {
+                    maTC = DinhDang::chuanHoaMa(maTC, "TC");
+                    if (!TapChi::timID(maTC)) {
+                        throw LoiNgoaiLe(String("Bai bao '") + maChuan + "' tham chieu Ma tap chi '" +
+                                         maTC + "' chua co trong danh sach TapChi");
                     }
-                    delete bbMoi;
-                    if (boQuaTrung) { reset(); return; }
-                    throw LoiNgoaiLe(String("Ma bai bao '") + maChuan + "' bi trung trong file");
                 }
-                BaiBaoKH::addlast(*bbMoi);
-                if (hoiTuongTac) kq.ghiNhanThieu("BB", maChuan, bbMoi->danhSachTruongThieu());
-                kq.dsBB.them(maChuan);
-                dem++;
-                delete bbMoi;
-            } catch (...) {
-                delete bbMoi;
-                throw;
             }
+
+            BaiBaoKH bbMoi(maChuan, ten, maTC, soXB, tapXB, namXB, dsMaTG, dsVaiTro, soTG);
+            kq.tongBanGhi++;
+            BaiBaoKH* cu = BaiBaoKH::timID(maChuan);
+            if (cu) {
+                if (hoiTuongTac) {
+                    int quyetDinh = hoiGhiDeKhiTrung("Bai bao", maChuan, *cu, bbMoi, kq.cheDoTrungBB);
+                    if (quyetDinh == 0) { reset(); return; }
+                    BaiBaoKH::ghiDeHoacThem(bbMoi);
+                    kq.ghiNhanThieu("BB", maChuan, bbMoi.danhSachTruongThieu());
+                    kq.dsBB.them(maChuan);
+                    dem++;
+                    reset();
+                    return;
+                }
+                if (boQuaTrung) { reset(); return; }
+                throw LoiNgoaiLe(String("Ma bai bao '") + maChuan + "' bi trung trong file");
+            }
+            BaiBaoKH::addlast(bbMoi);
+            if (hoiTuongTac) kq.ghiNhanThieu("BB", maChuan, bbMoi.danhSachTruongThieu());
+            kq.dsBB.them(maChuan);
+            dem++;
             reset();
         }
     };
-
-    void napDongPipeCu(const String* tr, int soTr, BaiBaoTapChi& bbPipe, bool& dangDocPipe,
-                       bool boQuaTrung, bool hoiTuongTac, int& demBB, KetQuaNap& kq)
-    {
-        if (soTr == 9 || soTr == 10) {
-            if (dangDocPipe) {
-                BaiBaoKH* cu = BaiBaoKH::timID(bbPipe.getMaBaiBao());
-                if (!cu) {
-                    BaiBaoKH::addlast(bbPipe);
-                    kq.dsBB.them(bbPipe.getMaBaiBao());
-                    demBB++;
-                } else if (hoiTuongTac) {
-                    if (hoiGhiDeKhiTrung("Bai bao", bbPipe.getMaBaiBao(), *cu, bbPipe, kq.cheDoTrungBB) == 1) {
-                        BaiBaoKH::ghiDeHoacThem(bbPipe);
-                        kq.dsBB.them(bbPipe.getMaBaiBao());
-                        demBB++;
-                    }
-                } else if (!boQuaTrung) {
-                    throw LoiNgoaiLe(String("Ma bai bao '") + bbPipe.getMaBaiBao() + "' da ton tai");
-                }
-                dangDocPipe = false;
-            }
-            String maTC = DinhDang::chuanHoaMa(tr[2].trim(), "TC");
-            if (!TapChi::timID(maTC)) {
-                String loaiTC = tr[4].trim();
-                int gach = -1;
-                for (int i = 0; i < loaiTC.size(); i++) if (loaiTC[i] == '-') { gach = i; break; }
-                String chiMuc = gach > 0 ? loaiTC.substr(0, gach) : loaiTC;
-                String quartile = (gach >= 0 && gach + 1 < loaiTC.size()) ? loaiTC.substr(gach + 1, loaiTC.size() - gach - 1) : String("Q1");
-                TapChiQuocTe tc(maTC, tr[3].trim(), tr[5].trim(), chiMuc, quartile, "");
-                TapChi::addLast(tc);
-                kq.dsTC.them(maTC);
-            }
-            int soXB = chuyenSoTuyChon(tr[6], "so xuat ban");
-            int tapXB = chuyenSoTuyChon(tr[7], "tap xuat ban");
-            int namXB = chuyenSoTuyChon(tr[8], "nam xuat ban");
-            bbPipe = BaiBaoTapChi();
-            bbPipe.setMaBaiBao(DinhDang::chuanHoaMa(tr[0].trim(), "BB"));
-            bbPipe.setTenBaiBao(tr[1].trim());
-            bbPipe.setMaTapChi(maTC);
-            bbPipe.setSoxuatban(soXB);
-            bbPipe.setTapxuatban(tapXB);
-            bbPipe.setNamxuatban(namXB);
-            dangDocPipe = true;
-        } else if (soTr == 6 || soTr == 4) {
-            if (!dangDocPipe) throw LoiNgoaiLe("Dong tac gia khong thuoc bai bao nao");
-            String maTG = DinhDang::chuanHoaMa(tr[0].trim(), "TG");
-            String hocVi = (soTr == 6) ? tr[4].trim() : String("");
-            String vaiTro = (soTr == 6 && !tr[5].trim().empty()) ? tr[5].trim() : String("Dong tac gia");
-            if (!TacGia::timID(maTG)) {
-                String tr2 = tr[2].trim();
-                String tr3 = tr[3].trim();
-                String email = "", sdt = "", diaChi = "", donVi = "";
-                if (tr3.hasChar('@')) { donVi = tr2; email = tr3; }
-                else if (tr2.hasChar('@')) { email = tr2; donVi = tr3; }
-                else if (Nguoi::laSDTHopLe(tr3)) { donVi = tr2; sdt = tr3; }
-                else { donVi = tr2; diaChi = tr3; }
-                TacGia tg(maTG, tr[1].trim(), donVi, email, sdt, diaChi, hocVi, "");
-                TacGia::addLast(tg);
-                kq.dsTG.them(maTG);
-            }
-            bbPipe.themTacGia(maTG, vaiTro);
-        }
-    }
 
     void inDanhSachMoiNap(const KetQuaNap& kq)
     {
@@ -671,22 +678,20 @@ namespace {
         if (kq.dsTG.soLuong == 0 && kq.dsTC.soLuong == 0 && kq.dsBB.soLuong == 0) {
             DinhDang::inCanhBao("Khong co doi tuong moi nao duoc nap them.");
         } else if (kq.soThieu > 0) {
-            // Chi in duy nhat 1 canh bao tong hop cho tat ca du lieu vua nap bi thieu truong
             DinhDang::inCanhBao(String("Co ") + String::fromInt(kq.soThieu) +
                                 " doi tuong vua nap chua day du thong tin: " + kq.tomTatThieu);
         }
     }
 
     int docNoiDungFile(const String& tenFile, const String& phanMacDinh,
-                       bool boQuaTrung, bool chiDemBB, bool hoiTuongTac, bool khoaLoai)
+                       bool boQuaTrung, bool chiDemBB, bool hoiTuongTac,
+                       bool khoaLoai, int* outTongBanGhi = nullptr)
     {
         TapTin f(tenFile, "r");
         String phan = phanMacDinh;
         BoDemTacGia tgTam;
         BoDemTapChi tcTam;
         BoDemBaiBao bbTam;
-        BaiBaoTapChi bbPipe;
-        bool dangDocPipe = false;
         int demTG = 0, demTC = 0, demBB = 0;
         KetQuaNap kq;
 
@@ -719,121 +724,108 @@ namespace {
             }
 
             String key, val;
-            if (tachKeyValue(s, key, val)) {
-                if (phan == "tacgia" || (phan.empty() && (key.equalsIgnoreCase("Ma tac gia") || key.equalsIgnoreCase("Ma TG")))) {
-                    if (khoaLoai && phanMacDinh != "tacgia") {
-                        throw LoiNgoaiLe(String("Dong du lieu Tac gia khong hop le trong file don le '") + phanMacDinh + "'");
-                    }
-                    phan = "tacgia";
-                    if (key.equalsIgnoreCase("Ma tac gia") || key.equalsIgnoreCase("Ma TG") || key.equalsIgnoreCase("Ma")) {
-                        if (tgTam.dangNhap) tgTam.luu(boQuaTrung, hoiTuongTac, demTG, kq);
-                        tgTam.dangNhap = true;
-                        tgTam.ma = val;
-                    } else if (key.equalsIgnoreCase("Ho ten") || key.equalsIgnoreCase("Ten tac gia")) {
-                        tgTam.hoTen = val;
-                    } else if (key.equalsIgnoreCase("Hoc vi")) {
-                        tgTam.hocVi = val;
-                    } else if (key.equalsIgnoreCase("Linh vuc") || key.equalsIgnoreCase("Chuyen nganh")) {
-                        tgTam.linhVuc = val;
-                    } else if (key.equalsIgnoreCase("Don vi") || key.equalsIgnoreCase("Don vi cong tac")) {
-                        tgTam.donVi = val;
-                    } else if (key.equalsIgnoreCase("Email")) {
-                        tgTam.email = val;
-                    } else if (key.equalsIgnoreCase("SDT") || key.equalsIgnoreCase("So dien thoai")) {
-                        tgTam.sdt = val;
-                    } else if (key.equalsIgnoreCase("Dia chi")) {
-                        tgTam.diaChi = val;
-                    }
-                } else if (phan == "tapchi" || (phan.empty() && (key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC")))) {
-                    if (khoaLoai && phanMacDinh != "tapchi") {
-                        throw LoiNgoaiLe(String("Dong du lieu Tap chi khong hop le trong file don le '") + phanMacDinh + "'");
-                    }
-                    phan = "tapchi";
-                    if (key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC") || key.equalsIgnoreCase("Ma")) {
-                        if (tcTam.dangNhap) tcTam.luu(boQuaTrung, hoiTuongTac, demTC, kq);
-                        tcTam.dangNhap = true;
-                        tcTam.ma = val;
-                    } else if (key.equalsIgnoreCase("Phan loai") || key.equalsIgnoreCase("Loai hinh")) {
-                        tcTam.phanLoai = val;
-                    } else if (key.equalsIgnoreCase("Ten tap chi")) {
-                        tcTam.ten = val;
-                    } else if (key.equalsIgnoreCase("Nha xuat ban") || key.equalsIgnoreCase("NXB")) {
-                        tcTam.nxb = val;
-                    } else if (key.equalsIgnoreCase("Chi muc")) {
-                        tcTam.chiMuc = val;
-                    } else if (key.equalsIgnoreCase("Quartile")) {
-                        tcTam.quartile = val;
-                    } else if (key.equalsIgnoreCase("Impact Factor") || key.equalsIgnoreCase("IF")) {
-                        tcTam.impactFactor = val;
-                    } else if (key.equalsIgnoreCase("Nganh") || key.equalsIgnoreCase("Nganh xet duyet")) {
-                        tcTam.nganh = val;
-                    }
-                } else if (phan == "baibao" || (phan.empty() && (key.equalsIgnoreCase("Ma bai bao") || key.equalsIgnoreCase("Ma BB")))) {
-                    if (khoaLoai && phanMacDinh != "baibao") {
-                        throw LoiNgoaiLe(String("Dong du lieu Bai bao khong hop le trong file don le '") + phanMacDinh + "'");
-                    }
-                    phan = "baibao";
-                    if (key.equalsIgnoreCase("Ma bai bao") || key.equalsIgnoreCase("Ma BB") || key.equalsIgnoreCase("Ma")) {
-                        if (bbTam.dangNhap) bbTam.luu(boQuaTrung, hoiTuongTac, demBB, kq);
-                        bbTam.dangNhap = true;
-                        bbTam.ma = val;
-                    } else if (key.equalsIgnoreCase("Loai bai bao") || key.equalsIgnoreCase("Loai BB")) {
-                        bbTam.loaiBB = val;
-                    } else if (key.equalsIgnoreCase("Ten bai bao")) {
-                        bbTam.ten = val;
-                    } else if (key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC")) {
-                        bbTam.maTC = val;
-                    } else if (key.equalsIgnoreCase("So xuat ban")) {
-                        bbTam.soStr = val;
-                    } else if (key.equalsIgnoreCase("Tap xuat ban")) {
-                        bbTam.tapStr = val;
-                    } else if (key.equalsIgnoreCase("Ten hoi nghi")) {
-                        bbTam.tenHoiNghi = val;
-                    } else if (key.equalsIgnoreCase("Dia diem") || key.equalsIgnoreCase("Dia diem to chuc")) {
-                        bbTam.diaDiem = val;
-                    } else if (key.equalsIgnoreCase("Hang hoi nghi") || key.equalsIgnoreCase("Hang CORE")) {
-                        bbTam.hangCore = val;
-                    } else if (key.equalsIgnoreCase("Nam xuat ban")) {
-                        bbTam.namStr = val;
-                    } else if (key.equalsIgnoreCase("Tac gia")) {
-                        bbTam.themChuoiTacGia(val);
-                    }
-                } else {
-                    throw LoiNgoaiLe(String("Dong khong xac dinh duoc phan du lieu: ") + s);
-                }
-                continue;
+            if (!tachKeyValue(s, key, val)) {
+                throw LoiNgoaiLe(String("Dong du lieu sai dinh dang: ") + s);
             }
 
-            String tr[11];
-            int soTr = tachTruongPipe(s, tr, 10);
-            if (soTr == 9 || soTr == 10 || soTr == 6 || soTr == 4) {
-                napDongPipeCu(tr, soTr, bbPipe, dangDocPipe, boQuaTrung, hoiTuongTac, demBB, kq);
+            if (phan == "tacgia" || (phan.empty() && (key.equalsIgnoreCase("Ma tac gia") || key.equalsIgnoreCase("Ma TG")))) {
+                if (khoaLoai && !phanMacDinh.empty() && phanMacDinh != "tacgia") {
+                    throw LoiNgoaiLe(String("Dong du lieu Tac gia khong hop le trong file '") + phanMacDinh + "'");
+                }
+                if (laKeyTapChi(key) || laKeyBaiBao(key)) {
+                    throw LoiNgoaiLe(String("Truong '") + key + "' khong thuoc dinh dang file Tac gia!");
+                }
+                phan = "tacgia";
+                if (key.equalsIgnoreCase("Ma tac gia") || key.equalsIgnoreCase("Ma TG") || key.equalsIgnoreCase("Ma")) {
+                    if (tgTam.dangNhap) tgTam.luu(boQuaTrung, hoiTuongTac, demTG, kq);
+                    tgTam.dangNhap = true;
+                    tgTam.ma = val;
+                } else if (key.equalsIgnoreCase("Ho ten") || key.equalsIgnoreCase("Ten tac gia")) {
+                    tgTam.dangNhap = true;
+                    tgTam.hoTen = val;
+                } else if (key.equalsIgnoreCase("Hoc vi")) {
+                    tgTam.dangNhap = true;
+                    tgTam.hocVi = val;
+                } else if (key.equalsIgnoreCase("Linh vuc") || key.equalsIgnoreCase("Chuyen nganh")) {
+                    tgTam.dangNhap = true;
+                    tgTam.linhVuc = val;
+                } else if (key.equalsIgnoreCase("Don vi") || key.equalsIgnoreCase("Don vi cong tac")) {
+                    tgTam.dangNhap = true;
+                    tgTam.donVi = val;
+                } else if (key.equalsIgnoreCase("Email")) {
+                    tgTam.dangNhap = true;
+                    tgTam.email = val;
+                } else if (key.equalsIgnoreCase("SDT") || key.equalsIgnoreCase("So dien thoai")) {
+                    tgTam.dangNhap = true;
+                    tgTam.sdt = val;
+                } else if (key.equalsIgnoreCase("Dia chi")) {
+                    tgTam.dangNhap = true;
+                    tgTam.diaChi = val;
+                }
+            } else if (phan == "tapchi" || (phan.empty() && (key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC")))) {
+                if (khoaLoai && !phanMacDinh.empty() && phanMacDinh != "tapchi") {
+                    throw LoiNgoaiLe(String("Dong du lieu Tap chi khong hop le trong file '") + phanMacDinh + "'");
+                }
+                if (laKeyTacGia(key) || laKeyBaiBao(key)) {
+                    throw LoiNgoaiLe(String("Truong '") + key + "' khong thuoc dinh dang file Tap chi!");
+                }
+                phan = "tapchi";
+                if (key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC") || key.equalsIgnoreCase("Ma")) {
+                    if (tcTam.dangNhap) tcTam.luu(boQuaTrung, hoiTuongTac, demTC, kq);
+                    tcTam.dangNhap = true;
+                    tcTam.ma = val;
+                } else if (key.equalsIgnoreCase("Ten tap chi")) {
+                    tcTam.dangNhap = true;
+                    tcTam.ten = val;
+                } else if (key.equalsIgnoreCase("Loai tap chi") || key.equalsIgnoreCase("Loai TC")) {
+                    tcTam.dangNhap = true;
+                    tcTam.loai = val;
+                } else if (key.equalsIgnoreCase("Nha xuat ban") || key.equalsIgnoreCase("NXB")) {
+                    tcTam.dangNhap = true;
+                    tcTam.nxb = val;
+                }
+            } else if (phan == "baibao" || (phan.empty() && (key.equalsIgnoreCase("Ma bai bao") || key.equalsIgnoreCase("Ma BB")))) {
+                if (khoaLoai && !phanMacDinh.empty() && phanMacDinh != "baibao") {
+                    throw LoiNgoaiLe(String("Dong du lieu Bai bao khong hop le trong file '") + phanMacDinh + "'");
+                }
+                if (laKeyTacGia(key) || (laKeyTapChi(key) && !key.equalsIgnoreCase("Ma tap chi") && !key.equalsIgnoreCase("Ma TC"))) {
+                    throw LoiNgoaiLe(String("Truong '") + key + "' khong thuoc dinh dang file Bai bao!");
+                }
+                phan = "baibao";
+                if (key.equalsIgnoreCase("Ma bai bao") || key.equalsIgnoreCase("Ma BB") || key.equalsIgnoreCase("Ma")) {
+                    if (bbTam.dangNhap) bbTam.luu(boQuaTrung, hoiTuongTac, demBB, kq);
+                    bbTam.dangNhap = true;
+                    bbTam.ma = val;
+                } else if (key.equalsIgnoreCase("Ten bai bao")) {
+                    bbTam.dangNhap = true;
+                    bbTam.ten = val;
+                } else if (key.equalsIgnoreCase("Ma tap chi") || key.equalsIgnoreCase("Ma TC")) {
+                    bbTam.dangNhap = true;
+                    bbTam.maTC = val;
+                } else if (key.equalsIgnoreCase("So xuat ban")) {
+                    bbTam.dangNhap = true;
+                    bbTam.soStr = val;
+                } else if (key.equalsIgnoreCase("Tap xuat ban")) {
+                    bbTam.dangNhap = true;
+                    bbTam.tapStr = val;
+                } else if (key.equalsIgnoreCase("Nam xuat ban")) {
+                    bbTam.dangNhap = true;
+                    bbTam.namStr = val;
+                } else if (key.equalsIgnoreCase("Tac gia")) {
+                    bbTam.dangNhap = true;
+                    bbTam.themChuoiTacGia(val);
+                }
             } else {
-                throw LoiNgoaiLe(String("Dong du lieu sai dinh dang: ") + s);
+                throw LoiNgoaiLe(String("Dong khong xac dinh duoc phan du lieu: ") + s);
             }
         }
 
         tgTam.luu(boQuaTrung, hoiTuongTac, demTG, kq);
         tcTam.luu(boQuaTrung, hoiTuongTac, demTC, kq);
         bbTam.luu(boQuaTrung, hoiTuongTac, demBB, kq);
-        if (dangDocPipe) {
-            BaiBaoKH* cu = BaiBaoKH::timID(bbPipe.getMaBaiBao());
-            if (!cu) {
-                BaiBaoKH::addlast(bbPipe);
-                kq.dsBB.them(bbPipe.getMaBaiBao());
-                demBB++;
-            } else if (hoiTuongTac) {
-                if (hoiGhiDeKhiTrung("Bai bao", bbPipe.getMaBaiBao(), *cu, bbPipe, kq.cheDoTrungBB) == 1) {
-                    BaiBaoKH::ghiDeHoacThem(bbPipe);
-                    kq.dsBB.them(bbPipe.getMaBaiBao());
-                    demBB++;
-                }
-            } else if (!boQuaTrung) {
-                throw LoiNgoaiLe(String("Ma bai bao '") + bbPipe.getMaBaiBao() + "' da ton tai");
-            }
-        }
 
-        if (hoiTuongTac) {
+        if (outTongBanGhi) *outTongBanGhi = kq.tongBanGhi;
+        if (hoiTuongTac && kq.tongBanGhi > 0) {
             inDanhSachMoiNap(kq);
         }
 
@@ -841,6 +833,35 @@ namespace {
         if (phanMacDinh == "tacgia") return demTG;
         if (phanMacDinh == "tapchi") return demTC;
         return demBB;
+    }
+
+    int docFileDonLe(const String& tenFile, const String& phan,
+                     bool thayThe, bool boQuaTrung, bool hoiTuongTac)
+    {
+        String tenChuan = File::chuanHoaTenFileDoc(tenFile);
+        { TapTin kt(tenChuan, "r"); }
+
+        SaoLuuBoNho saoLuu;
+        try {
+            if (thayThe) {
+                if (phan == "tacgia") TacGia::clear();
+                else if (phan == "tapchi") TapChi::clear();
+                else if (phan == "baibao") BaiBaoKH::clear();
+            }
+            int tongBanGhi = 0;
+            int n = docNoiDungFile(tenChuan, phan, boQuaTrung, phan == "baibao", hoiTuongTac, true, &tongBanGhi);
+            if (tongBanGhi == 0) {
+                throw LoiNgoaiLe(String("File '") + tenChuan + "' rong hoac khong chua ban ghi '" + phan + "' hop le!");
+            }
+            saoLuu.camKet();
+            return n;
+        } catch (...) {
+            saoLuu.khoiPhuc();
+            if (saoLuu.coDuLieu()) {
+                DinhDang::inThongTin("-> Da khoi phuc va giu nguyen du lieu cu trong he thong.");
+            }
+            throw;
+        }
     }
 
     void ghiMotThucThe(FILE* fp, const ThucThe& doiTuong)
@@ -971,32 +992,17 @@ bool File::kiemTraThieuThongTinTruocKhiLuu(bool checkTG, bool checkTC, bool chec
 
 int File::docTacGiaTuFile(const String& tenFile, bool thayThe, bool boQuaTrung, bool hoiTuongTac)
 {
-    String tenChuan = chuanHoaTenFileDoc(tenFile);
-    TapTin kt(tenChuan, "r");
-    fclose(kt.fp);
-    kt.fp = nullptr;
-    if (thayThe) TacGia::clear();
-    return docNoiDungFile(tenChuan, "tacgia", boQuaTrung, false, hoiTuongTac, !thayThe && hoiTuongTac);
+    return docFileDonLe(tenFile, "tacgia", thayThe, boQuaTrung, hoiTuongTac);
 }
 
 int File::docTapChiTuFile(const String& tenFile, bool thayThe, bool boQuaTrung, bool hoiTuongTac)
 {
-    String tenChuan = chuanHoaTenFileDoc(tenFile);
-    TapTin kt(tenChuan, "r");
-    fclose(kt.fp);
-    kt.fp = nullptr;
-    if (thayThe) TapChi::clear();
-    return docNoiDungFile(tenChuan, "tapchi", boQuaTrung, false, hoiTuongTac, !thayThe && hoiTuongTac);
+    return docFileDonLe(tenFile, "tapchi", thayThe, boQuaTrung, hoiTuongTac);
 }
 
 int File::docBaiBaoTuFile(const String& tenFile, bool thayThe, bool boQuaTrung, bool hoiTuongTac)
 {
-    String tenChuan = chuanHoaTenFileDoc(tenFile);
-    TapTin kt(tenChuan, "r");
-    fclose(kt.fp);
-    kt.fp = nullptr;
-    if (thayThe) BaiBaoKH::clear();
-    return docNoiDungFile(tenChuan, "baibao", boQuaTrung, true, hoiTuongTac, !thayThe && hoiTuongTac);
+    return docFileDonLe(tenFile, "baibao", thayThe, boQuaTrung, hoiTuongTac);
 }
 
 int File::docHeThong(const String& fileTG, const String& fileTC, const String& fileBB)
@@ -1008,37 +1014,31 @@ int File::docHeThong(const String& fileTG, const String& fileTC, const String& f
     { TapTin f2(cTC, "r"); }
     { TapTin f3(cBB, "r"); }
 
-    BaiBaoKH::clear();
-    TapChi::clear();
-    TacGia::clear();
+    SaoLuuBoNho saoLuu;
+    try {
+        BaiBaoKH::clear();
+        TapChi::clear();
+        TacGia::clear();
 
-    docNoiDungFile(cTG, "tacgia", false, false, false, false);
-    docNoiDungFile(cTC, "tapchi", false, false, false, false);
-    return docNoiDungFile(cBB, "baibao", false, true, false, false);
-}
+        int tongTG = 0, tongTC = 0, tongBB = 0;
+        docNoiDungFile(cTG, "tacgia", false, false, false, true, &tongTG);
+        if (tongTG == 0) throw LoiNgoaiLe(String("File Tac gia '") + cTG + "' khong co ban ghi hop le!");
 
-int File::xuatTacGia(const String& tenFile)
-{
-    if (!kiemTraThieuThongTinTruocKhiLuu(true, false, false)) {
-        throw LoiNgoaiLe::taoHuy();
+        docNoiDungFile(cTC, "tapchi", false, false, false, true, &tongTC);
+        if (tongTC == 0) throw LoiNgoaiLe(String("File Tap chi '") + cTC + "' khong co ban ghi hop le!");
+
+        int n = docNoiDungFile(cBB, "baibao", false, true, false, true, &tongBB);
+        if (tongBB == 0) throw LoiNgoaiLe(String("File Bai bao '") + cBB + "' khong co ban ghi hop le!");
+
+        saoLuu.camKet();
+        return n;
+    } catch (...) {
+        saoLuu.khoiPhuc();
+        if (saoLuu.coDuLieu()) {
+            DinhDang::inThongTin("-> Da khoi phuc va giu nguyen du lieu cu trong he thong.");
+        }
+        throw;
     }
-    return xuatTacGiaNoiBo(chuanHoaTenFileXuat(tenFile));
-}
-
-int File::xuatTapChi(const String& tenFile)
-{
-    if (!kiemTraThieuThongTinTruocKhiLuu(false, true, false)) {
-        throw LoiNgoaiLe::taoHuy();
-    }
-    return xuatTapChiNoiBo(chuanHoaTenFileXuat(tenFile));
-}
-
-int File::xuatBaiBao(const String& tenFile)
-{
-    if (!kiemTraThieuThongTinTruocKhiLuu(false, false, true)) {
-        throw LoiNgoaiLe::taoHuy();
-    }
-    return xuatBaiBaoNoiBo(chuanHoaTenFileXuat(tenFile));
 }
 
 int File::xuatHeThong(const String& fileTG, const String& fileTC, const String& fileBB)
@@ -1049,48 +1049,6 @@ int File::xuatHeThong(const String& fileTG, const String& fileTC, const String& 
     xuatTacGiaNoiBo(chuanHoaTenFileXuat(fileTG));
     xuatTapChiNoiBo(chuanHoaTenFileXuat(fileTC));
     return xuatBaiBaoNoiBo(chuanHoaTenFileXuat(fileBB));
-}
-
-int File::themTuFile(const String& tenFile, bool boQuaTrung, bool hoiTuongTac)
-{
-    String tenChuan = chuanHoaTenFileDoc(tenFile);
-    return docNoiDungFile(tenChuan, "", boQuaTrung, true, hoiTuongTac, false);
-}
-
-int File::docFile(const String& tenFile)
-{
-    String tenChuan = chuanHoaTenFileDoc(tenFile);
-    { TapTin kt(tenChuan, "r"); }
-    BaiBaoKH::clear();
-    TapChi::clear();
-    TacGia::clear();
-    return docNoiDungFile(tenChuan, "", false, true, false, false);
-}
-
-int File::xuatFile(const String& tenFile)
-{
-    if (!kiemTraThieuThongTinTruocKhiLuu(true, true, true)) {
-        throw LoiNgoaiLe::taoHuy();
-    }
-    String tenChuan = chuanHoaTenFileXuat(tenFile);
-    TapTinGhiAnToan f(tenChuan, true);
-    ghiChuoi(f.fp, "#TACGIA\n");
-    for (TacGia* tg = TacGia::getHead(); tg; tg = tg->getNext()) {
-        ghiMotThucThe(f.fp, *tg);
-    }
-    ghiChuoi(f.fp, String(DONG_KET_PHAN) + "\n#TAPCHI\n");
-    for (TapChi* tc = TapChi::getHead(); tc; tc = tc->getNext()) {
-        ghiMotThucThe(f.fp, *tc);
-    }
-    ghiChuoi(f.fp, String(DONG_KET_PHAN) + "\n#BAIBAO\n");
-    int dem = 0;
-    for (BaiBaoKH* bb = BaiBaoKH::getHead(); bb; bb = bb->getNext()) {
-        ghiMotThucThe(f.fp, *bb);
-        dem++;
-    }
-    ghiChuoi(f.fp, DONG_KET_PHAN);
-    f.hoanTat();
-    return dem;
 }
 
 int File::xuatDanhSach(const String& tenFile, BaiBaoKH* const* ds, int soLuong)
@@ -1130,84 +1088,4 @@ int File::xuatDanhSach(const String& tenFile, BaiBaoKH* const* ds, int soLuong)
     ghiChuoi(f.fp, DONG_KET_PHAN);
     f.hoanTat();
     return dem;
-}
-
-void File::xuatBaoCaoTacGia(const String& tenFile)
-{
-    String tenChuan = chuanHoaTenFileXuat(tenFile);
-    TapTin f(tenChuan, "w");
-    ghiChuoi(f.fp, "================================================================================\n");
-    ghiChuoi(f.fp, "                    BAO CAO THONG KE DANH MUC TAC GIA\n");
-    ghiChuoi(f.fp, "================================================================================\n");
-    ghiChuoi(f.fp, String("Tong so tac gia trong he thong: ") + String::fromInt(TacGia::getSize()) + "\n\n");
-
-    int stt = 0;
-    for (TacGia* tg = TacGia::getHead(); tg; tg = tg->getNext()) {
-        ++stt;
-        int soBB = BaiBaoKH::demBaiBaoCuaTacGia(tg->getMaTacGia());
-        String dsBB = BaiBaoKH::danhSachMaBaiBaoCuaTacGia(tg->getMaTacGia());
-        if (dsBB.empty()) dsBB = "(chua co)";
-        String dong = String::fromInt(stt) + ". [" + tg->getMaTacGia() + "] " + tg->getHoTen() +
-                      " (" + tg->getHocVi() + " - " + tg->getLinhVuc() + ")\n" +
-                      "   Don vi : " + (tg->coDonVi() ? tg->getDonVi() : String("(chua cap nhat)")) + "\n" +
-                      "   Lien he: " + tg->getLienHeTomTat() + "\n" +
-                      "   So bai bao da viet: " + String::fromInt(soBB) + " | Danh sach Ma BB: " + dsBB + "\n" +
-                      "--------------------------------------------------------------------------------\n";
-        ghiChuoi(f.fp, dong);
-    }
-}
-
-void File::xuatBaoCaoTapChi(const String& tenFile)
-{
-    String tenChuan = chuanHoaTenFileXuat(tenFile);
-    TapTin f(tenChuan, "w");
-    ghiChuoi(f.fp, "================================================================================\n");
-    ghiChuoi(f.fp, "                    BAO CAO THONG KE DANH MUC TAP CHI\n");
-    ghiChuoi(f.fp, "================================================================================\n");
-    ghiChuoi(f.fp, String("Tong so tap chi trong he thong: ") + String::fromInt(TapChi::getSize()) + "\n\n");
-
-    int stt = 0;
-    for (TapChi* tc = TapChi::getHead(); tc; tc = tc->getNext()) {
-        ++stt;
-        int soBB = BaiBaoKH::demBaiBaoCuaTapChi(tc->getMaTapChi());
-        String dsBB = BaiBaoKH::danhSachMaBaiBaoCuaTapChi(tc->getMaTapChi());
-        if (dsBB.empty()) dsBB = "(chua co)";
-        String dong = String::fromInt(stt) + ". [" + tc->getMaTapChi() + "] " + tc->getTenTapChi() +
-                      " (" + tc->getPhanLoai() + ")\n" +
-                      "   Nha xuat ban : " + tc->getNXB() + "\n" +
-                      "   Thong tin    : " + tc->getThongTinDacThu() + "\n" +
-                      "   So bai bao   : " + String::fromInt(soBB) + " | Danh sach Ma BB: " + dsBB + "\n" +
-                      "--------------------------------------------------------------------------------\n";
-        ghiChuoi(f.fp, dong);
-    }
-}
-
-void File::xuatBaoCaoBaiBao(const String& tenFile)
-{
-    String tenChuan = chuanHoaTenFileXuat(tenFile);
-    TapTin f(tenChuan, "w");
-    ghiChuoi(f.fp, "================================================================================\n");
-    ghiChuoi(f.fp, "                  BAO CAO THONG KE BAI BAO KHOA HOC\n");
-    ghiChuoi(f.fp, "================================================================================\n");
-    ghiChuoi(f.fp, String("Tong so bai bao trong he thong: ") + String::fromInt(BaiBaoKH::getSize()) + "\n\n");
-
-    int stt = 0;
-    for (BaiBaoKH* bb = BaiBaoKH::getHead(); bb; bb = bb->getNext()) {
-        ++stt;
-        String dong = String::fromInt(stt) + ". [" + bb->getMaBaiBao() + "] (" + bb->getLoaiBaiBao() + ") " + bb->getTenBaiBao() + "\n" +
-                      "   Noi cong bo : " + bb->getNoiCongBoTomTat() + " | Nam: " + String::fromInt(bb->getNamxuatban()) + "\n" +
-                      "   Tac gia     : " + bb->getDanhSachMaTacGia() + " (" + bb->getDanhSachTenTacGia() + ")\n" +
-                      "--------------------------------------------------------------------------------\n";
-        ghiChuoi(f.fp, dong);
-    }
-}
-
-void File::xuatTatCaBaoCao()
-{
-    if (!kiemTraThieuThongTinTruocKhiLuu(true, true, true)) {
-        throw LoiNgoaiLe::taoHuy();
-    }
-    xuatBaoCaoTacGia();
-    xuatBaoCaoTapChi();
-    xuatBaoCaoBaiBao();
 }

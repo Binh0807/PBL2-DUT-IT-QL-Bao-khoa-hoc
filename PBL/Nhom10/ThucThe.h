@@ -1,6 +1,8 @@
 #ifndef THUCTHE_H
 #define THUCTHE_H
 
+#include "String.h"
+
 class ThucThe
 {
     protected:
